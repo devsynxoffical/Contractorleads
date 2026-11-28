@@ -292,3 +292,16 @@ marketing pages only from 18 Nov), URL Inspection, Bing Webmaster Tools.
 - **Bing:** 195 indexed (prev 184), 108 pages crawled last day, 2 crawl errors; 38 impressions over 35 queries / 0 clicks (prev 18 over 16).
 - **Movers:** up: 7d impressions 778 -> 816, 28d ~1,067 -> ~1,162, Bing impressions 18 -> 38, Bing indexed 184 -> 195. Down: none.
 - **Work:** none on pages (7-day rule locks homepage and plan pages until 30 Nov / 1 Dec; no other actionable signal).
+
+### 28 Nov 17:23 UTC
+
+- **GSC 7d (21-27 Nov):** 1 click, 855 impressions, avg position ~89 (prev run 816; 27 Nov revised 95 -> 134).
+  **GSC 28d (31 Oct-27 Nov):** 4 clicks, ~1,201 impressions (prev ~1,162). Queries in top 10 / top 20: 0 / 0.
+  Top queries (21-28 Nov): construction lead generation services 23 (pos 94), construction lead services 19 (93), best lead service for contractors 18 (79).
+- **Pages (21-28 Nov):** homepage 860 impr (pos 89, prev 810); others unchanged (small long-tail at pos 3-9).
+- **Indexing:** homepage indexed (last crawl 20 Nov); /blog/how-much-do-contractor-leads-cost indexed (last crawl 3 Nov);
+  /locations/texas "unknown to Google" (now noindex, fine). Legacy /service-packages 308 -> /pricing (OK).
+- **GA4 (21-27 Nov):** direct 20, chatgpt.com 14 (prev 10), google organic 7, bing organic 1, (not set) 1, l.facebook.com 1; key events 0.
+- **Bing:** not read this run. The container was rebuilt and the Bing API key is no longer available in the session.
+- **Movers:** up: 7d impressions 816 -> 855, ChatGPT sessions 10 -> 14 (most engaged source, 71%). Down: none.
+- **Work:** none on pages (7-day rule: /contractor-list, /local-business-email-list, / and /industries/hvac unlock 30 Nov).
