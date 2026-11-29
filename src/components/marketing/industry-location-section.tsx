@@ -6,7 +6,7 @@ import { TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { Reveal } from "./marketing-ui";
 
 const COUNTRY_BLURBS: Record<string, string> = {
-  US: "Largest home-service agency market — search nationwide or tighten by city later.",
+  US: "Largest home-service agency market, search nationwide or tighten by city later.",
   CA: "Provinces and territories with the same live Google data and AI scoring.",
   GB: "England, Scotland, Wales, and Northern Ireland coverage in Lead Finder.",
   AU: "States and territories with verified contractors and opportunity scores.",

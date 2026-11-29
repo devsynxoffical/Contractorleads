@@ -135,7 +135,7 @@ export default function HelpCenterIndexPage() {
 
       <SubpageCtaBand
         title="Ready to start prospecting?"
-        description="Every new account starts with 10 free leads on Starter — no credit card required."
+        description="Every new account starts with 10 free leads on Starter, no credit card required."
         primaryLabel="Start free trial"
         secondaryHref="/features"
         secondaryLabel="Explore features"

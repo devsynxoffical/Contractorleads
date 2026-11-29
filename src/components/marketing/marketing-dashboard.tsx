@@ -181,7 +181,7 @@ export function FloatingDashboard() {
                 AI insight
               </p>
               <p className="mt-1 text-[12px] leading-snug text-white/70">
-                PPC opportunity high — no website ads detected.
+                PPC opportunity high, no website ads detected.
               </p>
             </div>
           </motion.div>

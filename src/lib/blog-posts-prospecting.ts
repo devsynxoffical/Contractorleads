@@ -446,7 +446,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
         body: "Search their main service and town while you are on the call. Point out who ranks, how many reviews they have, and that the click goes to a competitor's site. Then describe the simple site you would build and how it links to their profile and any [Local Services Ads](/blog/local-service-ads). Close with a deadline-based offer such as live in 10 days. Pair this with our [roofing SEO guide](/blog/roofing-seo) if they ask how rankings follow.",
         callout: {
           title: "Three-line email",
-          text: "\"Hi [Name] — searched 'water heater repair [City]': [Competitor] ranks with a basic site. You have more reviews but no site, so they get the call. I build simple contractor sites that go live in 10 days. Worth a 10-minute look?\"",
+          text: "\"Hi [Name], searched 'water heater repair [City]': [Competitor] ranks with a basic site. You have more reviews but no site, so they get the call. I build simple contractor sites that go live in 10 days. Worth a 10-minute look?\"",
         },
       },
       {

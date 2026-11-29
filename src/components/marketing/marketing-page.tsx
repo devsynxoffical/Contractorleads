@@ -46,6 +46,7 @@ import { cn } from "@/lib/utils";
 import { MARKETING_FAQ } from "@/lib/seo";
 import { SPEAKABLE_CLASS } from "@/components/seo/json-ld";
 import { KeyFacts } from "./keyword-page-parts";
+import { LatestGuides, type LatestGuide } from "./latest-guides";
 import {
   CloudDecor,
   SoftBlob,
@@ -274,9 +275,9 @@ const MOST_SEARCHED: Array<{ href: string; label: string }> = [
   { href: "/industries/hvac", label: "Find HVAC leads" },
   { href: "/industries/plumbing", label: "Find plumbing leads" },
   { href: "/industries/solar", label: "Find solar leads" },
-  { href: "/industries/general-contractors/ohio", label: "Construction leads in Ohio" },
-  { href: "/industries/hvac/georgia", label: "HVAC companies in Georgia" },
-  { href: "/industries/electrical/louisiana", label: "Electrical contractors in Louisiana" },
+  { href: "/businesses-without-websites", label: "Businesses without websites" },
+  { href: "/contractor-list", label: "Contractor list and directory" },
+  { href: "/local-business-email-list", label: "Local business email list" },
   { href: "/locations", label: "Contractor leads by state" },
   { href: "/contractor-email-list", label: "Contractor email lists" },
   { href: "/contractor-email-finder", label: "Contractor email finder" },
@@ -322,12 +323,12 @@ function HomeQuickAnswer() {
               , a{" "}
               <Link href="/contractor-email-list" className="font-semibold text-fuchsia-700 hover:underline">
                 contractor email list
-              </Link>{" "}
-              or a list of{" "}
+              </Link>
+              , a list of{" "}
               <Link href="/businesses-without-websites" className="font-semibold text-fuchsia-700 hover:underline">
                 businesses without websites
-              </Link>
-              , or go straight to{" "}
+              </Link>{" "}
+              or a list of{" "}
               <Link href="/industries/hvac" className="font-semibold text-fuchsia-700 hover:underline">
                 HVAC companies
               </Link>
@@ -1161,8 +1162,10 @@ function StickyCta() {
 
 export function MarketingPage({
   plans,
+  latestGuides = [],
 }: {
   plans: MarketingPlanCard[];
+  latestGuides?: LatestGuide[];
 }) {
   useEffect(() => {
     const lenis = new Lenis({
@@ -1209,6 +1212,7 @@ export function MarketingPage({
       <Pricing plans={plans} />
       <AffiliateSection />
       <Faq />
+      <LatestGuides posts={latestGuides} />
       <FinalCta />
       <MarketingEmailOptIn />
       <FooterLivePurchases floating />

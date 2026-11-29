@@ -14,7 +14,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/apollo-alternative": "2026-11-03",
   "/alternatives": "2026-11-03",
   "/industries": "2026-11-17",
-  "/blog": "2026-11-07",
+  "/blog": "2026-11-29",
   "/help": "2026-11-03",
   "/faq": "2026-11-05",
   "/about": "2026-11-03",

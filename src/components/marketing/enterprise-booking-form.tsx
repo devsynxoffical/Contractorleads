@@ -179,7 +179,7 @@ export function EnterpriseBookingForm({ source = "pricing" }: { source?: string 
         </h2>
         <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-slate-600">
           Pick a time that works for you. We&apos;ll review volume, seats, white-label
-          options, and custom integrations — usually 30 minutes.
+          options, and custom integrations, usually 30 minutes.
         </p>
       </div>
 
@@ -302,7 +302,7 @@ export function EnterpriseBookingForm({ source = "pricing" }: { source?: string 
               <p className="text-sm text-slate-500">Loading times…</p>
             ) : slots.length === 0 ? (
               <p className="rounded-xl bg-slate-50 px-4 py-3 text-[13px] text-slate-600">
-                No open slots this day — pick another date.
+                No open slots this day, pick another date.
               </p>
             ) : (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

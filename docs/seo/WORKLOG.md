@@ -391,3 +391,20 @@ no Google Indexing API.
   /contractor-email-list and /businesses-without-websites 1 Dec; / and /industries/hvac 30 Nov+.
 - Live check: /locations/texas serves noindex,follow; sitemap-locations.xml = 1 URL; llms.txt has 0 state links.
   IndexNow: 10 state URLs + sitemap-locations.xml + llms.txt submitted (12).
+
+## 29 Nov 2026 - 7-day rule lifted by the owner; daily blog + landing pages + AEO
+
+- Plan: docs/seo/DAILY-BLOG-PLAN.md (quality rules, daily indexing routine, 30-day calendar). Daily scheduled run at 11:12 UTC.
+- 3 new guides (src/lib/blog-posts-daily.ts): /blog/contractor-lead-generation-services (targets the GSC cluster
+  "contractor lead generation services / companies", homepage pos ~90), /blog/how-to-find-web-design-clients,
+  /blog/cold-email-template-business-without-website.
+- Homepage: "Latest prospecting guides" block (6 newest, picked server-side) so each new post is one click from the
+  most-crawled page; 3 "most searched" links that pointed to noindexed trade+state pages now go to
+  /businesses-without-websites, /contractor-list, /local-business-email-list.
+- CONTENT-PLAN-2026-11-23 section copy applied to /, /businesses-without-websites, /contractor-list,
+  /contractor-email-list, /industries/hvac (H1s, quick answers, section intros, in-text links).
+- AEO blocks on 9 money pages: "Key facts" line built from src/lib/plans.ts, "Updated November 2026" under the H1,
+  question H2 + 40-60 word answer where missing.
+- llms.txt: today's 3 guides + 1 missing guide added. 21 prose em dashes removed from marketing/blog copy.
+- Verified locally: build, tsc, lint (0 errors), tests, 118 sitemap pages with valid titles/descriptions, one H1,
+  FAQ schema = visible FAQs, no mobile overflow.

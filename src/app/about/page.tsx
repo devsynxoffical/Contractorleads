@@ -60,7 +60,7 @@ export default function AboutPage() {
       >
         <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur">
           <HiOutlineShieldCheck className="h-4 w-4 text-fuchsia-300" />
-          We are built for marketing agencies — not a homeowner marketplace.
+          We are built for marketing agencies, not a homeowner marketplace.
         </div>
       </MarketingSubpageHero>
 
@@ -209,7 +209,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">
               {FOUNDER.bio} Contractor Leads exists so your sales development reps and agency closers spend
-              their days closing high-ticket retainers—not copying phone numbers from Google Maps into spreadsheets.
+              their days closing high-ticket retainers, not copying phone numbers from Google Maps into spreadsheets.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a

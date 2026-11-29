@@ -18,7 +18,7 @@ const ROTATING_LINES = [
 ];
 
 const SUBLINE =
-  "Verified contractor leads, scored and dial-ready — so your team sells instead of researching. Start free, prove ROI, upgrade when you’re closing.";
+  "Verified contractor leads, scored and dial-ready, so your team sells instead of researching. Start free, prove ROI, upgrade when you’re closing.";
 
 type TypePhase = "typing" | "holding" | "deleting";
 

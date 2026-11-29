@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { BLOG_POSTS } from "@/lib/blog-content";
 
-/** Newest guides first, so every new post is one click from the homepage (crawl discovery). */
-export function latestGuides(limit = 6) {
-  return [...BLOG_POSTS]
-    .sort((a, b) => (a.publishedDate < b.publishedDate ? 1 : a.publishedDate > b.publishedDate ? -1 : 0))
-    .slice(0, limit);
-}
+export type LatestGuide = { slug: string; title: string; summary: string };
 
-export function LatestGuides({ limit = 6 }: { limit?: number }) {
-  const posts = latestGuides(limit);
+/** Newest guides, picked on the server (see src/app/page.tsx) so the blog data stays out of the client bundle. */
+export function LatestGuides({ posts }: { posts: LatestGuide[] }) {
   if (!posts.length) return null;
   return (
     <section aria-labelledby="latest-guides-title" className="relative bg-[#ffffff] py-14 sm:py-16">

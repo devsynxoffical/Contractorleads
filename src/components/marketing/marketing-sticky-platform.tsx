@@ -16,7 +16,7 @@ const STEPS = [
   {
     id: "home",
     title: "Contractor Leads Intelligence Platform",
-    body: "Google Places search, AI scoring, owner and social enrichment, Meta ad intelligence, and outreach generation — one workspace instead of five browser tabs and a spreadsheet.",
+    body: "Google Places search, AI scoring, owner and social enrichment, Meta ad intelligence, and outreach generation, one workspace instead of five browser tabs and a spreadsheet.",
     module: "home" as const,
   },
   {
@@ -112,7 +112,7 @@ function HomeModule() {
           </div>
           <div className="flex-1 space-y-2">
             <div className="rounded-2xl rounded-tl-sm bg-white/5 px-3 py-2 text-[12px] text-white/55">
-              Hey — what should I run today?
+              Hey, what should I run today?
             </div>
             <AnimatePresence mode="wait">
               <motion.div

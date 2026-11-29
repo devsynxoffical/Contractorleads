@@ -66,7 +66,7 @@ export default function TradesIndexPage() {
       <MarketingSubpageHero
         eyebrow="Industries"
         title="Contractor leads for every home-service vertical"
-        description="Agencies sell into specific trades. Jump into the vertical you pitch — each page is built around how that market buys marketing."
+        description="Agencies sell into specific trades. Jump into the vertical you pitch: each page is built around how that market buys marketing."
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
