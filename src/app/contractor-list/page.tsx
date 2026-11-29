@@ -11,6 +11,7 @@ import {
 import { MarketingSiteShell, MarketingSubpageHero } from "@/components/marketing/marketing-site-shell";
 import { SubpageCtaBand, SubpageSection } from "@/components/marketing/marketing-subpage";
 import { ContractorListBuilder } from "@/components/marketing/contractor-list-builder";
+import { KeyFacts } from "@/components/marketing/keyword-page-parts";
 import {
   JsonLd,
   SPEAKABLE_CLASS,
@@ -127,7 +128,8 @@ export default function ContractorListPage() {
 
       <MarketingSubpageHero
         eyebrow="Contractor directory and database"
-        title="Contractor list and directory for any US city"
+        title="Contractor List and Directory for Any US City"
+        updated={pageUpdated(PATH)}
         description="Build a list of contractors: roofers, HVAC companies, plumbers and 15 more trades, with owner names, verified emails and a score for every marketing gap. Pick your market below; your first 10 leads are free."
       >
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-white/80">
@@ -166,15 +168,21 @@ export default function ContractorListPage() {
       <SubpageSection tone="soft" eyebrow="Quick answer" title="What makes a contractor list worth using?">
         <div className="mx-auto max-w-3xl rounded-3xl border border-fuchsia-200 bg-gradient-to-br from-fuchsia-50 to-violet-50 p-6 sm:p-8">
           <p className={`${SPEAKABLE_CLASS} text-[16px] leading-relaxed text-slate-700`}>
-            A useful contractor list is fresh, reaches the owner rather than an info@ inbox, and tells you why each
-            business might buy. Bought lists go stale and rarely name the owner; scrapers give raw listings with no
-            emails. Contractor Leads pulls the businesses live, finds the owner and verified email, and scores each
-            company&apos;s website, SEO and ads, so you start with the contractors most likely to need your service.
+            Fresh data, a working phone number, a verified email and signals you can pitch on, such as no website or
+            few reviews. Old purchased lists miss all of that. Contractor Leads builds each list at the time you
+            search and scores every company&apos;s website, SEO and ads, so you start with the contractors most likely
+            to need your service.
           </p>
         </div>
+        <KeyFacts className="mx-auto mt-4 max-w-3xl text-center" />
       </SubpageSection>
 
-      <SubpageSection tone="light" eyebrow="Compare" title="Bought lists, scrapers and Contractor Leads">
+      <SubpageSection
+        tone="light"
+        eyebrow="Compare"
+        title="Bought lists, scrapers and Contractor Leads"
+        description="Bought lists are often years old. Scrapers give raw data you still have to clean and enrich. Contractor Leads builds the list fresh, enriches it and scores it in one step."
+      >
         <div className="mx-auto max-w-4xl overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
           <table className="w-full min-w-[560px] text-left text-[14px]">
             <thead className="bg-slate-50 text-[12.5px] font-bold uppercase tracking-wider text-slate-500">
@@ -211,6 +219,8 @@ export default function ContractorListPage() {
         <p className="mx-auto mt-4 max-w-4xl text-[13px] text-slate-500">
           More detail: <Link href="/blog/buy-vs-build-contractor-email-list" className="font-semibold text-fuchsia-700 hover:underline">buy or build a contractor email list</Link>{" "}
           and <Link href="/blog/best-google-maps-scrapers" className="font-semibold text-fuchsia-700 hover:underline">Google Maps scrapers compared</Link>.
+          Selling to one trade? Start with the <Link href="/industries/hvac" className="font-semibold text-fuchsia-700 hover:underline">HVAC company list</Link>{" "}
+          or a <Link href="/contractor-email-list" className="font-semibold text-fuchsia-700 hover:underline">contractor email list</Link>.
         </p>
       </SubpageSection>
 

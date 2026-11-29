@@ -230,7 +230,7 @@ export default function BlogIndexPage() {
 
       <SubpageCtaBand
         title="Put these playbooks into practice"
-        description="Sign up in 30 seconds and run your first scored contractor search — 10 free leads on Starter, no credit card required."
+        description="Sign up in 30 seconds and run your first scored contractor search. 10 free leads on Starter, no credit card required."
         primaryLabel="Start free trial (10 leads)"
         secondaryHref="/features"
         secondaryLabel="Explore features"

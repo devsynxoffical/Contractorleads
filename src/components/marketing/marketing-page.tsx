@@ -45,6 +45,8 @@ import { LOGO_GRADIENT } from "@/components/layout/page-header";
 import { cn } from "@/lib/utils";
 import { MARKETING_FAQ } from "@/lib/seo";
 import { SPEAKABLE_CLASS } from "@/components/seo/json-ld";
+import { KeyFacts } from "./keyword-page-parts";
+import { LatestGuides, type LatestGuide } from "./latest-guides";
 import {
   CloudDecor,
   SoftBlob,
@@ -273,9 +275,9 @@ const MOST_SEARCHED: Array<{ href: string; label: string }> = [
   { href: "/industries/hvac", label: "Find HVAC leads" },
   { href: "/industries/plumbing", label: "Find plumbing leads" },
   { href: "/industries/solar", label: "Find solar leads" },
-  { href: "/industries/general-contractors/ohio", label: "Construction leads in Ohio" },
-  { href: "/industries/hvac/georgia", label: "HVAC companies in Georgia" },
-  { href: "/industries/electrical/louisiana", label: "Electrical contractors in Louisiana" },
+  { href: "/businesses-without-websites", label: "Businesses without websites" },
+  { href: "/contractor-list", label: "Contractor list and directory" },
+  { href: "/local-business-email-list", label: "Local business email list" },
   { href: "/locations", label: "Contractor leads by state" },
   { href: "/contractor-email-list", label: "Contractor email lists" },
   { href: "/contractor-email-finder", label: "Contractor email finder" },
@@ -305,14 +307,14 @@ function HomeQuickAnswer() {
               id="agency-lead-generation"
               className="font-[family-name:var(--font-display)] text-[28px] font-semibold tracking-tight text-slate-900 sm:text-[34px]"
             >
-              How do marketing agencies find local business leads?
+              How do marketing agencies find local business clients?
             </h2>
             <p className={`${SPEAKABLE_CLASS} mt-4 text-[16px] leading-relaxed text-slate-700`}>
-              Lead generation for marketing agencies starts with a list of local businesses that need
-              what you sell. Contractor Leads builds that list from live Google data for roofers, HVAC
-              companies, plumbers and 15 more trades, adds owner names and verified emails, and scores
-              each business on website, SEO and ad gaps, so you pitch the ones most likely to buy.
+              Most agencies scrape Google Maps, buy old lists or prospect by hand. Contractor Leads does
+              all three in one place: search any trade in any city, see who has no website or weak
+              reviews, get verified contact details and export or save to your pipeline.
             </p>
+            <KeyFacts className="mt-3" />
             <p className="mt-4 text-[14px] leading-relaxed text-slate-500">
               Start with a{" "}
               <Link href="/contractor-list" className="font-semibold text-fuchsia-700 hover:underline">
@@ -321,10 +323,18 @@ function HomeQuickAnswer() {
               , a{" "}
               <Link href="/contractor-email-list" className="font-semibold text-fuchsia-700 hover:underline">
                 contractor email list
-              </Link>{" "}
-              or a list of{" "}
+              </Link>
+              , a list of{" "}
               <Link href="/businesses-without-websites" className="font-semibold text-fuchsia-700 hover:underline">
                 businesses without websites
+              </Link>{" "}
+              or a list of{" "}
+              <Link href="/industries/hvac" className="font-semibold text-fuchsia-700 hover:underline">
+                HVAC companies
+              </Link>
+              . Every plan is on the{" "}
+              <Link href="/pricing" className="font-semibold text-fuchsia-700 hover:underline">
+                pricing page
               </Link>
               .
             </p>
@@ -446,9 +456,9 @@ function ProblemSection() {
             Contractor growth dies in the handoff
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/65">
-            Most agencies do not lose deals because their pitch is weak. They lose them in the six
-            silent failure points between &ldquo;found a business&rdquo; and &ldquo;booked a
-            call.&rdquo;
+            Contractors lose jobs between the first call and the follow-up. That gap is your pitch.
+            Contractor Leads shows you which businesses have the gap, so your first message lands on a
+            real problem.
           </p>
         </Reveal>
 
@@ -1152,8 +1162,10 @@ function StickyCta() {
 
 export function MarketingPage({
   plans,
+  latestGuides = [],
 }: {
   plans: MarketingPlanCard[];
+  latestGuides?: LatestGuide[];
 }) {
   useEffect(() => {
     const lenis = new Lenis({
@@ -1200,6 +1212,7 @@ export function MarketingPage({
       <Pricing plans={plans} />
       <AffiliateSection />
       <Faq />
+      <LatestGuides posts={latestGuides} />
       <FinalCta />
       <MarketingEmailOptIn />
       <FooterLivePurchases floating />

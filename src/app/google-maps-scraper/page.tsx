@@ -27,7 +27,9 @@ import {
   SPEAKABLE_CLASS,
   speakablePageJsonLd,
 } from "@/components/seo/json-ld";
+import { KeyFacts } from "@/components/marketing/keyword-page-parts";
 import { buildMetadata } from "@/lib/seo";
+import { formatUpdatedLabel, pageUpdated } from "@/lib/page-dates";
 import { BLOG_POSTS } from "@/lib/blog-content";
 
 const SCRAPER_GUIDES = BLOG_POSTS.filter((p) =>
@@ -118,9 +120,14 @@ export default function GoogleMapsScraperPage() {
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-white">
             Google Maps scraper for contractor leads, with owner names and AI scores
           </h1>
+          <p className="mt-2 text-[12px] font-medium text-white/45">
+            <time dateTime={pageUpdated("/google-maps-scraper")}>
+              {formatUpdatedLabel(pageUpdated("/google-maps-scraper"))}
+            </time>
+          </p>
           <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-white/75">
-            Contractor Leads gives you what people use a Google Maps scraper for—a list of local
-            businesses with phone, website, rating and reviews—but pulled from live Google Places
+            Contractor Leads gives you what people use a Google Maps scraper for, a list of local
+            businesses with phone, website, rating and reviews, but pulled from live Google Places
             data and enriched with owner names, Meta ad status and AI lead scores. Pick a trade
             and a city, export to CSV or Excel.
           </p>
@@ -155,6 +162,7 @@ export default function GoogleMapsScraperPage() {
           <p className={`${SPEAKABLE_CLASS} mt-3 text-[15.5px] leading-relaxed text-slate-700`}>
             A Google Maps scraper collects business listings, such as name, phone, website, rating and reviews, from Google Maps for a category and area. Contractor Leads does this for home-service contractors with live Google data, then adds owner names, verified emails, Meta ad status and AI scores, and exports to CSV or Excel.
           </p>
+          <KeyFacts className="mt-3" />
         </div>
       </section>
 

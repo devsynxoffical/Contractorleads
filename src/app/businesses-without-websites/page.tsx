@@ -14,6 +14,7 @@ import {
   FaqList,
   HeroChecks,
   ProductProof,
+  KeyFacts,
   QuickAnswer,
   StepCards,
 } from "@/components/marketing/keyword-page-parts";
@@ -47,13 +48,13 @@ const STEPS = [
   },
   {
     icon: HiOutlineFunnel,
-    title: "Spot the ones with no site",
-    text: "Each lead is marked No website or Website found. Businesses with a site get a website and SEO score, so weak sites stand out too.",
+    title: "Keep the no-website leads with good reviews",
+    text: "Each lead is marked No website or Website found. Look for the No website label on businesses with recent, positive reviews; businesses with a site get a website and SEO score, so weak sites stand out too.",
   },
   {
     icon: HiOutlineChatBubbleLeftRight,
-    title: "Pitch the owner",
-    text: "Use the owner's name, phone and verified email where available, and open with what customers see when they search for the business today.",
+    title: "Export or save, then pitch",
+    text: "Export to CSV or save the leads to your pipeline, then send the owner a short pitch with a free homepage mockup. Use the owner's name, phone and verified email where available.",
   },
 ];
 
@@ -180,7 +181,8 @@ export default function BusinessesWithoutWebsitesPage() {
 
       <MarketingSubpageHero
         eyebrow="Leads for web designers and agencies"
-        title="Find businesses without websites in any city"
+        title="Find Businesses Without Websites in Any City"
+        updated={pageUpdated(PATH)}
         description="Search a trade and a city, and every business comes back marked No website or Website found, with the owner's name and contact details. Built for agencies that sell websites, SEO and ads."
       >
         <HeroChecks items={["No website flag on every lead", "Owner names", "Verified emails", "10 free leads"]} />
@@ -201,11 +203,12 @@ export default function BusinessesWithoutWebsitesPage() {
 
       <SubpageSection tone="soft" eyebrow="Quick answer" title="What is the fastest way to find businesses without websites?">
         <QuickAnswer>
-          Search Google Maps for a trade and a city and keep the listings with no website link, then confirm each one
-          is active from its recent reviews. That works for a few dozen. For hundreds, Contractor Leads pulls every
-          business in the area, marks each one No website or Website found, and adds the owner&apos;s name and
-          verified email, so you can start outreach the same day.
+          Pick a city and a trade, run a search, and look for the No website label. You get names, phone numbers,
+          addresses and review counts in one list, instead of clicking through Google Maps one listing at a time.
+          Keep the businesses with recent reviews, since an active business with no site is a strong web design
+          pitch.
         </QuickAnswer>
+        <KeyFacts className="mx-auto mt-4 max-w-3xl text-center" />
       </SubpageSection>
 
       <SubpageSection tone="light" eyebrow="How it works" title="From search to first pitch in three steps">
@@ -220,7 +223,12 @@ export default function BusinessesWithoutWebsitesPage() {
         <AnswerBlocks items={ANSWERS} />
       </SubpageSection>
 
-      <SubpageSection tone="soft" eyebrow="Compare" title="Manual search vs Contractor Leads">
+      <SubpageSection
+        tone="soft"
+        eyebrow="Compare"
+        title="Manual search vs Contractor Leads"
+        description="Manual Maps searching takes hours for a few dozen prospects and gives no emails. Contractor Leads returns the full list in one search, with website status and contact details already attached."
+      >
         <CompareTable headers={COMPARE.headers} rows={COMPARE.rows} />
         <p className="mx-auto mt-4 max-w-4xl text-[13px] text-slate-500">
           Also useful:{" "}
@@ -234,6 +242,10 @@ export default function BusinessesWithoutWebsitesPage() {
           and{" "}
           <Link href="/local-business-email-list" className="font-semibold text-fuchsia-700 hover:underline">
             local business email list
+          </Link>
+          . Credits and plans are on the{" "}
+          <Link href="/pricing" className="font-semibold text-fuchsia-700 hover:underline">
+            pricing page
           </Link>
           .
         </p>

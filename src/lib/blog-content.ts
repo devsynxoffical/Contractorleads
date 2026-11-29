@@ -10,6 +10,7 @@ import { PLAYBOOK_POSTS } from "@/lib/blog-posts-playbooks";
 import { PROSPECTING_POSTS } from "@/lib/blog-posts-prospecting";
 import { TRADE_GUIDE_POSTS } from "@/lib/blog-posts-trades";
 import { NOVEMBER_POSTS } from "@/lib/blog-posts-november";
+import { DAILY_POSTS } from "@/lib/blog-posts-daily";
 import { LIST_POSTS } from "@/lib/blog-posts-lists";
 
 export type BlogFaq = {
@@ -111,13 +112,13 @@ const CORE_POSTS: BlogPost[] = [
       bio: "Vaishali leads product and growth at Contractor Leads, helping marketing agencies prospect, score, and close high-ticket home-service contractors.",
       image: "/marketing/founder-portrait.jpg",
     },
-    directAnswer: "Local Service Ads (LSAs) are Google's pay-per-lead ads for service businesses such as roofers, plumbers and HVAC companies. They appear at the very top of Google search results with a Google Guaranteed or Google Screened badge. Contractors pay exclusively for valid phone calls, messages, or booked appointments—not for clicks. Marketing agencies set up profiles, verify licenses and insurance, manage budgets, dispute invalid leads, and optimize review velocity for a monthly management retainer.",
+    directAnswer: "Local Service Ads (LSAs) are Google's pay-per-lead ads for service businesses such as roofers, plumbers and HVAC companies. They appear at the very top of Google search results with a Google Guaranteed or Google Screened badge. Contractors pay exclusively for valid phone calls, messages, or booked appointments, not for clicks. Marketing agencies set up profiles, verify licenses and insurance, manage budgets, dispute invalid leads, and optimize review velocity for a monthly management retainer.",
     summary: "The definitive guide for marketing agencies and media buyers selling Google Local Service Ads to home-service contractors. Covers verification, costs, disputes, 2026 Google Ads migration, and agency pricing.",
     sections: [
       {
         heading: "What are Local Service Ads?",
         level: 2,
-        body: "Google Local Service Ads (LSAs) are top-of-page sponsored listings designed specifically for local service providers. Unlike traditional Google Search text ads—which charge on a pay-per-click (PPC) basis regardless of customer intent—LSAs operate entirely on a pay-per-lead model. When a homeowner searches for an emergency plumber or roofing replacement, the LSA ad block appears above standard Google Search ads, the Google Map Pack, and organic results.",
+        body: "Google Local Service Ads (LSAs) are top-of-page sponsored listings designed specifically for local service providers. Unlike traditional Google Search text ads, which charge on a pay-per-click (PPC) basis regardless of customer intent, LSAs operate entirely on a pay-per-lead model. When a homeowner searches for an emergency plumber or roofing replacement, the LSA ad block appears above standard Google Search ads, the Google Map Pack, and organic results.",
         callout: {
           title: "Definition: Google Local Service Ads",
           text: "A pay-per-lead advertising unit showing verified business ratings, hours, and a trust badge (Google Guaranteed or Google Screened) at the top of Google search results. Businesses pay only when a customer calls, messages, or books through the unit.",
@@ -844,7 +845,7 @@ const CORE_POSTS: BlogPost[] = [
       bio: "Vaishali leads product and growth at Contractor Leads, helping marketing agencies prospect, score, and close high-ticket home-service contractors.",
       image: "/marketing/founder-portrait.jpg",
     },
-    directAnswer: "LSA ads charge contractors strictly per valid lead—such as an answered phone call, direct message, or booking request—not per click. The cost per lead ranges from $25 to $180 depending on the trade, city density, and local competition. Setup requires verifying state business licenses, general liability insurance, completing background checks, connecting a Google Business Profile with reviews, and setting a daily budget.",
+    directAnswer: "LSA ads charge contractors strictly per valid lead, such as an answered phone call, direct message, or booking request, not per click. The cost per lead ranges from $25 to $180 depending on the trade, city density, and local competition. Setup requires verifying state business licenses, general liability insurance, completing background checks, connecting a Google Business Profile with reviews, and setting a daily budget.",
     summary: "15-point step-by-step setup checklist, trade verification rules, pause instructions, and budgeting strategies for Google Local Service Ads.",
     sections: [
       {
@@ -908,6 +909,7 @@ export const BLOG_POSTS: BlogPost[] = [
   ...PROSPECTING_POSTS,
   ...TRADE_GUIDE_POSTS,
   ...NOVEMBER_POSTS,
+  ...DAILY_POSTS,
   ...LIST_POSTS,
 ];
 

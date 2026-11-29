@@ -13,6 +13,7 @@ import {
   CompareTable,
   FaqList,
   HeroChecks,
+  KeyFacts,
   ProductProof,
   QuickAnswer,
   StepCards,
@@ -174,6 +175,7 @@ export default function LocalBusinessEmailListPage() {
       <MarketingSubpageHero
         eyebrow="Local business email list"
         title="A local business email list for any city"
+        updated={pageUpdated(PATH)}
         description="Home-service companies, marketing agencies and e-commerce brands, pulled live from Google with owner names and verified emails. Built for agencies doing B2B outreach."
       >
         <HeroChecks items={["20 business types", "US, CA, UK, AU, NZ", "Verified emails", "10 free leads"]} />
@@ -199,6 +201,7 @@ export default function LocalBusinessEmailListPage() {
           verified and an email labelled safe, catch-all, role-based or invalid, and lets you export to CSV, Excel or
           your CRM. It covers 18 home-service trades, marketing agencies and e-commerce brands.
         </QuickAnswer>
+        <KeyFacts className="mx-auto mt-4 max-w-3xl text-center" />
       </SubpageSection>
 
       <SubpageSection tone="light" eyebrow="How it works" title="Build a business email list in three steps">

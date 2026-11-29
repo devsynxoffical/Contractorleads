@@ -45,6 +45,8 @@ import {
 import { BLOG_POSTS } from "@/lib/blog-content";
 import { getTradeHubContent } from "@/lib/trade-hub-content";
 import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
+import { KeyFacts } from "@/components/marketing/keyword-page-parts";
+import { tradeHubUpdated } from "@/lib/page-dates";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -168,10 +170,12 @@ export default async function TradePage({ params }: Params) {
       <MarketingSubpageHero
         eyebrow={`${trade.name} leads`}
         title={
-          trade.slug === "general-contractors"
+          hub?.h1 ??
+          (trade.slug === "general-contractors"
             ? "Find construction and general contractor leads for your agency"
-            : `Find ${lowerTradeLabel(tradeFindLabel(trade))} for your agency`
+            : `Find ${lowerTradeLabel(tradeFindLabel(trade))} for your agency`)
         }
+        updated={hub?.aeo ? tradeHubUpdated(trade.slug) : undefined}
         description={trade.description}
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -225,6 +229,7 @@ export default async function TradePage({ params }: Params) {
             {quickAnswer.q}
           </h2>
           <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-700">{quickAnswer.a}</p>
+          {hub?.aeo ? <KeyFacts className="mt-3 max-w-3xl" /> : null}
           {EMAIL_LIST_TRADES.some((t) => t.slug === trade.slug) ? (
             <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-slate-700">
               Need contacts to email?{" "}
@@ -324,7 +329,7 @@ export default async function TradePage({ params }: Params) {
         <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
           <Reveal>
             <div className="space-y-4 text-[15px] leading-relaxed text-slate-600">
-              <p>{trade.angle}</p>
+              <p>{hub?.whyPitch ?? trade.angle}</p>
               <p>
                 Most {lower} businesses in this space are still winning work on
                 referrals and a website nobody has touched in three years. That gap
@@ -335,6 +340,20 @@ export default async function TradePage({ params }: Params) {
                 Filter by market, sort by opportunity score, and open a lead to see
                 the site audit, the ad activity, and the owner worth calling.
               </p>
+              {hub?.pitchLinks?.length ? (
+                <p>
+                  Selling to more than one trade? Also see the{" "}
+                  {hub.pitchLinks.map((l, i, all) => (
+                    <span key={l.href}>
+                      {i > 0 ? (i === all.length - 1 ? " and " : ", ") : null}
+                      <Link href={l.href} className="font-semibold text-fuchsia-700 hover:underline">
+                        {l.label}
+                      </Link>
+                    </span>
+                  ))}
+                  .
+                </p>
+              ) : null}
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -368,7 +387,10 @@ export default async function TradePage({ params }: Params) {
         tone="dark"
         eyebrow="Every record"
         title="What you get on every lead"
-        description={`Each ${lower} business comes back enriched and scored, so the list is ready to work instead of ready to research.`}
+        description={
+          hub?.leadDataIntro ??
+          `Each ${lower} business comes back enriched and scored, so the list is ready to work instead of ready to research.`
+        }
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LEAD_DATA.map((item, i) => {

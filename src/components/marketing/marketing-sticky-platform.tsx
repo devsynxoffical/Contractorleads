@@ -16,7 +16,7 @@ const STEPS = [
   {
     id: "home",
     title: "Contractor Leads Intelligence Platform",
-    body: "Google Places search, AI scoring, owner and social enrichment, Meta ad intelligence, and outreach generation — one workspace instead of five browser tabs and a spreadsheet.",
+    body: "Google Places search, AI scoring, owner and social enrichment, Meta ad intelligence, and outreach generation, one workspace instead of five browser tabs and a spreadsheet.",
     module: "home" as const,
   },
   {
@@ -28,7 +28,7 @@ const STEPS = [
   {
     id: "lead",
     title: "Every lead, fully enriched",
-    body: "Owner name, phone, rating, revenue band, and AI opportunity scores land on every lead before you save it — so moving a card from New to Booked is a decision, not a research project.",
+    body: "Business name, trade, address and phone. Website status and review count. Verified email where available. A lead score so you call the best prospects first.",
     module: "lead" as const,
   },
 ] as const;
@@ -112,7 +112,7 @@ function HomeModule() {
           </div>
           <div className="flex-1 space-y-2">
             <div className="rounded-2xl rounded-tl-sm bg-white/5 px-3 py-2 text-[12px] text-white/55">
-              Hey — what should I run today?
+              Hey, what should I run today?
             </div>
             <AnimatePresence mode="wait">
               <motion.div

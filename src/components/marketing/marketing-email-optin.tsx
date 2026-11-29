@@ -7,7 +7,7 @@ import { subscribeMarketingEmail } from "@/lib/client/marketing-track";
 const PERKS = [
   "Outreach templates that book calls",
   "New scoring and audit features first",
-  "No spam — unsubscribe in one click",
+  "No spam, unsubscribe in one click",
 ];
 
 /** Always-visible email capture so visitors who dismiss the modals still convert. */
@@ -68,7 +68,7 @@ export function MarketingEmailOptIn() {
             Get the contractor outreach playbook
           </h2>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
-            Join agency owners who get our lead-gen breakdowns — the exact scripts,
+            Join agency owners who get our lead-gen breakdowns, the exact scripts,
             audits, and offers that turn scored leads into signed retainers.
           </p>
           <ul className="mt-5 space-y-2">
@@ -94,7 +94,7 @@ export function MarketingEmailOptIn() {
                 You&apos;re on the list
               </p>
               <p className="mt-1.5 text-[13px] text-slate-600">
-                Check your inbox — the playbook is on its way.
+                Check your inbox, the playbook is on its way.
               </p>
             </div>
           ) : (
