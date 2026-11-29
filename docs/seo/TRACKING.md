@@ -317,3 +317,14 @@ marketing pages only from 18 Nov), URL Inspection, Bing Webmaster Tools.
 - **Bing:** not read (API key no longer in the session since the container rebuild).
 - **Movers:** up: 28d impressions ~1,201 -> ~1,282; /businesses-without-websites pos 57 -> 17. Flat: 7d impressions (window shift).
 - **Work:** none on pages (7-day rule; first unlocks on 30 Nov).
+
+### 29 Nov 17:23 UTC
+
+- **GSC 7d (22-28 Nov):** 1 click, 868 impressions, avg position ~89 (prev run 840; 28 Nov revised 82 -> 110).
+  **GSC 28d (1-28 Nov):** 4 clicks, ~1,310 impressions (prev ~1,282). Queries in top 10 / top 20: 0 / 0.
+- **Indexing:** new guide /blog/contractor-lead-generation-services "unknown to Google" (published today, expected);
+  /businesses-without-websites indexed (last crawl 20 Nov, today's changes not yet seen); /contractor-email-finder "unknown".
+- **GA4 (22-28 Nov):** direct 33 (prev 19; includes today's live verification visits, so not a real gain), chatgpt.com 13, google organic 7, bing organic 1; key events 0.
+- **Bing:** not read (API key not in session).
+- **Movers:** up: 7d impressions 840 -> 868. Down: none.
+- **Work:** none this run; today's large release (PR #95: 3 guides, landing pages, AEO blocks) shipped hours ago and needs crawl time.
