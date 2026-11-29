@@ -305,3 +305,15 @@ marketing pages only from 18 Nov), URL Inspection, Bing Webmaster Tools.
 - **Bing:** not read this run. The container was rebuilt and the Bing API key is no longer available in the session.
 - **Movers:** up: 7d impressions 816 -> 855, ChatGPT sessions 10 -> 14 (most engaged source, 71%). Down: none.
 - **Work:** none on pages (7-day rule: /contractor-list, /local-business-email-list, / and /industries/hvac unlock 30 Nov).
+
+### 29 Nov 05:23 UTC
+
+- **GSC 7d (22-28 Nov):** 1 click, 840 impressions, avg position ~89 (prev run 855 for 21-27 Nov; the 97-impression 21 Nov dropped out, 28 Nov added 82).
+  **GSC 28d (1-28 Nov):** 4 clicks, ~1,282 impressions (prev ~1,201). Queries in top 10 / top 20: 0 / 0.
+- **Pages (22-29 Nov):** homepage 836 impr (pos 90); /businesses-without-websites now pos 17 with 1 click (prev pos 57);
+  /contractor-email-list pos 5 (prev 4.3); others unchanged long-tail (pos 3-9).
+- **Indexing:** /features indexed (last crawl 24 Nov); /contractor-list indexed (last crawl 20 Nov); /pricing back to "unknown to Google".
+- **GA4 (22-27 Nov):** direct 19, chatgpt.com 13, google organic 7, bing organic 1, (not set) 1, l.facebook.com 1; key events 0.
+- **Bing:** not read (API key no longer in the session since the container rebuild).
+- **Movers:** up: 28d impressions ~1,201 -> ~1,282; /businesses-without-websites pos 57 -> 17. Flat: 7d impressions (window shift).
+- **Work:** none on pages (7-day rule; first unlocks on 30 Nov).
