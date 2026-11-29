@@ -28,7 +28,7 @@ const STEPS = [
   {
     id: "lead",
     title: "Every lead, fully enriched",
-    body: "Owner name, phone, rating, revenue band, and AI opportunity scores land on every lead before you save it — so moving a card from New to Booked is a decision, not a research project.",
+    body: "Business name, trade, address and phone. Website status and review count. Verified email where available. A lead score so you call the best prospects first.",
     module: "lead" as const,
   },
 ] as const;

@@ -14,6 +14,7 @@ import {
   CompareTable,
   FaqList,
   HeroChecks,
+  KeyFacts,
   ProductProof,
   QuickAnswer,
   StepCards,
@@ -171,7 +172,8 @@ export default function ContractorEmailListPage() {
 
       <MarketingSubpageHero
         eyebrow="Contractor email list"
-        title="Contractors email list, built fresh and verified"
+        title="Contractors Email List, Built Fresh and Verified"
+        updated={pageUpdated(PATH)}
         description="Roofers, HVAC companies, plumbers, general contractors and 14 more trades. Owner names where they can be confirmed, and every email checked before it reaches your campaign."
       >
         <HeroChecks items={["18 trades", "Any US city or state", "Verified emails", "10 free leads"]} />
@@ -195,6 +197,7 @@ export default function ContractorEmailListPage() {
           emails, and labels every address safe, catch-all, role-based or invalid before you export to CSV or Excel.
           Your first 10 leads are free.
         </QuickAnswer>
+        <KeyFacts className="mx-auto mt-4 max-w-3xl text-center" />
       </SubpageSection>
 
       <SubpageSection tone="light" eyebrow="How it works" title="From trade to verified email list in three steps">
@@ -219,7 +222,12 @@ export default function ContractorEmailListPage() {
         <AnswerBlocks items={ANSWERS} />
       </SubpageSection>
 
-      <SubpageSection tone="soft" eyebrow="Compare" title="Bought contractor list vs built in Contractor Leads">
+      <SubpageSection
+        tone="soft"
+        eyebrow="Compare"
+        title="Bought contractor list vs built in Contractor Leads"
+        description="A bought list is a one-time file that ages fast and bounces. A list built in Contractor Leads is fresh at the time you search, checked before export and kept in your account."
+      >
         <CompareTable headers={COMPARE.headers} rows={COMPARE.rows} />
         <p className="mx-auto mt-4 max-w-4xl text-[13px] text-slate-500">
           More detail:{" "}
@@ -229,6 +237,18 @@ export default function ContractorEmailListPage() {
           and{" "}
           <Link href="/blog/can-spam-cold-email-contractors" className="font-semibold text-fuchsia-700 hover:underline">
             CAN-SPAM for contractor outreach
+          </Link>
+          . Selling to one trade? Build an{" "}
+          <Link href="/email-lists/hvac" className="font-semibold text-fuchsia-700 hover:underline">
+            HVAC contractor email list
+          </Link>
+          , start from the{" "}
+          <Link href="/contractor-list" className="font-semibold text-fuchsia-700 hover:underline">
+            contractor list
+          </Link>{" "}
+          or check{" "}
+          <Link href="/pricing" className="font-semibold text-fuchsia-700 hover:underline">
+            pricing per lead
           </Link>
           .
         </p>

@@ -12,6 +12,16 @@ export type TradeHubContent = {
   /** Common mistakes agencies make when pitching this trade. Each starts with a short sentence. */
   mistakes?: string[];
   faqs: Array<{ q: string; a: string }>;
+  /** Optional page-plan overrides for hubs that received their own copy. */
+  h1?: string;
+  /** Replaces the generic trade angle in "Why agencies pitch ..." */
+  whyPitch?: string;
+  /** In-text links shown after the "Why agencies pitch ..." copy. */
+  pitchLinks?: Array<{ href: string; label: string }>;
+  /** Replaces the description of the "What you get on every lead" section. */
+  leadDataIntro?: string;
+  /** Shows the Updated line and the Key facts pricing line (money pages). */
+  aeo?: boolean;
 };
 
 export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
@@ -60,8 +70,18 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   hvac: {
     quickAnswer: {
       q: "How do agencies find HVAC contractor leads?",
-      a: "Agencies find HVAC contractor leads by searching live Google data for heating and air-conditioning companies by city or state, then targeting owner-run businesses with good reviews but weak websites, no maintenance-plan offers or no ads. Contractor Leads adds owner names, verified emails and AI scores so you can rank who to pitch first.",
+      a: "Search HVAC in your target city or state, check the website status and reviews on each lead, and start with businesses that clearly need help: no website, few reviews or no online booking. Contractor Leads adds owner names, verified emails where available and AI scores, so you can rank who to pitch first.",
     },
+    h1: "Find HVAC Leads for Your Agency",
+    whyPitch:
+      "HVAC jobs are high value, demand peaks every summer and winter, and many owners still lose calls after hours. Clear wins like booking, reviews and ads are easy to pitch.",
+    pitchLinks: [
+      { href: "/contractor-list", label: "contractor list" },
+      { href: "/businesses-without-websites", label: "list of businesses without websites" },
+    ],
+    leadDataIntro:
+      "Every HVAC lead comes with the company name, phone and address, website status and review count, a verified email where available, and a lead score.",
+    aeo: true,
     buys: [
       "Google Ads and Local Services Ads for AC repair, furnace repair and replacement",
       "Maintenance-plan and tune-up campaigns to existing customers",

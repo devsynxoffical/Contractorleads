@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ComponentType, ReactNode } from "react";
 import { HiOutlineCheck, HiOutlineXMark } from "react-icons/hi2";
 import { SPEAKABLE_CLASS } from "@/components/seo/json-ld";
+import { ADMIN_PLANS, PLAN_MONTHLY_CREDITS, STARTER_FREE_LEADS } from "@/lib/plans";
 
 /** Shared blocks for the keyword landing pages (/contractor-email-list, /businesses-without-websites, ...). */
 
@@ -15,6 +16,37 @@ export function HeroChecks({ items }: { items: string[] }) {
         </span>
       ))}
     </div>
+  );
+}
+
+type PaidPlanId = "starter" | "growth" | "agency";
+
+function planPriceLabel(id: PaidPlanId): string {
+  const price = ADMIN_PLANS.find((p) => p.value === id)?.priceMonthly ?? 0;
+  return `$${Number.isInteger(price) ? price : price.toFixed(2)}`;
+}
+
+function creditsLabel(id: PaidPlanId): string {
+  return PLAN_MONTHLY_CREDITS[id].toLocaleString("en-US");
+}
+
+/** Pricing facts for answer engines, built from the plan catalog in src/lib/plans.ts. */
+export function keyFactsText(): string {
+  return (
+    `plans from ${planPriceLabel("starter")} a month for ${creditsLabel("starter")} credits, ` +
+    `${planPriceLabel("growth")} for ${creditsLabel("growth")}, ${planPriceLabel("agency")} for ${creditsLabel("agency")}. ` +
+    `1 credit = 1 lead. First ${STARTER_FREE_LEADS} leads free, no credit card.`
+  );
+}
+
+/** Small muted "Key facts" line placed next to a page's quick answer. */
+export function KeyFacts({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
+  const dark = tone === "dark";
+  return (
+    <p className={`text-[13px] leading-relaxed ${dark ? "text-white/55" : "text-slate-500"} ${className}`}>
+      <span className={`font-semibold ${dark ? "text-white/75" : "text-slate-700"}`}>Key facts:</span>{" "}
+      {keyFactsText()}
+    </p>
   );
 }
 

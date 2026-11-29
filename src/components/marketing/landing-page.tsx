@@ -17,6 +17,7 @@ import {
 import { buildMetadata } from "@/lib/seo";
 import { NOINDEX_LANDING_SLUGS, getLandingPage, type LandingPage } from "@/lib/landing-pages";
 import { pageUpdated } from "@/lib/page-dates";
+import { KeyFacts } from "@/components/marketing/keyword-page-parts";
 
 /** Product facts used as the proof block until client case studies are published. */
 const PROOF_FACTS = [
@@ -38,7 +39,11 @@ export function landingMetadata(slug: string): Metadata {
   });
 }
 
-export function LandingPageView({ slug }: { slug: string }) {
+/**
+ * `aeo` adds the answer-engine blocks used on money pages: an "Updated" line under the H1
+ * and the Key facts pricing line under the quick answer.
+ */
+export function LandingPageView({ slug, aeo = false }: { slug: string; aeo?: boolean }) {
   const page = getLandingPage(slug);
   if (!page) notFound();
   const path = `/${page.slug}`;
@@ -73,7 +78,12 @@ export function LandingPageView({ slug }: { slug: string }) {
         ]}
       />
 
-      <MarketingSubpageHero eyebrow={page.eyebrow} title={page.h1} description={page.heroDescription}>
+      <MarketingSubpageHero
+        eyebrow={page.eyebrow}
+        title={page.h1}
+        description={page.heroDescription}
+        updated={aeo ? pageUpdated(path) : undefined}
+      >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href={page.cta.href}
@@ -98,6 +108,7 @@ export function LandingPageView({ slug }: { slug: string }) {
             {page.quickAnswer.q}
           </h2>
           <p className={`${SPEAKABLE_CLASS} mt-3 text-[15.5px] leading-relaxed text-slate-700`}>{page.quickAnswer.a}</p>
+          {aeo ? <KeyFacts className="mt-3" /> : null}
         </section>
 
         <p className="mt-8 text-[16px] leading-relaxed text-slate-700">

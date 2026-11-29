@@ -6,11 +6,11 @@
  * whenever its visible content changes (not for code-only changes).
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-11-26",
+  "/": "2026-11-29",
   "/features": "2026-11-26",
-  "/pricing": "2026-11-16",
+  "/pricing": "2026-11-29",
   "/contractor-lead-generation-software": "2026-11-05",
-  "/google-maps-scraper": "2026-11-05",
+  "/google-maps-scraper": "2026-11-29",
   "/apollo-alternative": "2026-11-03",
   "/alternatives": "2026-11-03",
   "/industries": "2026-11-17",
@@ -27,11 +27,11 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/contractor-lead-management": "2026-11-05",
   "/contractor-crm": "2026-11-05",
   "/sms-marketing-for-contractors": "2026-11-05",
-  "/contractor-email-finder": "2026-11-16",
-  "/contractor-list": "2026-11-20",
-  "/contractor-email-list": "2026-11-20",
-  "/businesses-without-websites": "2026-11-20",
-  "/local-business-email-list": "2026-11-20",
+  "/contractor-email-finder": "2026-11-29",
+  "/contractor-list": "2026-11-29",
+  "/contractor-email-list": "2026-11-29",
+  "/businesses-without-websites": "2026-11-29",
+  "/local-business-email-list": "2026-11-29",
   // Contractor email list pages (6 November)
   "/email-lists/roofing": "2026-11-06",
   "/email-lists/hvac": "2026-11-06",
@@ -45,7 +45,7 @@ export const PAGE_UPDATED: Record<string, string> = {
 /** Trade hubs that received trade-specific content on this date. */
 export const TRADE_HUB_UPDATED: Record<string, string> = {
   roofing: "2026-11-16",
-  hvac: "2026-11-23",
+  hvac: "2026-11-29",
   plumbing: "2026-11-16",
   electrical: "2026-11-16",
   solar: "2026-11-16",
@@ -81,4 +81,16 @@ export const ALTERNATIVES_DEFAULT_UPDATED = "2026-11-03";
 
 export function pageUpdated(path: string, fallback = "2026-11-03"): string {
   return PAGE_UPDATED[path] ?? fallback;
+}
+
+/** Last content change of a trade hub (/industries/[slug]). */
+export function tradeHubUpdated(slug: string): string {
+  return TRADE_HUB_UPDATED[slug] ?? TRADE_HUB_DEFAULT_UPDATED;
+}
+
+/** Visible "Updated November 2026" label for an ISO date (month and year, UTC). */
+export function formatUpdatedLabel(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  const month = d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  return `Updated ${month}`;
 }

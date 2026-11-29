@@ -23,6 +23,7 @@ import { usePrefersReducedMotion } from "./marketing-motion";
 import { MarketingAuthActions, useMarketingSession } from "./marketing-auth-actions";
 import { MarketingMobileNav } from "./marketing-mobile-nav";
 import { HeroObject } from "./hero-object";
+import { formatUpdatedLabel, pageUpdated } from "@/lib/page-dates";
 
 const NAV = [
   { href: "/features", label: "Features" },
@@ -286,7 +287,8 @@ function ActivityCard({ reduced, delay }: { reduced: boolean; delay: number }) {
 }
 
 const HEADLINE_WORDS = ["Lead", "generation", "for", "marketing", "agencies,"];
-const HEADLINE_ACCENT = ["scored", "and", "ready", "to", "dial."];
+const HEADLINE_ACCENT = ["scored", "and", "ready", "to", "pitch."];
+const HOME_UPDATED = pageUpdated("/");
 
 export function MarketingHeroSyntra() {
   const reduced = usePrefersReducedMotion();
@@ -358,6 +360,9 @@ export function MarketingHeroSyntra() {
                 </span>
               ))}
             </h1>
+            <p className="hero-rise mt-2 text-[12px] font-medium text-white/45" style={{ animationDelay: "0.28s" }}>
+              <time dateTime={HOME_UPDATED}>{formatUpdatedLabel(HOME_UPDATED)}</time>
+            </p>
             <p
               className="hero-rise mt-4 max-w-md text-[15.5px] leading-relaxed text-white/65"
               style={{ animationDelay: "0.3s" }}

@@ -13,7 +13,9 @@ import {
   SPEAKABLE_CLASS,
   speakablePageJsonLd,
 } from "@/components/seo/json-ld";
+import { KeyFacts } from "@/components/marketing/keyword-page-parts";
 import { buildMetadata } from "@/lib/seo";
+import { pageUpdated } from "@/lib/page-dates";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contractor Leads Pricing: Find Leads From $19.99/mo",
@@ -86,6 +88,7 @@ export default async function PricingPage() {
       <MarketingSubpageHero
         eyebrow="Transparent Plans"
         title="Contractor Leads pricing: plans from $19.99"
+        updated={pageUpdated("/pricing")}
         description="Pick the plan that matches how many leads you contact each month. Start free with 10 leads, prove ROI, and scale your outbound engine."
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -116,6 +119,7 @@ export default async function PricingPage() {
             live Google data, an owner name where available, AI scores and outreach scripts. Larger
             plans lower the cost per lead to under 2 cents.
           </p>
+          <KeyFacts className="mt-3" />
         </div>
       </section>
 

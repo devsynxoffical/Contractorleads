@@ -7,6 +7,7 @@ import { MarketingScrollProgress } from "./marketing-motion";
 import { MarketingMobileNav } from "./marketing-mobile-nav";
 import { MarketingAuthActions } from "./marketing-auth-actions";
 import { MarketingSiteFooter } from "./marketing-site-footer";
+import { formatUpdatedLabel } from "@/lib/page-dates";
 
 const NAV = [
   { href: "/features", label: "Features" },
@@ -65,11 +66,14 @@ export function MarketingSubpageHero({
   eyebrow,
   title,
   description,
+  updated,
   children,
 }: {
   eyebrow?: string;
   title: string;
   description: string;
+  /** ISO date of the last content change; shows a subtle "Updated Month Year" line under the H1. */
+  updated?: string;
   children?: ReactNode;
 }) {
   return (
@@ -91,6 +95,11 @@ export function MarketingSubpageHero({
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,3.25rem)] font-semibold tracking-tight text-white">
           {title}
         </h1>
+        {updated ? (
+          <p className="mt-2 text-[12px] font-medium text-white/45">
+            <time dateTime={updated}>{formatUpdatedLabel(updated)}</time>
+          </p>
+        ) : null}
         <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-white/65">
           {description}
         </p>
