@@ -34,7 +34,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
     growth: "rising",
     cluster: "agency-growth",
     publishedDate: PUBLISHED,
-    updatedDate: "2026-11-23",
+    updatedDate: "2026-11-30",
     readingMinutes: 12,
     author: AUTHOR,
     relatedIndustries: ["landscaping", "painting", "cleaning-services", "concrete", "fencing"],
@@ -119,7 +119,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       {
         heading: "Weak websites: the bigger market",
         level: 2,
-        body: "Businesses with no site at all are a small share of any market, so the larger group to target is businesses whose site is not doing its job. They already believe in having a website, which makes the conversation easier.",
+        body: "Businesses with no site at all are a small share of any market, so the larger group to target is businesses whose site is not doing its job. They already believe in having a website, which makes the conversation easier. Our guide on [how to find businesses with bad websites](/blog/how-to-find-businesses-with-bad-websites) shows how to spot them quickly.",
         table: {
           headers: ["Sign of a weak site", "How to check", "What to pitch"],
           rows: [
@@ -287,7 +287,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
     growth: "steady",
     cluster: "agency-growth",
     publishedDate: PUBLISHED,
-    updatedDate: "2026-11-23",
+    updatedDate: "2026-11-30",
     readingMinutes: 11,
     author: AUTHOR,
     relatedIndustries: ["roofing", "hvac", "plumbing", "remodeling"],
@@ -341,7 +341,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       {
         heading: "Outbound: the channel to start with",
         level: 2,
-        body: "Outbound is the only channel you fully control from day one. Build a list of businesses in your niche, score them by the gap you sell, and write two or three lines that name that gap. [Contractor Leads](/contractor-lead-generation-software) does the list and scoring step for contractors; our [cold email guide](/blog/cold-email-for-agencies) and [subject line examples](/blog/cold-email-subject-lines-for-contractors) cover the writing. A [contractor directory you can export](/contractor-list) is a quick way to build that first list if your niche is home services.",
+        body: "Outbound is the only channel you fully control from day one. Build a list of businesses in your niche, score them by the gap you sell, and write two or three lines that name that gap. [Contractor Leads](/contractor-lead-generation-software) does the list and scoring step for contractors; our [cold email guide](/blog/cold-email-for-agencies) and [subject line examples](/blog/cold-email-subject-lines-for-contractors) cover the writing. A [contractor directory you can export](/contractor-list) is a quick way to build that first list if your niche is home services. If you sell website redesigns, start with [businesses that have bad websites](/blog/how-to-find-businesses-with-bad-websites).",
       },
       {
         heading: "Referrals and partnerships",
