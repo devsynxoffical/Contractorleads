@@ -193,7 +193,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
     author: AUTHOR,
     relatedIndustries: ["plumbing", "hvac", "electrical"],
     directAnswer:
-      "Plumbing contractor leads, for agencies, are plumbing businesses with a visible marketing gap and an owner you can reach. The best have strong reviews but no website, weak local rankings, or no Local Services Ads while competitors run them. Pull plumbers from live Google data, score their gaps, confirm the owner, and open with the emergency calls they are losing.",
+      "Plumbing contractor leads, for agencies, are plumbing businesses with a visible marketing gap and an owner you can reach. The best have strong reviews but no website, weak local rankings, or no Local Services Ads while competitors run them. Pull plumbers from live Google data, score their gaps, confirm the owner, and open with the emergency calls they lose.",
     summary:
       "The plumbing-specific playbook: why plumbers buy marketing, which signals mark a ready-to-buy shop, what to pitch, and a seven-day outreach sequence with scripts.",
     faqs: [

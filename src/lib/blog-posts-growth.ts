@@ -40,7 +40,7 @@ export const GROWTH_POSTS: BlogPost[] = [
     author: AUTHOR,
     relatedIndustries: ["roofing", "hvac", "plumbing", "electrical", "solar"],
     directAnswer:
-      "Contractor leads typically cost $20 to $400 each in 2026, depending on trade and channel. Shared marketplace leads run $20 to $150, Google Local Services Ads $35 to $250 per valid call, and Google Search Ads $40 to $300. Roofing and solar cost the most. Judge any price by cost per booked job, which should stay under about 10 percent of the average ticket.",
+      "Contractor leads typically cost $20 to $400 each in 2026, depending on trade and channel. Shared marketplace leads run $20 to $150, Google Local Services Ads $35 to $250 per valid call, and Google Search Ads $40 to $300. Roofing and solar cost the most. Judge any price by cost per booked job, ideally under 10 percent of the ticket.",
     summary:
       "Cost-per-lead benchmarks for the main home-service trades across every major channel, how to judge whether a cost is good, and how agencies should price lead generation.",
     faqs: [

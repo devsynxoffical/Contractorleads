@@ -4,10 +4,6 @@ import {
   HiOutlineArrowRight,
   HiOutlineCheck,
   HiOutlineGlobeAlt,
-  HiOutlineSparkles,
-  HiOutlineUserCircle,
-  HiOutlineXMark,
-  HiOutlineArrowPath,
   HiOutlineBriefcase,
 } from "react-icons/hi2";
 import { MarketingSiteShell } from "@/components/marketing/marketing-site-shell";
@@ -15,7 +11,6 @@ import {
   SubpageCtaBand,
   SubpageSection,
 } from "@/components/marketing/marketing-subpage";
-import { Reveal } from "@/components/marketing/marketing-ui";
 import {
   JsonLd,
   breadcrumbJsonLd,
@@ -339,7 +334,7 @@ export default function ApolloAlternativePage() {
               Built-in pipeline CRM
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
-              Track leads through New, Contacted, Meeting, and Won, or push them to GoHighLevel
+              Track leads through New, Contacted, Qualified and Closed, or push them to GoHighLevel
               on Growth and above.
             </p>
           </div>
