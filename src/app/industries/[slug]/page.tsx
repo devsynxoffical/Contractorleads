@@ -87,7 +87,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   ];
   return buildMetadata({
     title,
-    description: pickMetaText(descOptions, 140, 158),
+    description: pickMetaText(descOptions, 140, 155),
     path: `/industries/${trade.slug}`,
     keywords: [
       ...(isGc ? ["construction leads", "find construction leads", "commercial construction leads"] : []),

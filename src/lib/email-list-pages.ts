@@ -1,4 +1,5 @@
 import type { LandingPage } from "@/lib/landing-pages";
+import { ADMIN_PLANS, PLAN_MONTHLY_CREDITS, STARTER_FREE_LEADS } from "@/lib/plans";
 
 /**
  * "[Trade] email list" pages (/email-lists and /email-lists/[trade]).
@@ -12,9 +13,15 @@ import type { LandingPage } from "@/lib/landing-pages";
  * state links and FAQs, so the pages are not one template with the trade name swapped.
  * No record counts or accuracy rates are claimed: the size of a list depends on the
  * area searched, and we do not publish numbers we cannot back up.
+ *
+ * Page standard: one H1 with the main keyword, a 40-60 word direct answer, question-style
+ * section headings, numbered how-to steps, pricing from src/lib/plans.ts, buy vs build
+ * comparison, 5-8 FAQs of 40-80 words, links to the parent page, the trade hub, the
+ * trade blog post and pricing. Dates live in src/lib/page-dates.ts ("/email-lists/<slug>").
  */
 
 type TradeListInput = {
+  /** Trade slug from TRADE_PAGES in src/lib/seo.ts (also the /industries/[slug] hub). */
   slug: string;
   /** "Roofing" */
   name: string;
@@ -24,6 +31,12 @@ type TradeListInput = {
   plural: string;
   /** Short owner word: "roofers", "HVAC owners" */
   people: string;
+  /** Main keyword when it is not "<noun> email list", e.g. "landscaping email list". */
+  keyword?: string;
+  /** Trade name as shown in the app's trade picker when it differs from `name`. */
+  appTrade?: string;
+  /** The trade's agency playbook on the blog ("[trade] leads" keyword). */
+  blogPost?: { slug: string; label: string };
   titleTag: string;
   metaDescription: string;
   secondaryKeywords: string[];
@@ -39,10 +52,27 @@ type TradeListInput = {
 
 const PARENT = { name: "Contractor email list", path: "/contractor-email-list" };
 
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+const keywordOf = (t: TradeListInput) => t.keyword ?? `${t.noun} email list`;
+/** "a" or "an" for the word that follows. */
+const article = (x: string) => (/^[aeiou]/i.test(x) || /^hvac/i.test(x) ? "an" : "a");
+/** Lower-case a trade name for running text, keeping acronyms such as "HVAC". */
+const lowerName = (x: string) => (x === x.toUpperCase() ? x : x.toLowerCase());
+
+function priceLabel(id: "starter" | "growth" | "agency"): string {
+  const price = ADMIN_PLANS.find((p) => p.value === id)?.priceMonthly ?? 0;
+  return `$${Number.isInteger(price) ? price : price.toFixed(2)}`;
+}
+
+function planLine(id: "starter" | "growth" | "agency", label: string): string {
+  return `${label}: ${priceLabel(id)} a month for ${PLAN_MONTHLY_CREDITS[id].toLocaleString("en-US")} credits`;
+}
+
 function buyVsBuild(t: TradeListInput) {
+  const kw = keywordOf(t);
   return {
-    heading: `Buying a ${t.noun} email list vs building one`,
-    body: `Most "${t.name.toLowerCase()} email list" results sell a spreadsheet compiled weeks or months earlier. Contractor Leads works the other way: you choose the area, it pulls the ${t.plural} listed on Google today, finds the owner and checks every address before you export. Our [buy vs build guide](/blog/buy-vs-build-contractor-email-list) covers the trade-offs in detail.`,
+    heading: `Should you buy ${article(kw)} ${kw} or build one?`,
+    body: `Most "${kw}" results sell a spreadsheet compiled weeks or months earlier. Contractor Leads works the other way: you choose the area, it pulls the ${t.plural} listed on Google today, finds the owner and checks every address before you export. Our [buy vs build guide](/blog/buy-vs-build-contractor-email-list) covers the trade-offs in detail.`,
     table: {
       headers: ["", "Bought list", "Built in Contractor Leads"],
       rows: [
@@ -59,7 +89,7 @@ function buyVsBuild(t: TradeListInput) {
 
 function fields(t: TradeListInput) {
   return {
-    heading: `What each ${t.noun} record includes`,
+    heading: `What does each ${t.noun} record include?`,
     body: `Every row is a real business, not a guessed address. Fields that cannot be confirmed are left blank instead of filled with a pattern guess.`,
     table: {
       headers: ["Field", "Why it matters"],
@@ -75,23 +105,46 @@ function fields(t: TradeListInput) {
   };
 }
 
-function howTo(t: TradeListInput) {
+function buyersSection(t: TradeListInput) {
+  const kw = keywordOf(t);
+  const playbook = t.blogPost
+    ? ` For how agencies find, qualify and pitch these businesses, read [${t.blogPost.label}](/blog/${t.blogPost.slug}).`
+    : "";
   return {
-    heading: `How to build a ${t.noun} email list in five steps`,
-    body: `The whole process runs inside Contractor Leads and takes minutes for a city-sized list.`,
-    bullets: [
-      `Pick ${t.name} as the trade and choose a market: a city, a county, a radius or a whole state (see the [${t.name.toLowerCase()} leads hub](/industries/${t.slug}))`,
-      `Filter by rating, review count and AI scores to keep the ${t.plural} that fit your offer`,
-      "Run owner enrichment to add decision-maker names and emails where they can be verified",
-      "Export only emails marked safe, or keep catch-all addresses in a separate, slower campaign",
-      "Send from a warmed-up mailbox in small daily batches, with a clear opt-out in every email",
-    ],
+    heading: `Who is ${article(kw)} ${kw} for?`,
+    body: `It is for teams that sell to ${t.plural} and use the list for outbound email, calling and direct mail. It is not a source of homeowner jobs: Contractor Leads finds businesses to sell to, not customers for them.${playbook}`,
+    bullets: t.buyers,
+  };
+}
+
+function howTo(t: TradeListInput) {
+  const kw = keywordOf(t);
+  const steps = [
+    `Pick ${t.appTrade ?? t.name} as the trade and choose a market: a city, a county, a radius or a whole state (see the [${lowerName(t.name)} leads hub](/industries/${t.slug}))`,
+    `Filter by rating, review count and AI scores to keep the ${t.plural} that fit your offer`,
+    "Run owner enrichment to add decision-maker names and emails where they can be verified",
+    "Export only emails marked safe to CSV or Excel, or send them to GoHighLevel, HubSpot or Zapier, and keep catch-all addresses for a separate, slower campaign",
+    "Send from a warmed-up mailbox in small daily batches, with a clear opt-out in every email",
+  ];
+  return {
+    heading: `How do you build ${article(kw)} ${kw}?`,
+    body: `The whole process runs inside Contractor Leads in five steps and takes minutes for a city-sized list.`,
+    bullets: steps.map((s, i) => `Step ${i + 1}: ${s}`),
+  };
+}
+
+function pricing(t: TradeListInput) {
+  const kw = keywordOf(t);
+  return {
+    heading: `How much does ${article(kw)} ${kw} cost?`,
+    body: `You pay per lead, not per list: 1 credit = 1 lead, and your first ${STARTER_FREE_LEADS} leads are free with no credit card. A list of 200 ${t.plural} uses 200 credits, so you can test a small area before you widen the search. See [pricing](/pricing) for what each plan includes.`,
+    bullets: [planLine("starter", "Starter"), planLine("growth", "Growth"), planLine("agency", "Agency")],
   };
 }
 
 function compliance(t: TradeListInput) {
   return {
-    heading: `Emailing ${t.people} legally`,
+    heading: `How do you email ${t.people} legally?`,
     body: `In the US, cold email to businesses is allowed under the CAN-SPAM Act when you identify yourself honestly, use an accurate subject line, include a physical postal address and honour opt-outs within 10 business days. The rules apply to every email you send, so build them into the template rather than the list. Our [CAN-SPAM guide for contractor outreach](/blog/can-spam-cold-email-contractors) has a checklist. Outside the US, Canada (CASL), the UK and the EU have stricter rules.`,
     callout: {
       title: "Keep bounces low",
@@ -101,54 +154,51 @@ function compliance(t: TradeListInput) {
 }
 
 function tradePage(t: TradeListInput): LandingPage {
-  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const kw = keywordOf(t);
   const stateLinks = t.states.map(([slug, name]) => `[${t.plural} in ${name}](/industries/${t.slug}/${slug})`);
   return {
     slug: `email-lists/${t.slug}`,
     kind: "product",
-    serviceType: `${cap(t.noun)} email list`,
-    primaryKeyword: `${t.noun} email list`,
+    serviceType: cap(kw),
+    primaryKeyword: kw,
     secondaryKeywords: t.secondaryKeywords,
     titleTag: t.titleTag,
     metaDescription: t.metaDescription,
     breadcrumb: `${t.name} email list`,
     parent: PARENT,
     eyebrow: `${t.name} email list`,
-    h1: `${cap(t.noun)} email list, built fresh and verified`,
-    heroDescription: `Build a ${t.noun} email list for any area from live Google data, with owner names and every email checked before you send.`,
+    h1: `${cap(kw)}, built fresh and verified`,
+    heroDescription: `Build ${article(kw)} ${kw} for any area from live Google data, with owner names and every email checked before you send.`,
     quickAnswer: {
-      q: `How do I get a ${t.noun} email list?`,
-      a: `Choose ${t.name} and an area in Contractor Leads. It pulls the ${t.plural} listed on Google there, finds owner names and emails from their websites and public sources, and labels every address safe, catch-all, role-based or invalid. ${t.quickAnswerExtra}`,
+      q: `How do I get ${article(kw)} ${kw}?`,
+      a: `Choose ${t.appTrade ?? t.name} and an area in Contractor Leads. It pulls the ${t.plural} listed on Google there, finds owner names and emails from their websites and public sources, and labels every address safe, catch-all, role-based or invalid. ${t.quickAnswerExtra}`,
     },
-    intro: `A ${t.noun} email list is only as good as the day it was made. Contractor Leads builds yours when you need it: the ${t.plural} on Google in the area you choose, the owner behind each one where it can be confirmed, and an email checked before it reaches your campaign. You start with 10 free leads and pay 1 credit per lead after that.`,
+    intro: `${cap(article(kw))} ${kw} is only as good as the day it was made. Contractor Leads builds yours when you need it: the ${t.plural} on Google in the area you choose, the owner behind each one where it can be confirmed, and an email checked before it reaches your campaign. You start with ${STARTER_FREE_LEADS} free leads and pay 1 credit per lead after that.`,
     sections: [
       buyVsBuild(t),
       fields(t),
       {
-        heading: `${t.name} segments worth separating`,
+        heading: `Which ${lowerName(t.name)} segments should you separate?`,
         body: `${t.name} is not one market. Splitting your list by segment lets you write a first line that fits the business.`,
         table: { headers: ["Segment", "What to know before you email"], rows: t.segments },
       },
-      {
-        heading: `Who uses a ${t.noun} email list`,
-        body: `Teams that sell to ${t.plural} use these lists for outbound email, calling and direct mail.`,
-        bullets: t.buyers,
-      },
+      buyersSection(t),
       howTo(t),
+      pricing(t),
       {
-        heading: `Licensing, timing and how ${t.people} read email`,
+        heading: `What should you know about licensing, timing and how ${t.people} read email?`,
         body: `${t.license} ${t.timing} ${t.contactHabits}`,
       },
       {
-        heading: `${cap(t.plural)} by state`,
+        heading: `Which states should you start with for ${t.plural}?`,
         body: `Start with a state page to see the market, then search any city in it: ${stateLinks.join(", ")}.`,
       },
       compliance(t),
     ],
     faqs: [
       {
-        q: `Can I buy a ${t.noun} email list from Contractor Leads?`,
-        a: `We do not sell a pre-made list. You build your own from live Google data for the area you choose, which keeps it current and limited to the ${t.plural} you actually want. Your first 10 leads are free, then each lead costs 1 credit, and you can export to CSV or Excel at any time.`,
+        q: `Can I buy ${article(kw)} ${kw} from Contractor Leads?`,
+        a: `We do not sell a pre-made list. You build your own from live Google data for the area you choose, which keeps it current and limited to the ${t.plural} you actually want. Your first ${STARTER_FREE_LEADS} leads are free, then each lead costs 1 credit, and you can export to CSV or Excel at any time.`,
       },
       {
         q: `How accurate are the ${t.noun} emails?`,
@@ -162,16 +212,17 @@ function tradePage(t: TradeListInput): LandingPage {
     ],
     related: [
       { href: "/contractor-email-list", label: "All contractor email lists" },
-      { href: `/industries/${t.slug}`, label: `${cap(t.noun)} leads` },
+      { href: `/industries/${t.slug}`, label: `${cap(t.noun)} leads by city and state` },
+      ...(t.blogPost ? [{ href: `/blog/${t.blogPost.slug}`, label: t.blogPost.label }] : []),
       { href: "/contractor-email-finder", label: "Contractor email finder" },
       { href: "/blog/buy-vs-build-contractor-email-list", label: "Buy vs build an email list" },
       { href: "/blog/can-spam-cold-email-contractors", label: "CAN-SPAM for contractor outreach" },
       { href: "/pricing", label: "Pricing and free leads" },
     ],
-    cta: { href: "/register", label: `Build a ${t.name.toLowerCase()} list free` },
+    cta: { href: "/register", label: `Build ${article(t.name)} ${lowerName(t.name)} list free` },
     ctaBand: {
-      title: `Build your ${t.noun} email list today`,
-      description: `Pick an area, add owner names and verified emails, and export. Your first 10 leads are free, no card needed.`,
+      title: `Build your ${kw} today`,
+      description: `Pick an area, add owner names and verified emails, and export. Your first ${STARTER_FREE_LEADS} leads are free, no card needed.`,
     },
   };
 }
@@ -179,6 +230,7 @@ function tradePage(t: TradeListInput): LandingPage {
 const TRADES: TradeListInput[] = [
   {
     slug: "roofing",
+    blogPost: { slug: "how-to-get-more-roofing-leads", label: "How to get more roofing leads" },
     name: "Roofing",
     noun: "roofing contractor",
     plural: "roofing companies",
@@ -214,10 +266,19 @@ const TRADES: TradeListInput[] = [
         q: "Can I target storm-hit areas with a roofing email list?",
         a: "Yes. Search the counties or cities affected by a storm and build a list for just that area. Restoration roofers there are busy, so short, specific emails and a follow-up a week or two later usually work better than a long pitch on day one.",
       },
+      {
+        q: "What do roofing companies usually buy from vendors?",
+        a: "Most often marketing that brings in replacement and repair jobs: websites, local SEO, Google Ads, Local Services Ads and review tools. Many also buy measurement and estimating software, a CRM and financing they can offer homeowners. Offers tied to more signed jobs or faster estimates tend to get more attention than general brand work.",
+      },
+      {
+        q: "Can I find roofers with no website or few reviews?",
+        a: "Yes. Each roofing company record shows whether it has a website, its Google rating and review count, its Meta ad status and AI scores for website, SEO, ads and marketing. Filter for roofers with no site, few reviews or no ads to build a list of businesses with a visible gap your offer can fix.",
+      },
     ],
   },
   {
     slug: "hvac",
+    blogPost: { slug: "hvac-marketing-agency", label: "How to pitch HVAC owners as an agency" },
     name: "HVAC",
     noun: "HVAC contractor",
     plural: "HVAC companies",
@@ -253,10 +314,19 @@ const TRADES: TradeListInput[] = [
         q: "When is the best time to email HVAC contractors?",
         a: "Before the busy seasons: roughly February to April before cooling season and August to September before heating season. Avoid the first days of a heat wave or cold snap, when owners and technicians are fully booked and unlikely to read sales email.",
       },
+      {
+        q: "Can I tell which HVAC companies already run ads?",
+        a: "Yes. Each HVAC company record shows its Meta ad status and AI scores for website, SEO and ads, so you can split shops that already advertise from those that do not. The first group may want better results from current spend, while the second needs a starting point, so each group should get a different email.",
+      },
+      {
+        q: "Can I send an HVAC contractor list to my CRM?",
+        a: "Yes. Export the list to CSV or Excel, or send it to GoHighLevel, HubSpot or Zapier, and run your sequence from there. Keep the email status column so you can send to safe addresses first and treat catch-all addresses separately, and keep the AI scores to write a first line about a real gap.",
+      },
     ],
   },
   {
     slug: "plumbing",
+    blogPost: { slug: "plumbing-contractor-leads", label: "Plumbing contractor leads for agencies" },
     name: "Plumbing",
     noun: "plumbing contractor",
     plural: "plumbing companies",
@@ -296,6 +366,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "electrical",
+    blogPost: { slug: "electrical-contractor-leads", label: "Electrical contractor leads for agencies" },
     name: "Electrical",
     noun: "electrical contractor",
     plural: "electrical contractors",
@@ -335,6 +406,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "solar",
+    blogPost: { slug: "solar-contractor-leads", label: "Solar contractor leads for agencies" },
     name: "Solar",
     noun: "solar installer",
     plural: "solar companies",
@@ -374,6 +446,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "general-contractors",
+    blogPost: { slug: "general-contractor-leads", label: "General contractor leads for agencies" },
     name: "General contractor",
     noun: "general contractor",
     plural: "general contractors",
@@ -413,6 +486,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "remodeling",
+    blogPost: { slug: "remodeling-contractor-leads", label: "Remodeling contractor leads for agencies" },
     name: "Remodeling",
     noun: "remodeling contractor",
     plural: "remodeling companies",
@@ -447,6 +521,298 @@ const TRADES: TradeListInput[] = [
       {
         q: "What do remodelers usually buy from vendors?",
         a: "Most often marketing that shows their work (websites, project galleries, Houzz and Google profiles), financing they can offer homeowners, and materials or software that shorten the time from design to signed contract. Offers tied to bigger average jobs or fewer lost quotes get the most attention.",
+      },
+    ],
+  },
+  {
+    slug: "landscaping",
+    name: "Landscaping",
+    noun: "landscaping company",
+    plural: "landscaping companies",
+    people: "landscapers",
+    keyword: "landscaping email list",
+    blogPost: { slug: "landscaping-leads", label: "Landscaping leads for agencies" },
+    titleTag: "Landscaping Email List: Verified Owner Contacts by Area",
+    metaDescription: "Build a landscaping email list for any city or state from live Google data, with owner names and checked emails ready before spring. 10 free leads.",
+    secondaryKeywords: ["landscaper email list", "lawn care company email list", "list of landscaping companies", "landscaping contractors list"],
+    quickAnswerExtra: "Split lawn maintenance crews from design-build and hardscape firms, and email them in late winter before the spring rush.",
+    segments: [
+      ["Lawn care and maintenance", "Recurring weekly or seasonal contracts; route density and retention matter most"],
+      ["Landscape design and installation", "Project work with higher tickets; portfolio photos sell the job"],
+      ["Hardscaping and outdoor living", "Patios, walls, outdoor kitchens; long sales cycles and big jobs"],
+      ["Irrigation and lighting", "Specialist installs and service calls; often paired with maintenance"],
+      ["Commercial grounds and snow removal", "HOAs, property managers and businesses; contracts and bids, year-round in colder areas"],
+    ],
+    buyers: [
+      "Marketing agencies selling local SEO, Google Ads and websites with project galleries",
+      "Equipment dealers for mowers, trimmers and trucks",
+      "Nursery, sod, stone and hardscape material suppliers",
+      "Route planning, scheduling and invoicing software",
+      "Recruiters and staffing firms hiring seasonal crews",
+    ],
+    license: "Licensing for landscaping depends on the work and the state. Basic lawn care often needs only a business license, while applying pesticides or herbicides usually requires a state applicator license, and irrigation or larger hardscape jobs can fall under contractor licensing in some states. Check the state board before you mention credentials in an email.",
+    timing: "Landscapers plan and buy in late winter, before the spring rush; once the season starts, owners are in the field and slow to reply. Autumn clean-ups and, in colder areas, snow removal give a second window.",
+    contactHabits: "Many landscaping companies are owner-operators who check email in the evening or from a phone, so short emails with one clear question get more replies than long proposals.",
+    states: [["florida", "Florida"], ["california", "California"], ["texas", "Texas"], ["georgia", "Georgia"], ["north-carolina", "North Carolina"]],
+    faqs: [
+      {
+        q: "Can I separate lawn care companies from landscape designers?",
+        a: "Yes. Search landscaping companies in your area, then use each company's website, reviews and AI scores to tag maintenance crews, design and installation firms and hardscape specialists. Lawn care owners care about route density and recurring contracts, while design-build firms care about larger projects and portfolio photos, so each group needs its own first line.",
+      },
+      {
+        q: "When is the best time to email landscaping companies?",
+        a: "Late winter is usually best, when owners plan the season and have time to read email. Once spring work starts, most landscapers are on job sites from early morning and reply slowly. In colder areas, late autumn is a second window as maintenance slows and snow removal contracts are being planned.",
+      },
+      {
+        q: "Do landscapers use personal email addresses?",
+        a: "Many small landscaping companies list a Gmail or Outlook address on their website or Google profile instead of a company domain. Contractor Leads finds and checks those addresses as well as domain emails and labels each one, so owner-operators are not dropped from your list the way they often are with domain-only email finders.",
+      },
+      {
+        q: "Can I build a list of commercial landscaping companies only?",
+        a: "Yes, by searching your market and then keeping the companies whose websites mention HOAs, property management, commercial grounds or snow contracts. Commercial landscapers often have an office manager or estimator between you and the owner, so owner enrichment is worth running before you send, and a clear subject line about their contract work helps.",
+      },
+    ],
+  },
+  {
+    slug: "painting",
+    name: "Painting",
+    noun: "painting contractor",
+    plural: "painting companies",
+    people: "painters",
+    blogPost: { slug: "painting-contractor-leads", label: "Painting contractor leads for agencies" },
+    titleTag: "Painting Contractor Email List: Verified Owner Contacts",
+    metaDescription: "Build a painting contractor email list from live Google data: residential and commercial painters with owner names and checked emails. 10 free leads.",
+    secondaryKeywords: ["painter email list", "painting company email list", "list of painting contractors", "house painters list"],
+    quickAnswerExtra: "Separate residential repaint companies from commercial painters before you write, since they buy different services.",
+    segments: [
+      ["Residential repaint", "Interior and exterior repaints for homeowners; reviews and fast estimates win jobs"],
+      ["Cabinet painting and refinishing", "Smaller niche with strong before-and-after photos and good margins"],
+      ["Commercial painting", "Offices, retail and multifamily; bids, property managers and repeat contracts"],
+      ["New construction painting", "Work through builders and GCs; relationships matter more than search"],
+      ["Specialty coatings", "Epoxy floors, decks, staining and industrial coatings; equipment-heavy work"],
+    ],
+    buyers: [
+      "Marketing agencies selling local SEO, Google Ads and estimate-booking campaigns",
+      "Paint manufacturers and paint store reps",
+      "Spray equipment and supply dealers",
+      "Estimating, scheduling and CRM software",
+      "Recruiters hiring painters and crew leads",
+    ],
+    license: "Painting licensing varies by state: some states license painting contractors directly or require a contractor license above a set job value, while others leave it to local rules. Painters who disturb paint in homes and child-occupied buildings built before 1978 also need EPA Lead-Safe (RRP) certification, which is a useful detail to check before you email.",
+    timing: "Exterior painting is seasonal in most of the US, so painters plan in late winter and early spring. Interior and cabinet work fills the colder months, which is a good time to pitch interior-focused campaigns.",
+    contactHabits: "Painting companies are often run by an owner who also estimates jobs, so emails that arrive early in the morning or late in the afternoon, outside site hours, tend to be read first.",
+    states: [["california", "California"], ["texas", "Texas"], ["florida", "Florida"], ["new-york", "New York"], ["arizona", "Arizona"]],
+    faqs: [
+      {
+        q: "Should I separate residential and commercial painters?",
+        a: "Yes. Residential painters care about estimate requests, reviews and before-and-after photos, while commercial painters focus on bids, property managers and repeat contracts. Build one list for your area, then use each company's website and reviews to split the two groups, and write a different first line for each so the email feels relevant from the start.",
+      },
+      {
+        q: "When is the best time to email painting contractors?",
+        a: "Late winter and early spring work well for exterior painters, before their busiest months start. Interior and cabinet painters can be reached in autumn and winter, when exterior work slows in colder areas. Mid-week mornings, before crews head out, are often a better send time than Monday or Friday afternoons.",
+      },
+      {
+        q: "Can I find painters who offer cabinet refinishing or epoxy floors?",
+        a: "Yes. Search painting companies in your area, then check their websites and AI scores to tag those that list cabinet painting, epoxy coatings or staining. Specialty painters often have strong project photos but thin websites, which gives agencies and suppliers a clear reason to reach out with a specific offer.",
+      },
+      {
+        q: "What do painting companies usually buy from vendors?",
+        a: "Most often marketing that fills the estimate calendar: websites, Google Ads, local SEO and review tools. They also buy paint and spray equipment, estimating and scheduling software, and help hiring crews. Offers tied to more booked estimates or a fuller off-season schedule usually get more attention than general branding.",
+      },
+    ],
+  },
+  {
+    slug: "cleaning-services",
+    name: "Cleaning business",
+    appTrade: "Cleaning Services",
+    noun: "cleaning business",
+    plural: "cleaning companies",
+    people: "cleaning business owners",
+    blogPost: { slug: "cleaning-business-leads", label: "Cleaning business leads for agencies" },
+    titleTag: "Cleaning Business Email List: Verified Owner Contacts",
+    metaDescription: "Build a cleaning business email list from live Google data: maid services and commercial cleaners with owner names and checked emails. 10 free leads.",
+    secondaryKeywords: ["cleaning company email list", "janitorial company email list", "maid service email list", "list of cleaning companies"],
+    quickAnswerExtra: "Separate residential maid services from commercial janitorial companies, since they sell to very different clients.",
+    segments: [
+      ["Residential house cleaning", "Recurring weekly and bi-weekly clients; retention and online booking matter most"],
+      ["Commercial and janitorial", "Offices, medical and retail; contracts, bids and night crews"],
+      ["Move-in, move-out and deep cleaning", "One-off jobs tied to home sales and rentals; often a door-opener for recurring work"],
+      ["Carpet, window and specialty cleaning", "Equipment-based services; often sold alongside other home services"],
+      ["Short-term rental turnover", "Cleaning between guest stays; schedules depend on hosts and property managers"],
+    ],
+    buyers: [
+      "Marketing agencies selling local SEO, Google Ads and booking-focused websites",
+      "Cleaning supply and equipment distributors",
+      "Scheduling, booking and payment software for cleaning companies",
+      "Insurance and bonding providers",
+      "Recruiters and staffing firms hiring cleaners",
+    ],
+    license: "Most cleaning businesses need only a general business license where they operate, and many carry liability insurance and bonding because clients ask for it. Specialist work, such as biohazard cleanup or some commercial contracts, can carry extra requirements.",
+    timing: "Cleaning demand is steady all year, with peaks around spring cleaning, move-in and move-out periods and the holidays. Recurring clients are the core of the business, so retention and booking offers can be pitched in any month.",
+    contactHabits: "Many cleaning businesses are small, owner-led teams where the owner handles bookings and email from a phone, so a short email with one clear offer works better than an attachment or a long deck.",
+    states: [["california", "California"], ["texas", "Texas"], ["florida", "Florida"], ["new-york", "New York"], ["illinois", "Illinois"]],
+    faqs: [
+      {
+        q: "Should I separate maid services from commercial cleaning companies?",
+        a: "Yes. Residential maid services care about recurring clients, online booking and reviews, while commercial and janitorial companies focus on contracts, bids and staffing. Build one list for your area, then use each company's website and reviews to split the two, and write a first line that matches the clients each one serves.",
+      },
+      {
+        q: "Do cleaning companies use personal email addresses?",
+        a: "Many small cleaning businesses list a Gmail or Outlook address on their website or Google profile instead of a company domain. Contractor Leads finds and checks those addresses as well as domain emails and labels each one, so owner-run companies stay on your list instead of being dropped by a domain-only email finder.",
+      },
+      {
+        q: "When is the best time to email cleaning business owners?",
+        a: "Demand is steady, so timing matters less than in seasonal trades. Late winter, ahead of spring cleaning, and late summer, ahead of the holiday season, are good windows for growth offers. Mid-morning on weekdays, after crews are dispatched, is often when owners catch up on email.",
+      },
+      {
+        q: "What do cleaning businesses usually buy from vendors?",
+        a: "Most often marketing that brings recurring clients: websites with online booking, local SEO, Google Ads and review tools. They also buy scheduling and payment software, supplies and equipment, insurance and help hiring staff. Offers tied to more recurring clients or fewer cancellations get more attention than one-off promotions.",
+      },
+    ],
+  },
+  {
+    slug: "pest-control",
+    name: "Pest control",
+    appTrade: "Pest Control",
+    noun: "pest control company",
+    plural: "pest control companies",
+    people: "pest control owners",
+    keyword: "pest control email list",
+    blogPost: { slug: "pest-control-leads", label: "Pest control leads for agencies" },
+    titleTag: "Pest Control Email List: Verified Owner Contacts by Area",
+    metaDescription: "Build a pest control email list from live Google data: exterminators and termite specialists with owner names and checked emails. 10 free leads.",
+    secondaryKeywords: ["exterminator email list", "pest control company email list", "list of pest control companies", "pest control contractors list"],
+    quickAnswerExtra: "Split general pest companies from termite, wildlife and mosquito specialists, and email them in late winter before peak season.",
+    segments: [
+      ["General residential pest", "Recurring quarterly or monthly plans; plan sign-ups are the main goal"],
+      ["Termite and wood-destroying insects", "Higher-ticket treatments and inspections, often tied to home sales"],
+      ["Wildlife and rodent removal", "Urgent calls with exclusion and repair work; strong search demand"],
+      ["Mosquito and lawn pest", "Seasonal services, often sold alongside lawn care"],
+      ["Commercial pest control", "Restaurants, warehouses and healthcare; contracts and compliance reports"],
+    ],
+    buyers: [
+      "Marketing agencies selling local SEO, Google Ads and Local Services Ads",
+      "Pest control product and equipment distributors",
+      "Routing, scheduling and service management software",
+      "Call answering and booking services",
+      "Recruiters hiring licensed technicians",
+    ],
+    license: "Pest control is regulated at the state level: companies and technicians that apply pesticides need state licensing or certification, usually issued by the state department of agriculture or a structural pest control board. Requirements and categories differ by state, so check the state agency before mentioning credentials. License records can help confirm who runs the company.",
+    timing: "Pest pressure rises in spring and summer for many pests, so pest control companies plan marketing in late winter. Recurring plans keep revenue steady all year, which makes plan sign-ups a year-round offer.",
+    contactHabits: "Larger pest control companies often route email through an office or branch manager, while owner-run shops answer directly, so the owner enrichment step matters more for multi-truck companies.",
+    states: [["florida", "Florida"], ["texas", "Texas"], ["california", "California"], ["georgia", "Georgia"], ["arizona", "Arizona"]],
+    faqs: [
+      {
+        q: "Can I separate termite specialists from general pest companies?",
+        a: "Yes. Search pest control companies in your area, then use each company's website, reviews and AI scores to tag termite, wildlife, mosquito and general pest services. Termite work is higher-ticket and often tied to home sales, while general pest companies focus on recurring plans, so each group needs a different offer.",
+      },
+      {
+        q: "When is the best time to email pest control companies?",
+        a: "Late winter usually works best, when owners plan the season before spring and summer pest pressure rises. Once peak season starts, technicians and owners are busy on routes and reply more slowly. Because recurring plans run all year, offers about plan sign-ups or retention can still land outside the peak.",
+      },
+      {
+        q: "Can I tell which pest control companies already advertise?",
+        a: "Yes. Each pest control record shows its Meta ad status, Google rating and review count, and AI scores for website, SEO, ads and marketing. Companies with strong reviews but no ads or a dated website often have the clearest gap, and franchise locations may have corporate marketing, which you can check before you write.",
+      },
+      {
+        q: "Should I contact franchise pest control locations?",
+        a: "It depends on what you sell. Franchise locations often get marketing, software and supplies from the brand, so local owners may have less say over those purchases. Independent and owner-run companies usually decide for themselves, which makes them a better fit for most agencies and software vendors. Their websites and names usually show which is which.",
+      },
+    ],
+  },
+  {
+    slug: "flooring",
+    name: "Flooring",
+    noun: "flooring contractor",
+    plural: "flooring companies",
+    people: "flooring contractors",
+    blogPost: { slug: "flooring-contractor-leads", label: "Flooring contractor leads for agencies" },
+    titleTag: "Flooring Contractor Email List: Verified Owner Contacts",
+    metaDescription: "Build a flooring contractor email list from live Google data: installers and flooring stores with owner names and checked emails. 10 free leads.",
+    secondaryKeywords: ["flooring company email list", "flooring installer email list", "list of flooring contractors", "flooring stores list"],
+    quickAnswerExtra: "Separate install-only contractors from flooring stores with showrooms, since they buy different marketing.",
+    segments: [
+      ["Flooring stores and showrooms", "Retail plus installation; showroom visits and product pages matter"],
+      ["Install-only contractors", "Work for homeowners, stores and builders; often owner-run with thin websites"],
+      ["Hardwood refinishing", "Sanding and refinishing jobs; strong before-and-after photos"],
+      ["Tile and stone", "Kitchens, baths and showers; overlaps with remodelers"],
+      ["Commercial flooring", "Offices, retail and multifamily; bids through GCs and property managers"],
+    ],
+    buyers: [
+      "Marketing agencies selling local SEO, Google Ads and product-page websites",
+      "Flooring manufacturers and distributors",
+      "Tool, adhesive and installation supply dealers",
+      "Estimating, measuring and showroom software",
+      "Home improvement financing companies",
+    ],
+    license: "Flooring installers fall under general or specialty contractor licensing in some states and need only a business license in others, and flooring stores are usually licensed as retailers. Where a state contractor license exists, the record often names the qualifier.",
+    timing: "Flooring demand follows home sales and renovation season, with many homeowners planning projects in late winter and spring and again before the holidays, so a few weeks before those windows is a good time to reach owners.",
+    contactHabits: "Stores with showrooms often have a manager reading the main inbox, while install-only contractors read email themselves between jobs, so the owner name in the greeting matters most for the smaller firms.",
+    states: [["texas", "Texas"], ["california", "California"], ["florida", "Florida"], ["georgia", "Georgia"], ["ohio", "Ohio"]],
+    faqs: [
+      {
+        q: "Should I target flooring stores or flooring installers?",
+        a: "It depends on your offer. Flooring stores with showrooms care about foot traffic, product pages and financing, while install-only contractors care about steady jobs and estimate requests. Build one list for your area, then use each company's website and reviews to split stores from installers, and write a different first line for each.",
+      },
+      {
+        q: "Can I find hardwood refinishing or tile specialists?",
+        a: "Yes. Search flooring contractors in your area, then check their websites and AI scores to tag those that list hardwood refinishing, tile or stone work. Specialists often have good project photos but few service pages, which gives agencies a specific gap to mention and suppliers a clear reason to reach out.",
+      },
+      {
+        q: "When is the best time to email flooring contractors?",
+        a: "A few weeks before the busy windows works best: late winter ahead of spring projects and late summer ahead of the holiday rush, when homeowners want floors done before guests arrive. Stores may also plan around manufacturer promotions, so ask about their calendar rather than assuming one season fits every company.",
+      },
+      {
+        q: "What do flooring companies usually buy from vendors?",
+        a: "Most often marketing that brings in estimate requests and showroom visits: websites with product pages, local SEO, Google Ads and review tools. They also buy flooring products and installation supplies, measuring and estimating software, and financing they can offer homeowners. Offers tied to more booked measures usually get attention.",
+      },
+    ],
+  },
+  {
+    slug: "concrete",
+    name: "Concrete",
+    noun: "concrete contractor",
+    plural: "concrete companies",
+    people: "concrete contractors",
+    blogPost: { slug: "concrete-contractor-leads", label: "Concrete contractor leads for agencies" },
+    titleTag: "Concrete Contractor Email List: Verified Owner Contacts",
+    metaDescription: "Build a concrete contractor email list from live Google data: flatwork, foundation and decorative firms with owner names and checked emails. 10 free leads.",
+    secondaryKeywords: ["concrete company email list", "concrete contractors list", "list of concrete companies", "concrete flatwork contractors list"],
+    quickAnswerExtra: "Separate residential flatwork from foundation and commercial firms, and email them in late winter before the pour season.",
+    segments: [
+      ["Residential flatwork", "Driveways, patios and sidewalks; owner-run crews with seasonal demand"],
+      ["Decorative concrete", "Stamped, stained and polished work; photos and portfolios sell the job"],
+      ["Foundations and structural", "Work through builders and GCs; schedules follow new construction"],
+      ["Concrete repair and leveling", "Lifting, crack repair and resurfacing; smaller tickets, steady search demand"],
+      ["Commercial concrete", "Parking lots, slabs and tilt-up work; bids, estimators and longer cycles"],
+    ],
+    buyers: [
+      "Marketing agencies selling local SEO, Google Ads and project-gallery websites",
+      "Ready-mix suppliers and building material dealers",
+      "Equipment rental and tool dealers",
+      "Estimating, takeoff and scheduling software",
+      "Subcontractors and GCs looking for concrete partners",
+    ],
+    license: "Concrete contractors are licensed as specialty or general contractors in some states and by cities or counties in others. Driveway and sidewalk work that touches the public right of way often needs a city permit, so local rules matter as much as state licensing.",
+    timing: "Concrete work depends on weather, so most companies plan marketing in late winter and push hardest in spring and summer. In colder states work slows sharply in winter, which is when owners have the most time to read email.",
+    contactHabits: "Concrete owners are often on pours from early morning, so short emails that can be read on a phone, sent mid-morning or late afternoon, tend to get more replies than long proposals.",
+    states: [["texas", "Texas"], ["florida", "Florida"], ["california", "California"], ["arizona", "Arizona"], ["colorado", "Colorado"]],
+    faqs: [
+      {
+        q: "Should I separate residential and commercial concrete companies?",
+        a: "Yes. Residential flatwork and decorative contractors care about homeowner estimate requests, photos and reviews, while commercial and foundation firms focus on bids, GCs and schedules. Build one list for your area, then use each company's website and reviews to split the two groups, and write a first line that fits each.",
+      },
+      {
+        q: "When is the best time to email concrete contractors?",
+        a: "Late winter is usually best, before the pour season starts and while owners plan the year. In colder states winter is the quiet season, so outreach then gets more attention. Once spring work begins, keep emails short and send mid-morning or late afternoon, when owners are more likely to be off a pour.",
+      },
+      {
+        q: "Can subcontractors and suppliers use a concrete contractor list?",
+        a: "Yes. Ready-mix suppliers, equipment rental companies and other trades build concrete lists to introduce their services and find partners. Search the area you serve, filter by reviews and website signals to find active companies, and send a short introduction with your service area, capacity and what makes you easy to work with.",
+      },
+      {
+        q: "Do concrete contractors use personal email addresses?",
+        a: "Many owner-run concrete companies list a Gmail or Outlook address on their website or Google profile rather than a company domain. Contractor Leads finds and checks those addresses as well as domain emails and labels each one, so smaller crews stay on your list instead of being missed by a domain-only email finder.",
       },
     ],
   },

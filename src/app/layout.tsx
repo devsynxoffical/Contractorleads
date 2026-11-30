@@ -4,6 +4,7 @@ import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { SEO, seoBaseUrl } from "@/lib/seo";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 import { MetaPixelTracker } from "@/components/pixel/meta-pixel-tracker";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
@@ -199,6 +200,8 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        {/* Sitewide entity schema (same @id everywhere, so repeats on a page merge). */}
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <ThemeProvider initialTheme="light">{children}</ThemeProvider>
         <noscript>
           <img

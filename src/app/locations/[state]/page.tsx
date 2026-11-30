@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   ];
   return buildMetadata({
     title: pickMetaText(titles, 30, 60),
-    description: pickMetaText(descs, 140, 158),
+    description: pickMetaText(descs, 140, 155),
     path: `/locations/${loc.slug}`,
     // City page plan: state location pages stay crawlable for links but leave the index; /locations hub stays indexable.
     noIndex: true,

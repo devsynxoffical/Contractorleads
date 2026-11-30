@@ -12,7 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Book an Enterprise Demo | Contractor Leads",
   description:
-    "Book a call with Contractor Leads about Enterprise: high-volume contractor lead searches, white-label exports, API access, CRM integration and dedicated help.",
+    "Book an Enterprise call with Contractor Leads: high-volume contractor lead searches, white-label exports, API access, CRM integration and dedicated help.",
   path: "/enterprise/book",
 });
 
