@@ -174,7 +174,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
     title: "Plumbing Contractor Leads for Agencies: How to Find, Qualify and Pitch Plumbers",
     titleTag: "Plumbing Contractor Leads: Find & Pitch Plumbers (2026)",
     metaDescription:
-      "How agencies find plumbing contractor leads, which plumbers to pitch first, what plumbing owners buy and outreach that books calls, with a 7-day sequence.",
+      "Find plumbing contractor leads with a visible marketing gap, see what plumbers buy, and use a 7-day outreach sequence with scripts. First 10 leads free.",
     primaryKeyword: "plumbing contractor leads",
     secondaryKeywords: [
       "plumbing leads for agencies",
@@ -188,40 +188,53 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
     growth: "+12%",
     cluster: "trade-playbooks",
     publishedDate: PUBLISHED,
-    updatedDate: PUBLISHED,
-    readingMinutes: 10,
+    updatedDate: "2026-11-30",
+    readingMinutes: 11,
     author: AUTHOR,
     relatedIndustries: ["plumbing", "hvac", "electrical"],
     directAnswer:
-      "Plumbing contractor leads for agencies are plumbing businesses with a visible marketing gap and an owner you can reach. The best ones have strong reviews but no website, weak local rankings, or no Local Services Ads in a market where competitors run them. Pull every plumber in a metro from live Google data, score them on website, SEO and PPC gaps, confirm the owner's name, and open with the emergency-search revenue they are losing. Plumbing works because demand is constant, tickets range from a few hundred dollars to full repipes, and most shops are owner-run.",
+      "Plumbing contractor leads, for agencies, are plumbing businesses with a visible marketing gap and an owner you can reach. The best have strong reviews but no website, weak local rankings, or no Local Services Ads while competitors run them. Pull plumbers from live Google data, score their gaps, confirm the owner, and open with the emergency calls they are losing.",
     summary:
       "The plumbing-specific playbook: why plumbers buy marketing, which signals mark a ready-to-buy shop, what to pitch, and a seven-day outreach sequence with scripts.",
     faqs: [
       {
         q: "Why are plumbers good clients for marketing agencies?",
-        a: "Demand is year-round and often urgent, average tickets are healthy, repeat and membership revenue is common, and most plumbing companies are owner-operated with no marketing staff. A plumber who ranks for emergency searches in a mid-size city can fund a meaningful retainer from a handful of extra jobs a month.",
+        a: "Demand is year-round and often urgent, average tickets are healthy, repeat and membership revenue is common, and most plumbing companies are owner-operated with no marketing staff. A plumber who ranks for emergency searches in a mid-size city can fund a retainer from a handful of extra jobs a month, which makes the return easy to show.",
       },
       {
         q: "What services do plumbing companies actually buy from agencies?",
-        a: "Local Services Ads management, Google Business Profile and review work, fast mobile websites with click-to-call, Google Search Ads for emergency terms, and CRM follow-up for estimates. Branding and social content are harder sells unless the shop is already large.",
+        a: "Local Services Ads management, Google Business Profile and review work, fast mobile websites with click-to-call, Google Search Ads for emergency terms, and CRM follow-up for estimates. Branding and social content are harder sells unless the shop is already large. Lead with the service that fixes the gap you can see in their listing or website.",
       },
       {
         q: "How do I find plumbing contractor leads in a specific city?",
-        a: "Search the trade and city in Contractor Leads. Results come from live Google Places data, each plumber is scored on website, SEO, PPC and marketing gaps, Meta ad status is checked, and the owner's name is pulled from the business site when available. Filter to the gap you fix and export or push to your CRM.",
+        a: "Search the trade and city in Contractor Leads. Results come from live Google Places data, each plumber is scored on website, SEO, PPC and marketing gaps, Meta ad status is checked, and the owner's name is pulled from the business site when available. Filter to the gap you fix, then export to CSV or Excel or push the leads to your CRM.",
       },
       {
         q: "What is a realistic retainer for a plumbing client?",
-        a: "Single-truck shops typically start at $750 to $1,500 a month for GBP, reviews and LSA management. Multi-truck companies with dispatch software commonly pay $2,500 to $6,000 a month for paid search, LSAs, website and CRM work. Price against the value of one extra repipe or water heater job a week.",
+        a: "Single-truck shops typically start at $750 to $1,500 a month for GBP, reviews and LSA management. Multi-truck companies with dispatch software commonly pay $2,500 to $6,000 a month for paid search, LSAs, website and CRM work. Price against the value of one extra repipe or water heater job a week, and show that math in the proposal.",
+      },
+      {
+        q: "Where can I get a plumbing contractor email list?",
+        a: "Build one in Contractor Leads. Search Plumbing in your target city or state, and each plumber comes with the owner or decision-maker where it can be matched and an email labelled safe, catch-all, role-based or invalid. Export to CSV or Excel, or push the list to your CRM. Your first 10 leads are free, then plans start at $19.99 a month.",
+      },
+      {
+        q: "Is it legal to cold email plumbing companies?",
+        a: "In the US, B2B cold email is allowed under CAN-SPAM if you use a real sender, an honest subject line, your business address and a working unsubscribe link. Send to business addresses, keep volume low from a warmed-up mailbox, and stop when someone asks. Other countries have stricter rules, so check local law before you email plumbers outside the US.",
       },
     ],
     sections: [
       {
-        heading: "Why plumbing is one of the best trades to prospect",
+        heading: "Who is this guide for?",
+        level: 2,
+        body: "This playbook is for marketing agencies, media buyers and B2B sellers whose customers are plumbing companies. It is not about getting homeowner jobs for a plumber. For that, read [how much contractor leads cost](/blog/how-much-do-contractor-leads-cost). If you only need contacts, build a [plumbing contractor email list](/email-lists/plumbing) with owner names and verified emails, then use the steps below to decide who to call first.",
+      },
+      {
+        heading: "Why is plumbing a good trade to prospect?",
         level: 2,
         body: "Plumbing has three qualities agencies should love. First, demand does not depend on a storm or a season: burst pipes, blocked drains and failed water heaters happen every week. Second, the ticket range is wide, from a few hundred dollars for a drain call to five figures for a repipe or sewer line, so a plumber can afford marketing once the phone rings. Third, most shops are owner-run with two to fifteen staff and no one whose job is marketing.",
       },
       {
-        heading: "Signals that a plumber is ready to buy",
+        heading: "Which plumbers are ready to buy marketing?",
         level: 2,
         body: "Not every plumber is a good lead. The ones worth your first call show a specific pattern in their digital footprint:",
         bullets: [
@@ -233,7 +246,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "What to pitch each type of plumbing company",
+        heading: "What do plumbing companies buy from agencies?",
         level: 2,
         body: "Match the offer to the shop. Pitching an SEO retainer to a one-truck plumber who needs calls this week will not land.",
         table: {
@@ -247,12 +260,12 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "The emergency-search angle",
+        heading: "How do you use the emergency-search angle?",
         level: 2,
         body: "The most persuasive number for a plumber is the one they can feel: emergency calls going to someone else. Show the owner who ranks in the map pack and who holds the Local Services Ads slots for 'emergency plumber [city]' and 'water heater repair [city]'. If it is not them, the lost revenue is obvious. Contractor Leads gives you the SEO and PPC scores to lead with and the owner's name so the email does not open with 'Dear Business Owner'.",
       },
       {
-        heading: "Seven-day outreach sequence for plumbing owners",
+        heading: "What outreach sequence works for plumbing owners?",
         level: 2,
         body: "Plumbers are in a van most of the day. Keep every message short, mobile-friendly and specific to their business. Send email mid-morning and SMS only after an email has gone out.",
         bullets: [
@@ -268,14 +281,29 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "Objections you will hear from plumbers",
+        heading: "What objections will plumbers raise?",
         level: 2,
         body: "'We get enough work from referrals' usually means the owner is the bottleneck and does not want to hire. Answer with margin, not volume: better jobs, fewer drain calls, more water heaters and repipes. 'We tried marketing before and it did not work' almost always means a lead marketplace or a cheap website vendor. Ask what they tried and show a different mechanism. 'Call me in the spring' is seasonal thinking in a trade that is not seasonal; show them winter emergency volume.",
       },
       {
-        heading: "Pulling your first plumbing list",
+        heading: "Should you buy a plumbing contractor list or build one?",
         level: 2,
-        body: "Open Contractor Leads, choose Plumbing, pick a country and a city or radius, and run the search. Sort by PPC score to find shops with no paid presence, or by website score to find strong reviewers with weak sites. Open any lead for the full audit, confirm the owner name, generate the first email in Outreach Studio and push the Hot tier to your CRM. Your first 10 leads are free.",
+        body: "A bought list is a snapshot. Plumbing companies change owners, close and switch providers, so old lists bounce, and bounces hurt the inbox placement of every email you send after. A list built from live data reflects the market on the day you send. The [contractor email list](/contractor-email-list) page explains the build process in more detail.",
+        table: {
+          headers: ["", "Bought plumbing list", "Built in Contractor Leads"],
+          rows: [
+            ["Freshness", "Compiled before you bought it", "Pulled live when you search"],
+            ["Owner names", "Often missing", "Added where they can be verified"],
+            ["Email checks", "Rarely re-checked", "Safe, catch-all, role or invalid on every email"],
+            ["Marketing-gap scores", "None", "Website, SEO and PPC scores"],
+            ["Price", "Per list, up front", "1 credit per lead; 10 free to start"],
+          ],
+        },
+      },
+      {
+        heading: "How do you find plumbing contractor leads in your city?",
+        level: 2,
+        body: "Five steps take you from an empty search to the first email.\n\n1. Open Contractor Leads, choose Plumbing, and pick a country and a city or radius.\n2. Run the search. Results come from live Google data on the day you search.\n3. Sort by PPC score to find shops with no paid presence, or by website score to find strong reviewers with weak sites.\n4. Open any lead for the full audit and confirm the owner name.\n5. Generate the first email in Outreach Studio and push the Hot tier to your CRM.\n\nYour first 10 leads are free, and plans start at $19.99 a month for 750 leads.",
       },
     ],
   },

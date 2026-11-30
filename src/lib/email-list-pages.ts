@@ -36,7 +36,7 @@ type TradeListInput = {
   /** Trade name as shown in the app's trade picker when it differs from `name`. */
   appTrade?: string;
   /** The trade's agency playbook on the blog ("[trade] leads" keyword). */
-  blogPost?: { slug: string; label: string };
+  blogPost?: { slug: string; label: string; anchor: string };
   titleTag: string;
   metaDescription: string;
   secondaryKeywords: string[];
@@ -108,7 +108,7 @@ function fields(t: TradeListInput) {
 function buyersSection(t: TradeListInput) {
   const kw = keywordOf(t);
   const playbook = t.blogPost
-    ? ` For how agencies find, qualify and pitch these businesses, read [${t.blogPost.label}](/blog/${t.blogPost.slug}).`
+    ? ` For how agencies find, qualify and pitch these businesses, see our [${t.blogPost.anchor}](/blog/${t.blogPost.slug}).`
     : "";
   return {
     heading: `Who is ${article(kw)} ${kw} for?`,
@@ -153,7 +153,7 @@ function compliance(t: TradeListInput) {
   };
 }
 
-function tradePage(t: TradeListInput): LandingPage {
+function tradePage(t: TradeListInput, siblings: TradeListInput[]): LandingPage {
   const kw = keywordOf(t);
   const stateLinks = t.states.map(([slug, name]) => `[${t.plural} in ${name}](/industries/${t.slug}/${slug})`);
   return {
@@ -214,7 +214,7 @@ function tradePage(t: TradeListInput): LandingPage {
       { href: "/contractor-email-list", label: "All contractor email lists" },
       { href: `/industries/${t.slug}`, label: `${cap(t.noun)} leads by city and state` },
       ...(t.blogPost ? [{ href: `/blog/${t.blogPost.slug}`, label: t.blogPost.label }] : []),
-      { href: "/contractor-email-finder", label: "Contractor email finder" },
+      ...siblings.map((x) => ({ href: `/email-lists/${x.slug}`, label: `${cap(keywordOf(x))}` })),
       { href: "/blog/buy-vs-build-contractor-email-list", label: "Buy vs build an email list" },
       { href: "/blog/can-spam-cold-email-contractors", label: "CAN-SPAM for contractor outreach" },
       { href: "/pricing", label: "Pricing and free leads" },
@@ -230,7 +230,7 @@ function tradePage(t: TradeListInput): LandingPage {
 const TRADES: TradeListInput[] = [
   {
     slug: "roofing",
-    blogPost: { slug: "how-to-get-more-roofing-leads", label: "How to get more roofing leads" },
+    blogPost: { slug: "how-to-get-more-roofing-leads", label: "How to get more roofing leads", anchor: "guide to getting more roofing leads" },
     name: "Roofing",
     noun: "roofing contractor",
     plural: "roofing companies",
@@ -247,7 +247,7 @@ const TRADES: TradeListInput[] = [
       ["Repair-only and gutters", "Smaller tickets; often family businesses with little marketing"],
     ],
     buyers: [
-      "Marketing agencies selling SEO, Local Services Ads and storm landing pages",
+      "Marketing agencies selling [roofing SEO](/blog/roofing-seo), Local Services Ads and storm landing pages",
       "Roofing material distributors and manufacturers' reps",
       "Aerial measurement, estimating and CRM software companies",
       "Financing providers and insurance-claims software",
@@ -278,7 +278,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "hvac",
-    blogPost: { slug: "hvac-marketing-agency", label: "How to pitch HVAC owners as an agency" },
+    blogPost: { slug: "hvac-marketing-agency", label: "HVAC marketing agency guide", anchor: "HVAC marketing agency guide" },
     name: "HVAC",
     noun: "HVAC contractor",
     plural: "HVAC companies",
@@ -326,7 +326,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "plumbing",
-    blogPost: { slug: "plumbing-contractor-leads", label: "Plumbing contractor leads for agencies" },
+    blogPost: { slug: "plumbing-contractor-leads", label: "Plumbing contractor leads for agencies", anchor: "plumbing contractor leads guide" },
     name: "Plumbing",
     noun: "plumbing contractor",
     plural: "plumbing companies",
@@ -366,7 +366,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "electrical",
-    blogPost: { slug: "electrical-contractor-leads", label: "Electrical contractor leads for agencies" },
+    blogPost: { slug: "electrical-contractor-leads", label: "Electrical contractor leads for agencies", anchor: "electrical contractor leads guide" },
     name: "Electrical",
     noun: "electrical contractor",
     plural: "electrical contractors",
@@ -406,7 +406,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "solar",
-    blogPost: { slug: "solar-contractor-leads", label: "Solar contractor leads for agencies" },
+    blogPost: { slug: "solar-contractor-leads", label: "Solar contractor leads for agencies", anchor: "solar contractor leads guide" },
     name: "Solar",
     noun: "solar installer",
     plural: "solar companies",
@@ -446,7 +446,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "general-contractors",
-    blogPost: { slug: "general-contractor-leads", label: "General contractor leads for agencies" },
+    blogPost: { slug: "general-contractor-leads", label: "General contractor leads for agencies", anchor: "general contractor leads guide" },
     name: "General contractor",
     noun: "general contractor",
     plural: "general contractors",
@@ -486,7 +486,7 @@ const TRADES: TradeListInput[] = [
   },
   {
     slug: "remodeling",
-    blogPost: { slug: "remodeling-contractor-leads", label: "Remodeling contractor leads for agencies" },
+    blogPost: { slug: "remodeling-contractor-leads", label: "Remodeling contractor leads for agencies", anchor: "remodeling contractor leads guide" },
     name: "Remodeling",
     noun: "remodeling contractor",
     plural: "remodeling companies",
@@ -531,7 +531,7 @@ const TRADES: TradeListInput[] = [
     plural: "landscaping companies",
     people: "landscapers",
     keyword: "landscaping email list",
-    blogPost: { slug: "landscaping-leads", label: "Landscaping leads for agencies" },
+    blogPost: { slug: "landscaping-leads", label: "Landscaping leads for agencies", anchor: "landscaping leads guide" },
     titleTag: "Landscaping Email List: Verified Owner Contacts by Area",
     metaDescription: "Build a landscaping email list for any city or state from live Google data, with owner names and checked emails ready before spring. 10 free leads.",
     secondaryKeywords: ["landscaper email list", "lawn care company email list", "list of landscaping companies", "landscaping contractors list"],
@@ -579,7 +579,7 @@ const TRADES: TradeListInput[] = [
     noun: "painting contractor",
     plural: "painting companies",
     people: "painters",
-    blogPost: { slug: "painting-contractor-leads", label: "Painting contractor leads for agencies" },
+    blogPost: { slug: "painting-contractor-leads", label: "Painting contractor leads for agencies", anchor: "painting contractor leads guide" },
     titleTag: "Painting Contractor Email List: Verified Owner Contacts",
     metaDescription: "Build a painting contractor email list from live Google data: residential and commercial painters with owner names and checked emails. 10 free leads.",
     secondaryKeywords: ["painter email list", "painting company email list", "list of painting contractors", "house painters list"],
@@ -628,7 +628,7 @@ const TRADES: TradeListInput[] = [
     noun: "cleaning business",
     plural: "cleaning companies",
     people: "cleaning business owners",
-    blogPost: { slug: "cleaning-business-leads", label: "Cleaning business leads for agencies" },
+    blogPost: { slug: "cleaning-business-leads", label: "Cleaning business leads for agencies", anchor: "cleaning business leads guide" },
     titleTag: "Cleaning Business Email List: Verified Owner Contacts",
     metaDescription: "Build a cleaning business email list from live Google data: maid services and commercial cleaners with owner names and checked emails. 10 free leads.",
     secondaryKeywords: ["cleaning company email list", "janitorial company email list", "maid service email list", "list of cleaning companies"],
@@ -678,7 +678,7 @@ const TRADES: TradeListInput[] = [
     plural: "pest control companies",
     people: "pest control owners",
     keyword: "pest control email list",
-    blogPost: { slug: "pest-control-leads", label: "Pest control leads for agencies" },
+    blogPost: { slug: "pest-control-leads", label: "Pest control leads for agencies", anchor: "pest control leads guide" },
     titleTag: "Pest Control Email List: Verified Owner Contacts by Area",
     metaDescription: "Build a pest control email list from live Google data: exterminators and termite specialists with owner names and checked emails. 10 free leads.",
     secondaryKeywords: ["exterminator email list", "pest control company email list", "list of pest control companies", "pest control contractors list"],
@@ -726,7 +726,7 @@ const TRADES: TradeListInput[] = [
     noun: "flooring contractor",
     plural: "flooring companies",
     people: "flooring contractors",
-    blogPost: { slug: "flooring-contractor-leads", label: "Flooring contractor leads for agencies" },
+    blogPost: { slug: "flooring-contractor-leads", label: "Flooring contractor leads for agencies", anchor: "flooring contractor leads guide" },
     titleTag: "Flooring Contractor Email List: Verified Owner Contacts",
     metaDescription: "Build a flooring contractor email list from live Google data: installers and flooring stores with owner names and checked emails. 10 free leads.",
     secondaryKeywords: ["flooring company email list", "flooring installer email list", "list of flooring contractors", "flooring stores list"],
@@ -774,7 +774,7 @@ const TRADES: TradeListInput[] = [
     noun: "concrete contractor",
     plural: "concrete companies",
     people: "concrete contractors",
-    blogPost: { slug: "concrete-contractor-leads", label: "Concrete contractor leads for agencies" },
+    blogPost: { slug: "concrete-contractor-leads", label: "Concrete contractor leads for agencies", anchor: "concrete contractor leads guide" },
     titleTag: "Concrete Contractor Email List: Verified Owner Contacts",
     metaDescription: "Build a concrete contractor email list from live Google data: flatwork, foundation and decorative firms with owner names and checked emails. 10 free leads.",
     secondaryKeywords: ["concrete company email list", "concrete contractors list", "list of concrete companies", "concrete flatwork contractors list"],
@@ -820,4 +820,9 @@ const TRADES: TradeListInput[] = [
 
 export const EMAIL_LIST_TRADES = TRADES.map((t) => ({ slug: t.slug, name: t.name }));
 
-export const EMAIL_LIST_PAGES: LandingPage[] = TRADES.map(tradePage);
+/** Each page links to the next three trades in the list (wrapping), so every page gets three sibling links in. */
+function siblingsOf(i: number): TradeListInput[] {
+  return [1, 2, 3].map((d) => TRADES[(i + d) % TRADES.length]);
+}
+
+export const EMAIL_LIST_PAGES: LandingPage[] = TRADES.map((t, i) => tradePage(t, siblingsOf(i)));
