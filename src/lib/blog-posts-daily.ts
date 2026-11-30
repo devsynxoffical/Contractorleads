@@ -511,4 +511,177 @@ export const DAILY_POSTS: BlogPost[] = [
       },
     ],
   },
+
+  // 4. How to find businesses with bad websites
+  {
+    slug: "how-to-find-businesses-with-bad-websites",
+    type: "cluster",
+    title: "How to Find Businesses With Bad Websites: Signs and Free Checks",
+    titleTag: "How to Find Businesses With Bad Websites (Free Checks)",
+    metaDescription:
+      "How to find businesses with bad websites: the signs of an outdated site, free tools to check each one, and a step-by-step way to build a redesign list.",
+    primaryKeyword: "how to find businesses with bad websites",
+    secondaryKeywords: [
+      "find businesses with outdated websites",
+      "local businesses with bad websites",
+      "how to find websites that need redesign",
+      "find clients for website redesign",
+      "outdated website prospecting",
+    ],
+    searchVolume: NOT_MEASURED,
+    growth: NOT_MEASURED,
+    cluster: "agency-growth",
+    publishedDate: "2026-11-30",
+    updatedDate: "2026-11-30",
+    readingMinutes: 8,
+    author: AUTHOR,
+    relatedIndustries: ["roofing", "plumbing", "hvac", "landscaping", "painting"],
+    sources: [
+      { label: "Google: PageSpeed Insights", url: "https://pagespeed.web.dev/" },
+      { label: "web.dev: Web Vitals (Core Web Vitals thresholds)", url: "https://web.dev/articles/vitals" },
+      { label: "Chrome for Developers: Introduction to Lighthouse", url: "https://developer.chrome.com/docs/lighthouse/overview" },
+      CAN_SPAM_GUIDE,
+    ],
+    directAnswer:
+      "To find businesses with bad websites, search a trade and city on Google Maps, open each listing's website and check it with free tools: Google PageSpeed Insights for speed and mobile issues, the browser padlock for HTTPS, the footer copyright year and a tap-to-call phone number. Keep businesses with good reviews and weak sites, then pitch one specific fix.",
+    summary:
+      "The signs of an outdated or weak local business website, the free tools that check each one, a step-by-step way to build a redesign prospect list, and how to pitch the owner without insulting their current site.",
+    faqs: [
+      {
+        q: "How do I find local businesses with outdated websites?",
+        a: "Search a trade and city on Google Maps, open the website link on each listing and check a few signs: a slow or poor mobile result in PageSpeed Insights, no padlock in the address bar, an old copyright year, and no tap-to-call phone number. Keep the businesses with good reviews and two or more of these problems.",
+      },
+      {
+        q: "What free tool shows if a website is bad?",
+        a: "Google PageSpeed Insights is the most useful free check. Paste in the address and it runs Lighthouse, showing performance, accessibility, best practices and SEO scores for mobile and desktop, plus Core Web Vitals field data when Google has enough real visits. Then open the site on your own phone to see what customers see.",
+      },
+      {
+        q: "Is a low PageSpeed score enough reason to pitch a redesign?",
+        a: "Not on its own. A low score is a useful signal, but owners care about calls and quote requests, not scores. Pair the score with something they can see, such as a phone number that is hard to tap on mobile or a contact form that is buried, and explain what it costs them in plain words.",
+      },
+      {
+        q: "Are businesses with bad websites better prospects than businesses with no website?",
+        a: "They are different, not better. A business with no website needs the idea explained. A business with a weak site already paid for one, so it understands the value, and a redesign can be a bigger project. Many designers work both lists and adjust the pitch to each one.",
+      },
+      {
+        q: "How does Contractor Leads help find bad websites?",
+        a: "Every lead is marked No website or Website found. Businesses with a site get AI scores from 0 to 100 for website, SEO, ads and marketing. Look at the website score on each lead to see which sites look weak, then open the site and confirm the problems yourself before you reach out.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Why are businesses with bad websites good prospects?",
+        level: 2,
+        body: "A business with an outdated website has already decided a website matters. The owner paid for one, maybe years ago, and has simply not updated it. That makes the conversation different from pitching a business with no site at all. You do not have to sell the idea of a website. You only have to show that the current one is holding them back.\n\nRedesign projects can also be larger than a first site, because there is existing content, photos and pages to move over. And the problems are easy to show. A slow page, tiny text on a phone or a footer that still says a year long gone are things an owner can see for themselves in a few seconds.\n\nIf you want the other half of the market, our guide on [how to find businesses without websites](/blog/how-to-find-businesses-without-websites) covers prospects with no site at all.",
+      },
+      {
+        heading: "What are the signs of a bad or outdated website?",
+        level: 2,
+        body: "Most weak local business sites share a handful of problems. You can check every one of them for free in a few minutes. The table lists each sign, how to check it and why the owner should care.",
+        table: {
+          headers: ["Sign", "How to check (free)", "Why it matters to the owner"],
+          rows: [
+            ["Slow loading", "Run the address through Google PageSpeed Insights and look at the mobile Performance score and Core Web Vitals", "Visitors on a phone may leave before the page shows"],
+            ["Hard to use on a phone", "Open the site on your phone, or use device mode in Chrome DevTools; check the mobile results in PageSpeed Insights", "Many people looking for a local service search on a phone"],
+            ["No HTTPS", "Look for the padlock in the browser address bar and check that the address starts with https", "Browsers can warn visitors that the page is not secure, which scares some of them off"],
+            ["Old copyright year", "Scroll to the footer and read the year", "A hint that nobody has touched the site in a long time"],
+            ["No click-to-call", "On your phone, tap the phone number; if nothing happens, it is plain text or an image", "Callers have to copy the number by hand, and some will not bother"],
+            ["Buried contact or quote form", "Count the taps from the homepage to a way to request a quote", "Fewer quote requests from people ready to buy"],
+            ["Thin or outdated content", "Look for missing services, an old service area, stock photos and no reviews", "The site undersells the business compared with competitors"],
+            ["Weak search basics", "Check the SEO category in PageSpeed Insights and the page title shown in the browser tab", "Harder for the business to show up in Google"],
+          ],
+        },
+      },
+      {
+        heading: "What do PageSpeed Insights scores and Core Web Vitals tell you?",
+        level: 2,
+        body: "PageSpeed Insights is Google's free tool at pagespeed.web.dev. It runs Lighthouse on the page you enter and reports scores from 0 to 100 in four categories: Performance, Accessibility, Best Practices and SEO. It shows separate results for mobile and desktop. Always look at mobile first, because many people look for a local service business on their phone.\n\nWhen Google has enough data from real Chrome users, the report also shows Core Web Vitals field data at the top. Many small local sites do not get enough traffic for this, so you will often see only the lab results from Lighthouse. That is fine for prospecting.\n\nAccording to web.dev, a page has a good experience on each Core Web Vital when it meets these thresholds at the 75th percentile of page loads:",
+        bullets: [
+          "Largest Contentful Paint (LCP), which measures loading: 2.5 seconds or less",
+          "Interaction to Next Paint (INP), which measures responsiveness: 200 milliseconds or less",
+          "Cumulative Layout Shift (CLS), which measures visual stability: 0.1 or less",
+        ],
+      },
+      {
+        heading: "How should you read the scores?",
+        level: 3,
+        body: "Use the numbers to decide where to look, not as the pitch itself. Lab scores can change a little between runs, so do not quote a single number as if it were exact. A clear red Performance score on mobile, a failing LCP and an obvious layout jump when the page loads are strong signals. A site that scores well but has no tap-to-call number and no quote form still has a sales problem you can fix.",
+      },
+      {
+        heading: "How do you find businesses with bad websites, step by step?",
+        level: 2,
+        body: "This process works by hand with nothing but Google Maps and a browser. It is slow, but it is free.",
+      },
+      {
+        heading: "Step 1: Pick one trade and one city",
+        level: 3,
+        body: "Choose a trade where a good website clearly brings in work, such as roofing, plumbing, HVAC or landscaping. Pick one city or a small group of nearby towns. Staying narrow lets you reuse your research, your examples and your pitch for every business on the list.",
+      },
+      {
+        heading: "Step 2: Search Google Maps and list businesses with a website",
+        level: 3,
+        body: "Search the trade plus the city on Google Maps. For each result, note the business name, rating, review count, phone number and website link. Skip listings with no website for now; they belong on a separate list with a different pitch.",
+      },
+      {
+        heading: "Step 3: Open each site on your phone",
+        level: 3,
+        body: "Open every website on a real phone before you run any tool. Note how long it takes to show something useful, whether you can read the text without zooming, whether the phone number is tappable and how many taps it takes to request a quote.",
+      },
+      {
+        heading: "Step 4: Run PageSpeed Insights and check the basics",
+        level: 3,
+        body: "Paste each address into PageSpeed Insights and record the mobile Performance score and any failed Core Web Vitals. Then check the padlock in the address bar and the copyright year in the footer. Add a column to your sheet for each check from the table above, so you can sort later.",
+      },
+      {
+        heading: "Step 5: Score and shortlist",
+        level: 3,
+        body: "Give each business a simple count of the problems you found. Keep the ones with two or more clear issues and a healthy review count. Good reviews show the business has real customers and something to lose if its website keeps sending people away.",
+      },
+      {
+        heading: "Step 6: Find the owner and write down one specific fix",
+        level: 3,
+        body: "Look on the About page, the Google listing or the state business registry for the owner's name. Then write one sentence per business that names a real problem and the result of fixing it, such as: your phone number is not tappable on mobile, so callers have to copy it by hand. That sentence becomes the opening of your email or call.",
+      },
+      {
+        heading: "Which bad-website prospects should you contact first?",
+        level: 2,
+        body: "Not every weak site is worth the same effort. Start with the most likely buyers.",
+        table: {
+          headers: ["Priority", "What you see", "Why"],
+          rows: [
+            ["First", "Many good reviews, slow or broken mobile site, no tap-to-call", "Busy business losing calls it could easily keep"],
+            ["Second", "Good reviews, site works but looks years old", "Owner can afford a refresh and may already feel embarrassed by the site"],
+            ["Third", "Few reviews, weak site", "May need reviews and a profile first; pitch a small starter package"],
+            ["Later", "Site looks recent but has small issues", "Harder sell; a tune-up or SEO offer may fit better than a redesign"],
+          ],
+        },
+      },
+      {
+        heading: "How do you find bad websites faster with Contractor Leads?",
+        level: 2,
+        body: "Checking sites by hand is fine for 20 businesses. For a few hundred, Contractor Leads does the first pass for you if you sell to home-service businesses. The [businesses without websites](/businesses-without-websites) page explains the No website label in more detail, and [pricing](/pricing) lists every plan.",
+        bullets: [
+          "Pick one of 18 home-service trades and a city, state or radius; results come from live Google data",
+          "Every lead is marked No website or Website found, so you can split the two lists right away",
+          "Businesses with a site get AI scores from 0 to 100 for website, SEO, ads and marketing",
+          "Look at the website score on each lead to see which sites look weakest, then open them and confirm with the free checks above",
+          "Check the owner or decision-maker where one can be matched, and each email's label: safe, catch-all, role-based or invalid",
+          "Export to CSV or Excel, send to GoHighLevel, HubSpot or Zapier, or write outreach inside the app",
+        ],
+        callout: {
+          title: "Start with 10 free leads",
+          text: "Your first 10 leads are free, no credit card required. Paid plans are Starter at $19.99 a month for 750 credits, Growth at $49 for 2,500 and Agency at $99 for 6,000, and 1 credit equals 1 lead.",
+        },
+      },
+      {
+        heading: "How do you pitch a redesign without insulting the owner?",
+        level: 2,
+        body: "Nobody likes hearing that their website is bad. Talk about what customers experience, not about the site's quality. Say what you saw, why it matters and what a fix would look like.\n\nKeep the first message short. Mention the business by name, point to one problem the owner can check on their own phone, and ask one easy question, such as whether a faster mobile site is on their list this year. A quick before-and-after mockup of the homepage often helps the owner picture the result. Our [cold email templates for businesses without a website](/blog/cold-email-template-business-without-website) are easy to adapt: swap the no website line for the specific problem you found.\n\nFor pricing, packages and handling objections, read [how to sell websites to contractors](/blog/how-to-sell-websites-to-contractors). For more ways to fill your pipeline beyond weak websites, see [how to find web design clients](/blog/how-to-find-web-design-clients).",
+        callout: {
+          title: "Keep outreach clean",
+          text: "Use your real name and business address, write honest subject lines, include an easy way to opt out and honor opt-outs promptly. These basics follow the FTC's CAN-SPAM guidance and protect your sender reputation.",
+        },
+      },
+    ],
+  },
 ];

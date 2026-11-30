@@ -441,3 +441,10 @@ Technical:
 - Checked: all 8 named crawlers get 200 and identical HTML; robots.txt allows them; 404 and account pages are noindex.
 - Crawl after changes: 124 sitemap URLs, 0 broken links, 0 redirect chains, one H1 everywhere, FAQ schema = visible text, no mobile/desktop overflow.
 Not changed (needs owner): homepage "Trusted by" logo strip (10 unnamed logos, one is a German pediatric practice); cannot verify they are customers.
+
+## 30 Nov 2026 - Daily blog (day 4)
+
+- New guide: /blog/how-to-find-businesses-with-bad-websites ("How to find businesses with bad websites", web designers and agencies selling redesigns). 1,963 words, 59-word answer, 2 tables, 6 numbered steps, 5 FAQs, sources: PageSpeed Insights, web.dev Core Web Vitals, Lighthouse docs, FTC CAN-SPAM.
+- Linked from /blog/how-to-find-businesses-without-websites (weak websites section) and /blog/how-to-get-clients-for-marketing-agency (outbound section); both last changed 23 Nov.
+- Added to llms.txt. Verified locally: one H1, title 54, description 151, FAQ schema matches, in /sitemap-blog.xml, /blog and the homepage latest-guides block.
+- Yesterday's guides: /blog/contractor-lead-generation-services "Discovered - currently not indexed"; /blog/cold-email-template-business-without-website "unknown to Google".
