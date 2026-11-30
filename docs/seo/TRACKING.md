@@ -328,3 +328,15 @@ marketing pages only from 18 Nov), URL Inspection, Bing Webmaster Tools.
 - **Bing:** not read (API key not in session).
 - **Movers:** up: 7d impressions 840 -> 868. Down: none.
 - **Work:** none this run; today's large release (PR #95: 3 guides, landing pages, AEO blocks) shipped hours ago and needs crawl time.
+
+### 30 Nov 05:23 UTC
+
+- **GSC 7d (23-29 Nov):** 0 clicks, 831 impressions, avg position ~90 (prev run 868 for 22-28 Nov; 29 Nov = 73, a Sunday, and may still be revised up).
+  **GSC 28d (2-29 Nov):** 4 clicks, ~1,382 impressions (prev ~1,310). Queries in top 10 / top 20: 0 / 0.
+- **Pages (23-30 Nov):** homepage 829 impr (pos 90); others 1-2 impressions each at pos 2-9.
+- **Indexing:** homepage indexed but last crawled 20 Nov (Google has not seen the 26 and 29 Nov changes or the new guides block);
+  /blog/how-to-find-web-design-clients "unknown to Google"; /pricing "Discovered - currently not indexed".
+- **GA4 (23-28 Nov):** direct 30, chatgpt.com 13, google organic 7, bing organic 1; key events 0.
+- **Bing:** not read (API key not in session).
+- **Movers:** flat to slightly down on 7d (window shift + partial Sunday). No ranking changes.
+- **Work:** none on pages; the blocker is crawl frequency (homepage not recrawled in 10 days). Owner action: Request indexing for / in Search Console, which also exposes the 6 latest guides.
