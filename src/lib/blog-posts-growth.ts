@@ -21,7 +21,7 @@ export const GROWTH_POSTS: BlogPost[] = [
     title: "How Much Do Contractor Leads Cost in 2026? Benchmarks by Trade and Channel",
     titleTag: "How Much Do Contractor Leads Cost? 2026 Benchmarks by Trade",
     metaDescription:
-      "Contractor lead costs in 2026: typical cost per lead for roofing, HVAC, plumbing, electrical and solar across LSAs, Google Ads, Meta and marketplaces.",
+      "See what contractor leads cost by trade and channel in 2026, plus a cost per booked job formula to judge any quote. Roofing, HVAC, plumbing and solar.",
     primaryKeyword: "how much do contractor leads cost",
     secondaryKeywords: [
       "contractor lead cost",
@@ -35,35 +35,48 @@ export const GROWTH_POSTS: BlogPost[] = [
     growth: "+19%",
     cluster: "agency-growth",
     publishedDate: PUBLISHED,
-    updatedDate: PUBLISHED,
-    readingMinutes: 9,
+    updatedDate: "2026-11-30",
+    readingMinutes: 10,
     author: AUTHOR,
     relatedIndustries: ["roofing", "hvac", "plumbing", "electrical", "solar"],
     directAnswer:
-      "Contractor leads typically cost between $20 and $400 each in 2026 depending on trade and channel. Shared marketplace leads run $20 to $150, Google Local Services Ads $35 to $250 per valid call, Google Search Ads $40 to $300 per lead, Meta ads $15 to $150, and SEO falls to $10 to $60 per lead at scale once rankings hold. Roofing and solar sit at the top of every range, plumbing and HVAC in the middle. The number that matters is cost per booked job, which should stay under roughly 10 percent of the average ticket.",
+      "Contractor leads typically cost $20 to $400 each in 2026, depending on trade and channel. Shared marketplace leads run $20 to $150, Google Local Services Ads $35 to $250 per valid call, and Google Search Ads $40 to $300. Roofing and solar cost the most. Judge any price by cost per booked job, ideally under 10 percent of the ticket.",
     summary:
       "Cost-per-lead benchmarks for the main home-service trades across every major channel, how to judge whether a cost is good, and how agencies should price lead generation.",
     faqs: [
       {
         q: "What is a good cost per lead for a roofing company?",
-        a: "Roofing replacement leads commonly cost $80 to $250 through Local Services Ads or search ads and $40 to $150 on Meta. With an average replacement ticket above $10,000 and a close rate near one in four, a cost per lead under $300 is usually healthy.",
+        a: "Roofing replacement leads commonly cost $80 to $250 through Local Services Ads or search ads and $40 to $150 on Meta. With an average replacement ticket above $10,000 and a close rate near one in four, a cost per lead under $300 is usually healthy. Check it against cost per booked job before you cut a channel.",
       },
       {
         q: "Why are shared leads cheaper?",
-        a: "Marketplaces sell the same homeowner request to several contractors, so each pays less but competes on price and speed. Close rates are far lower than exclusive channels, which is why cost per booked job is often higher despite the cheaper lead.",
+        a: "Marketplaces sell the same homeowner request to several contractors, so each pays less but competes on price and speed. Close rates are far lower than on exclusive channels. That is why the cost per booked job is often higher despite the cheaper lead, especially for contractors who cannot call back within a few minutes.",
+      },
+      {
+        q: "How much do exclusive contractor leads cost?",
+        a: "Exclusive leads cost more per lead than shared ones. Local Services Ads, which go to one contractor, typically run $35 to $250 per valid lead for most trades, with solar higher. Google Search Ads run $40 to $300. Because no other contractor gets the same homeowner, close rates are higher, so the cost per booked job is often lower.",
       },
       {
         q: "How should an agency price lead generation for contractors?",
-        a: "Most agencies charge a management retainer plus the client's media spend, or a flat retainer that includes a defined channel mix. Pay-per-lead pricing is possible for trades with predictable volume but shifts risk to the agency. Anchor every model to the client's average ticket and close rate.",
+        a: "Most agencies charge a management retainer plus the client's media spend, or a flat retainer that includes a defined channel mix. Pay per lead pricing is possible for trades with predictable volume, but it shifts risk to the agency. Anchor every model to the client's average ticket and close rate, and agree on a target cost per booked job in writing.",
       },
       {
         q: "Does cost per lead vary by state?",
-        a: "Yes. Dense, high-income metros with many advertisers, such as parts of California, Texas, Florida and the Northeast, run higher. Rural and smaller markets are cheaper but lower volume. Contractor Leads' state pages give directional estimates by trade.",
+        a: "Yes. Dense, high-income metros with many advertisers, such as parts of California, Texas, Florida and the Northeast, run higher. Rural and smaller markets are cheaper but have lower volume. Contractor Leads' state pages give directional estimates by trade, which help when you plan a budget for a new market or compare two territories.",
+      },
+      {
+        q: "Is contractor lead generation software the same as buying leads?",
+        a: "No. Buying leads means paying for homeowner requests, which is what contractors do. Contractor lead generation software such as Contractor Leads is for agencies and B2B sellers: it finds contractor businesses to pitch, with owner names, verified emails and marketing-gap scores. Plans start at $19.99 a month for 750 leads, and the first 10 leads are free.",
       },
     ],
     sections: [
       {
-        heading: "Cost per lead by trade and channel",
+        heading: "Who is this guide for?",
+        level: 2,
+        body: "This guide is for contractors who buy homeowner leads and for agencies that price lead generation for contractor clients. It covers what a homeowner lead costs on each channel. If you are an agency or B2B seller looking for contractors to pitch, you need [contractor lead generation software](/contractor-lead-generation-software) instead. That is a different product with a different price: Contractor Leads, for example, charges one credit per contractor found, with plans from $19.99 a month for 750 leads, and it does not sell homeowner leads.",
+      },
+      {
+        heading: "How much do contractor leads cost by trade?",
         level: 2,
         body: "Typical 2026 ranges for US home-service trades. Treat them as planning anchors; your market, season and offer will move them.",
         table: {
@@ -79,12 +92,12 @@ export const GROWTH_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "Why the ranges are so wide",
+        heading: "Why do contractor lead costs vary so much?",
         level: 2,
         body: "Four variables explain most of the spread. Job value: a $25,000 solar system supports a far higher lead cost than a $300 drain call. Competition: metros with many advertisers push auction prices up. Lead definition: a form fill, a phone call and a set appointment are three different products at three different prices. Follow-up speed: the same Meta lead that converts at 15 percent with a two-minute text-back converts at 3 percent after a day, which triples the effective cost per job.",
       },
       {
-        heading: "The only number that matters: cost per booked job",
+        heading: "What is cost per booked job, and why does it matter?",
         level: 2,
         body: "Divide what you spent by jobs actually booked and compare it to the average ticket. A rule most contractors accept is that acquisition should stay under about 10 percent of the ticket. Use the formula below when you qualify a contractor or report to one.",
         callout: {
@@ -93,12 +106,17 @@ export const GROWTH_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "Shared vs exclusive leads",
+        heading: "How do you work out your real cost per lead?",
+        level: 2,
+        body: "Use these four steps for any channel, whether you are a contractor checking a vendor or an agency reporting to a client.\n\n1. Add up one full month of spend for a single channel, including platform fees and management.\n2. Count the leads that channel produced, then remove spam, duplicates and requests outside the service area.\n3. Divide spend by the remaining leads. That is your real cost per lead.\n4. Divide spend by the jobs booked from those leads and compare the result with your average ticket.",
+      },
+      {
+        heading: "Are shared or exclusive contractor leads better value?",
         level: 2,
         body: "Shared leads from marketplaces look cheap per lead and expensive per job ([lead generation companies for contractors compared by pricing model](/blog/best-contractor-lead-generation-companies)). A $60 lead sold to four roofers with a 10 percent close rate costs $600 per job and trains homeowners to shop on price. An exclusive LSA call at $180 with a 35 percent close rate costs about $515 per job and arrives with the contractor's name already chosen. For established contractors the exclusive route almost always wins. For a brand-new business, a marketplace can be the only option for the first few months.",
       },
       {
-        heading: "What agencies should charge",
+        heading: "What should agencies charge for contractor lead generation?",
         level: 2,
         body: "Three models are common. Retainer plus media: the contractor pays the ad platforms directly and the agency a fixed fee, typically $1,000 to $5,000 a month depending on channels. Flat all-in: one monthly price that includes a defined spend, simpler for small shops. Pay per lead: the agency sells leads at a set price and absorbs media risk; workable in plumbing and HVAC where volume is steady, risky in roofing where storms distort everything. Whatever the model, state the target cost per booked job in writing.",
         bullets: [
@@ -108,9 +126,9 @@ export const GROWTH_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "How to find contractors who are overpaying",
+        heading: "How do agencies find contractors who overpay for leads?",
         level: 2,
-        body: "Contractors stuck on marketplaces or running ads to a slow site are the easiest agency wins, because you can lower their cost per job without asking for new budget. Contractor Leads shows PPC and website scores and Meta ad status on every business, so you can filter a metro for active advertisers with weak sites and open with the number above. Your first 10 leads are free.",
+        body: "Contractors stuck on marketplaces or running ads to a slow site are the easiest agency wins, because you can lower their cost per job without asking for new budget. Contractor Leads shows PPC and website scores and Meta ad status on every business, so you can filter a metro for active advertisers with weak sites and open with the number above. Start from a [contractor list](/contractor-list) for your metro, or read the [Local Service Ads guide](/blog/local-service-ads) before you pitch LSA management. Your first 10 leads are free.",
       },
     ],
   },
@@ -122,7 +140,7 @@ export const GROWTH_POSTS: BlogPost[] = [
     title: "Best Contractor Lead Generation Companies and Tools in 2026 (By Use Case)",
     titleTag: "Best Contractor Lead Generation Companies & Tools (2026)",
     metaDescription:
-      "The best contractor lead generation companies and tools in 2026 by use case: lead marketplaces, Local Services Ads, agencies and prospecting software.",
+      "Compare the best contractor lead generation companies by use case: marketplaces, Local Services Ads, agencies and software. Judge each by cost per job.",
     primaryKeyword: "best contractor lead generation companies",
     secondaryKeywords: [
       "contractor lead generation companies",
@@ -139,18 +157,18 @@ export const GROWTH_POSTS: BlogPost[] = [
     growth: "+14%",
     cluster: "tools",
     publishedDate: PUBLISHED,
-    updatedDate: "2026-11-18",
+    updatedDate: "2026-11-30",
     readingMinutes: 13,
     author: AUTHOR,
     relatedIndustries: ["roofing", "hvac", "plumbing", "general-contractors"],
     directAnswer:
-      "The best contractor lead generation option depends on who is buying. Contractors buying homeowner leads choose between marketplaces such as Angi, Thumbtack and HomeAdvisor, Google Local Services Ads, and a marketing agency running owned channels. Agencies and sales teams that sell to contractors need a different category entirely: prospecting software such as Contractor Leads that finds contractors from live Google data, scores them and supplies the owner's name and outreach. This guide groups the main options by use case and explains the trade-offs honestly, including where our own product does not fit.",
+      "The best contractor lead generation company depends on who is buying. Contractors who want homeowner jobs choose between marketplaces such as Angi and Thumbtack, Google Local Services Ads, and a specialist agency. Agencies that sell to contractors need prospecting software instead, such as Contractor Leads, which finds contractors from live Google data, scores them and adds the owner's name.",
     summary:
       "A use-case-first roundup of contractor lead generation companies and tools, covering marketplaces, LSAs, agencies and agency-side prospecting software, with the trade-offs of each.",
     faqs: [
       {
         q: "What is the best lead generation company for contractors?",
-        a: "For most established contractors, the best results come from exclusive channels: Google Local Services Ads, search ads and a strong Google Business Profile, usually managed by a specialist agency. Marketplaces suit new contractors who need volume immediately and accept shared leads.",
+        a: "For most established contractors, the best results come from exclusive channels: Google Local Services Ads, search ads and a strong Google Business Profile, usually managed by a specialist agency. Marketplaces suit new contractors who need volume right away and accept shared leads. Whichever you pick, track cost per booked job for 90 days before you decide it works.",
       },
       {
         q: "What are the best lead generation websites for contractors?",
@@ -158,15 +176,15 @@ export const GROWTH_POSTS: BlogPost[] = [
       },
       {
         q: "Is Contractor Leads a lead generation company for contractors?",
-        a: "No. Contractor Leads is prospecting software for agencies, media buyers and sales teams that sell services to contractors. It does not sell homeowner leads. If you are a contractor looking for customers, the marketplace and LSA sections of this guide apply to you.",
+        a: "No. Contractor Leads is prospecting software for agencies, media buyers and sales teams that sell services to contractors. It does not sell homeowner leads. If you are a contractor looking for customers, the marketplace, Local Services Ads and agency sections of this guide apply to you. If you sell to contractors, the prospecting section is the one to read.",
       },
       {
         q: "How do I choose between a marketplace and an agency?",
-        a: "Compare cost per booked job over 90 days, not cost per lead. Marketplaces win on speed and lose on close rate and price pressure. Agencies take longer to ramp and build channels the contractor owns.",
+        a: "Compare cost per booked job over 90 days, not cost per lead. Marketplaces win on speed and lose on close rate and price pressure, because the same request often goes to several contractors. Agencies take longer to ramp, but they build channels the contractor owns, such as Local Services Ads, search ads and a Google Business Profile.",
       },
       {
         q: "What should an agency use to find contractor clients?",
-        a: "A tool that finds contractors from live business data and tells you who to call first. Contractor Leads does that for 18 home-service trades with owner names, marketing-gap scores, Meta ad status and outreach drafts.",
+        a: "A tool that finds contractors from live business data and tells you who to call first. Contractor Leads does that for 18 home-service trades with owner names, verified emails, marketing-gap scores, Meta ad status and outreach drafts. Plans start at $19.99 a month for 750 leads, and your first 10 leads are free with no credit card.",
       },
       {
         q: "What is a pay-per-call lead vendor?",
@@ -179,12 +197,12 @@ export const GROWTH_POSTS: BlogPost[] = [
     ],
     sections: [
       {
-        heading: "Start with who is buying",
+        heading: "Who is this guide for?",
         level: 2,
-        body: "Searches for contractor lead generation companies come from two very different buyers. Contractors want homeowners. Agencies want contractors. Most roundups blur the two and recommend marketplaces to everyone. This guide splits them.",
+        body: "Searches for contractor lead generation companies come from two very different buyers. Contractors want homeowners. Agencies want contractors. Most roundups blur the two and recommend marketplaces to everyone. This guide splits them. Contractors should read the marketplace, Local Services Ads and agency sections. Agencies and B2B sellers looking for contractors to pitch should go to the prospecting section, or see our [contractor lead generation software](/contractor-lead-generation-software) page. To see what homeowner leads cost on each channel, read [how much contractor leads cost](/blog/how-much-do-contractor-leads-cost).",
       },
       {
-        heading: "For contractors: homeowner lead marketplaces",
+        heading: "What are the best lead generation websites for contractors?",
         level: 2,
         body: "Angi (formerly HomeAdvisor and Angie's List), Thumbtack, Networx, Porch and similar platforms sell homeowner requests to contractors, usually shared among several. They are fast to start and useful for a new business, with the trade-offs of shared leads, price-driven homeowners and fee disputes.",
         table: {
@@ -197,12 +215,12 @@ export const GROWTH_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "For contractors: Google Local Services Ads",
+        heading: "Are Google Local Services Ads worth it for contractors?",
         level: 2,
         body: "LSAs are Google's own pay-per-lead product for licensed and insured service businesses. Contractors pay for valid calls and messages, appear above search ads with a Google Guaranteed badge, and can dispute bad leads. For licensed trades this is often the best value exclusive channel, with the setup effort of verification. See our Local Service Ads guide for the full process.",
       },
       {
-        heading: "For contractors: marketing agencies",
+        heading: "Should contractors hire a lead generation agency?",
         level: 2,
         body: "Specialist home-service agencies run LSAs, search ads, Meta ads, websites, SEO and follow-up automation as a package. The right agency lowers cost per booked job over time and builds channels the contractor owns. The wrong one reports impressions. Ask any agency for cost per booked job on a comparable client before signing.",
         bullets: [
@@ -212,7 +230,7 @@ export const GROWTH_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "For agencies: prospecting software that finds contractors",
+        heading: "What should agencies use to find contractors to pitch?",
         level: 2,
         body: "Agencies and sales teams have the opposite problem: finding contractors worth pitching. Options fall into three groups. Google Maps scrapers such as Outscraper or Apify export raw listings. B2B databases such as Apollo, ZoomInfo and UpLead cover companies with employees online and miss most owner-run shops. Purpose-built software such as Contractor Leads finds contractors from live Google data, scores the marketing gap, supplies the owner's name and writes the outreach.",
         table: {
@@ -226,7 +244,7 @@ export const GROWTH_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "Pricing models compared",
+        heading: "How do contractor lead generation companies charge?",
         level: 2,
         body: "Contractor lead generation companies charge in four main ways. The model matters as much as the company: it decides who carries the risk of a bad lead.",
         table: {
@@ -240,7 +258,7 @@ export const GROWTH_POSTS: BlogPost[] = [
         },
       },
       {
-        heading: "Best HVAC, roofing and plumbing lead generation companies",
+        heading: "What are the best HVAC, roofing and plumbing lead generation companies?",
         level: 2,
         body: "The best option changes with the trade, because urgency and job size change what a lead is worth.",
         bullets: [
@@ -251,7 +269,12 @@ export const GROWTH_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "Questions to ask before you sign with a lead company",
+        heading: "How do you choose a contractor lead generation company?",
+        level: 2,
+        body: "Follow these five steps before you commit budget to any company or channel.\n\n1. Decide what you are buying: homeowner jobs if you are a contractor, or contractors to pitch if you are an agency.\n2. Pick the pricing model that puts risk where you want it: per lead, per call, Local Services Ads or a retainer.\n3. Ask each company the questions in the next section and get the answers in writing.\n4. Run one channel for 90 days with call tracking and a shared definition of a booked job.\n5. Compare cost per booked job, not cost per lead, and move budget to the channel that wins.",
+      },
+      {
+        heading: "What should you ask before you sign with a lead company?",
         level: 2,
         body: "Ask these before paying any contractor lead generation company, and get the answers in writing.",
         bullets: [
@@ -264,12 +287,12 @@ export const GROWTH_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "How Contractor Leads fits, and where it does not",
+        heading: "Where does Contractor Leads fit, and where does it not?",
         level: 2,
         body: "Contractor Leads is built for one buyer: agencies, media buyers and sales teams selling to home-service contractors across 18 trades in five countries. It does not sell homeowner leads, it does not cover restaurants or dentists, and it is not a replacement for a B2B database if your customers are corporations. For its intended buyer it compresses the research morning into a scored list with the owner's name and the first email drafted. Ten leads are free to test.",
       },
       {
-        heading: "Decision table",
+        heading: "Which contractor lead generation option should you start with?",
         level: 2,
         body: "Match the buyer to the option.",
         table: {

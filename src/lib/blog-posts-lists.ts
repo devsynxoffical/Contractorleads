@@ -23,7 +23,7 @@ export const LIST_POSTS: BlogPost[] = [
     title: "Contractor License Lookup: How to Find the Owner of a Contracting Business",
     titleTag: "Contractor License Lookup: Find the Business Owner",
     metaDescription:
-      "How to find who owns a contracting business: use state contractor license lookups, business filings and company websites. A state-by-state guide with links.",
+      "How to find who owns a contracting business using state license lookups, business filings and company websites. A state-by-state guide with links.",
     primaryKeyword: "contractor license lookup",
     secondaryKeywords: [
       "find owner of contracting business",

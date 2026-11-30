@@ -760,7 +760,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
     title: "Best Email Finder Tools for Contractors and Local Business Owners (2026)",
     titleTag: "Best Email Finders for Local Business Owners (2026)",
     metaDescription:
-      "Which email finder works for contractors and local business owners? 8 tools and free methods compared by what they need, what they find and where they fail.",
+      "Which email finder works for contractors and local business owners? 8 tools and free methods compared on what they need, find and miss.",
     primaryKeyword: "email finder for local businesses",
     secondaryKeywords: [
       "best email finder for local businesses",

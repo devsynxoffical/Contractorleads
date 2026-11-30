@@ -19,7 +19,7 @@ import { getTradeHubContent } from "@/lib/trade-hub-content";
 export const metadata: Metadata = buildMetadata({
   title: "Find Contractor Leads by Trade: Roofing, HVAC, Plumbing",
   description:
-    "Find contractor leads in 18 trades: roofing, HVAC, plumbing, electrical, solar, remodeling and more, with owner names and verified emails, in all 50 states.",
+    "Find contractor leads in 18 trades, from roofing, HVAC and plumbing to solar and remodeling, with owner names and verified emails in all 50 states.",
   path: "/industries",
   keywords: [
     "contractor leads by industry",

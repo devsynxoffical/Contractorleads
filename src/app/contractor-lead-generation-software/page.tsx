@@ -30,17 +30,24 @@ import {
   softwareApplicationJsonLd,
   serviceJsonLd,
   SPEAKABLE_CLASS,
-  speakablePageJsonLd,
+  webPageJsonLd,
 } from "@/components/seo/json-ld";
 import { INDUSTRIES, TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { BLOG_POSTS } from "@/lib/blog-content";
+import { formatUpdatedLabel, pageUpdated } from "@/lib/page-dates";
+import { ADMIN_PLANS, PLAN_MONTHLY_CREDITS, STARTER_FREE_LEADS } from "@/lib/plans";
 import { PRIORITY_TRADE_SLUGS, TRADE_PAGES, buildMetadata } from "@/lib/seo";
 
+const PATH = "/contractor-lead-generation-software";
+const UPDATED = pageUpdated(PATH);
+
+const DESCRIPTION =
+  "Find contractors to pitch from live Google data, with owner names, verified emails and gap scores. Plans from $19.99 for 750 leads. 10 leads free.";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Contractor Lead Generation Software: Find B2B Leads",
-  description:
-    "Find B2B contractor leads with lead generation software for agencies: live Google data, owner emails, AI scores and outreach. 10 free leads.",
-  path: "/contractor-lead-generation-software",
+  title: "Contractor Lead Generation Software for B2B Prospecting",
+  description: DESCRIPTION,
+  path: PATH,
   keywords: [
     "contractor lead generation software",
     "contractor prospecting software",
@@ -54,6 +61,19 @@ export const metadata: Metadata = buildMetadata({
 });
 
 type Capability = { title: string; body: string; icon: IconType };
+
+/** Paid plans, read from src/lib/plans.ts so prices and credits never drift. */
+const PLAN_ROWS = ADMIN_PLANS.flatMap((p) =>
+  p.value === "enterprise"
+    ? []
+    : [{ name: p.label, price: p.priceMonthly, credits: PLAN_MONTHLY_CREDITS[p.value] }],
+);
+
+const PLAN_FIT: Record<string, string> = {
+  Starter: "Freelancers and small agencies testing one or two trades.",
+  Growth: "Agencies running daily outbound across several markets. Adds CRM webhooks and API access.",
+  Agency: "Teams with several callers. Adds team seats, client reports and workspaces.",
+};
 
 const MUST_HAVES: Capability[] = [
   {
@@ -183,27 +203,31 @@ const STEPS = [
 const FAQS = [
   {
     q: "What is contractor lead generation software?",
-    a: "Contractor lead generation software finds home-service businesses such as roofers, HVAC companies and plumbers, enriches each record with contact and marketing data, and helps you reach out. Contractor Leads is built for agencies and sales teams that sell to contractors, not for homeowners looking to hire one.",
+    a: "Contractor lead generation software finds home-service businesses such as roofers, HVAC companies and plumbers, adds contact and marketing data to each record, and helps you reach out. Contractor Leads is built for agencies and sales teams that sell to contractors. It is not a service for homeowners looking to hire one, and it does not sell homeowner leads.",
   },
   {
     q: "How is this different from buying a contractor lead list?",
-    a: "A purchased list is a static file resold to many agencies, so the data decays and every buyer pitches the same businesses. Contractor Leads queries live Google Places data when you search, verifies the owner against the business website, and scores each lead so you know who to call first.",
+    a: "A purchased list is a static file that is often resold to many agencies, so the data ages and every buyer pitches the same businesses. Contractor Leads queries live Google Places data when you search, reads the owner name from the business website, and scores each lead, so you know who to call first and what to pitch.",
   },
   {
     q: "Which trades and countries are covered?",
-    a: `Contractor Leads covers ${INDUSTRIES.length} home-service trades, including roofing, HVAC, plumbing, electrical, solar, remodeling and general contractors, across ${TIER_ONE_COUNTRIES.length} countries: the United States, Canada, the United Kingdom, Australia and New Zealand.`,
+    a: `Contractor Leads covers ${INDUSTRIES.length} home-service trades, including roofing, HVAC, plumbing, electrical, solar, remodeling and general contractors. It works across ${TIER_ONE_COUNTRIES.length} countries: the United States, Canada, the United Kingdom, Australia and New Zealand. You can narrow any search to a state, city, postal code or radius.`,
   },
   {
     q: "How much does contractor lead generation software cost?",
-    a: "Contractor Leads gives every new account 10 free scored leads with no credit card. Paid plans start at $19.99 a month for 750 credits on Starter, $49 for 2,000 on Growth and $99 for 5,000 on Agency. One credit equals one lead, and annual billing lowers the monthly price.",
+    a: "Every new account gets 10 free scored leads with no credit card. Paid plans are $19.99 a month for 750 credits on Starter, $49 for 2,500 credits on Growth and $99 for 6,000 credits on Agency. One credit equals one lead, and annual billing lowers the monthly price. You can change or cancel your plan at any time.",
   },
   {
     q: "Does it replace my CRM?",
-    a: "It includes a pipeline CRM for saved leads, stages and notes, but it is designed to feed your CRM of record. Leads and status changes push to GoHighLevel, HubSpot, Zapier, Make, Slack or any webhook on Growth and above, and CSV or Excel export is on every plan.",
+    a: "It includes a pipeline CRM for saved leads, stages and notes, but it is designed to feed your CRM of record. Leads and status changes push to GoHighLevel, HubSpot, Zapier, Make, Slack or any webhook on Growth and above. CSV or Excel export is available on every plan, so you can also work from a spreadsheet.",
   },
   {
     q: "Can I send outreach from the software?",
     a: "Yes. Connect your own Gmail, Outlook or SMTP mailbox so emails come from your domain and replies land where you already work. Campaigns vary wording with spintax, send follow-ups in the same thread and stop when a lead replies or unsubscribes. SMS follow-up is available through Twilio with the Messaging add-on.",
+  },
+  {
+    q: "Does Contractor Leads sell homeowner leads to contractors?",
+    a: "No. Contractor Leads is a B2B prospecting tool. Its users are marketing agencies, media buyers and sales teams whose customers are contractors. If you are a contractor looking for homeowner jobs, read our guide to the best contractor lead generation companies, which covers marketplaces, Local Services Ads and agencies.",
   },
 ];
 
@@ -224,23 +248,29 @@ export default function ContractorLeadGenerationSoftwarePage() {
 
   return (
     <MarketingSiteShell>
-      <JsonLd data={speakablePageJsonLd({ name: "Contractor lead generation software", path: "/contractor-lead-generation-software" })} />
       <JsonLd
         data={[
+          webPageJsonLd({
+            name: "Contractor lead generation software",
+            description: DESCRIPTION,
+            path: PATH,
+            dateModified: UPDATED,
+            speakable: true,
+          }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             {
               name: "Contractor Lead Generation Software",
-              path: "/contractor-lead-generation-software",
+              path: PATH,
             },
           ]),
           softwareApplicationJsonLd(),
-          faqPageJsonLd(FAQS, "/contractor-lead-generation-software"),
+          faqPageJsonLd(FAQS, PATH),
           serviceJsonLd({
             name: "Contractor lead generation software for agencies",
             description:
               "Find home-service contractors from live Google data with owner names, verified emails, AI marketing-gap scores and outreach.",
-            path: "/contractor-lead-generation-software",
+            path: PATH,
             serviceType: "Contractor lead generation software",
           }),
         ]}
@@ -262,11 +292,14 @@ export default function ContractorLeadGenerationSoftwarePage() {
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-white">
             Contractor lead generation software built for agencies
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-white/75">
-            Contractor Leads is contractor lead generation software that finds home-service businesses
-            from live Google data, scores each one for marketing fit, adds the owner&apos;s name and
-            Meta ad status, and writes the first email. This page explains what to look for in contractor prospecting software and how
-            Contractor Leads measures up.
+          <p className="mt-2 text-[12px] font-medium text-white/45">
+            <time dateTime={UPDATED}>{formatUpdatedLabel(UPDATED)}</time>
+          </p>
+          <p className={`${SPEAKABLE_CLASS} mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-white/75`}>
+            Contractor lead generation software helps agencies and sales teams find contractors to sell to.
+            Contractor Leads searches live Google data by trade and city, adds the owner&apos;s name and a
+            verified email, scores each business on website, SEO and ad gaps, and drafts the first email.
+            Plans start at $19.99 a month, and your first {STARTER_FREE_LEADS} leads are free.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -325,7 +358,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
       <SubpageSection
         tone="light"
         eyebrow="What to look for"
-        title="Six things contractor lead generation software must do"
+        title="What should contractor lead generation software do?"
         description="Agencies that sell to contractors keep running into the same failures: stale lists, guessed emails, no signal about who needs help. Use this checklist when you evaluate any tool, including ours."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -343,7 +376,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
       <SubpageSection
         tone="dark"
         eyebrow="Who it is for"
-        title="Built for the teams that sell to contractors"
+        title="Who is contractor lead generation software for?"
         description="Contractor Leads is not a directory for homeowners. It is prospecting software for the agencies, media buyers and sales teams whose customers are roofers, HVAC companies, plumbers and the other home-service trades."
       >
         <div className="grid gap-4 lg:grid-cols-3">
@@ -366,14 +399,29 @@ export default function ContractorLeadGenerationSoftwarePage() {
             </Reveal>
           ))}
         </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] leading-relaxed text-white/70">
+          Need a starting list rather than the full workflow? Build a{" "}
+          <Link href="/contractor-list" className="font-semibold text-fuchsia-300 hover:underline">
+            contractor list
+          </Link>{" "}
+          by trade and city, export a{" "}
+          <Link href="/contractor-email-list" className="font-semibold text-fuchsia-300 hover:underline">
+            contractor email list
+          </Link>{" "}
+          with verified addresses, or find{" "}
+          <Link href="/businesses-without-websites" className="font-semibold text-fuchsia-300 hover:underline">
+            businesses without websites
+          </Link>{" "}
+          if you sell web design.
+        </p>
       </SubpageSection>
 
       <SubpageSection
         tone="light"
         align="center"
         eyebrow="How it works"
-        title="From an empty screen to a booked call"
-        description="Four steps in one workspace. Most agencies run their first scored search within ten minutes of signing up."
+        title="How does contractor lead generation software work?"
+        description="Four steps in one workspace, from an empty search to a booked call."
       >
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
@@ -398,7 +446,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
         tone="tint"
         align="center"
         eyebrow="Comparison"
-        title="Software vs a purchased list vs a Maps scraper"
+        title="Is software better than a contractor list or a Maps scraper?"
         description="Three ways agencies source contractor leads today, compared on the points that decide whether a rep books a call or wastes a morning."
       >
         <Reveal className="mx-auto max-w-5xl">
@@ -458,6 +506,46 @@ export default function ContractorLeadGenerationSoftwarePage() {
             </Link>
           </div>
         </Reveal>
+      </SubpageSection>
+
+      <SubpageSection
+        id="pricing"
+        tone="soft"
+        align="center"
+        eyebrow="Pricing"
+        title="How much does contractor lead generation software cost?"
+        description={`One credit equals one lead. Every new account gets ${STARTER_FREE_LEADS} free leads with no credit card, and you can change or cancel a plan at any time.`}
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          {PLAN_ROWS.map((plan, i) => (
+            <Reveal key={plan.name} delay={0.05 * i}>
+              <div className="h-full rounded-2xl border border-violet-100 bg-white p-6 text-left shadow-sm">
+                <h3 className="font-[family-name:var(--font-display)] text-[18px] font-semibold text-slate-900">
+                  {plan.name}
+                </h3>
+                <p className="mt-2 text-[28px] font-bold text-slate-900">
+                  ${plan.price}
+                  <span className="text-[14px] font-medium text-slate-500"> / month</span>
+                </p>
+                <p className="mt-1 text-[14px] font-semibold text-fuchsia-700">
+                  {plan.credits.toLocaleString("en-US")} leads a month
+                </p>
+                <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">{PLAN_FIT[plan.name]}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-[13.5px] text-slate-600">
+          Annual billing lowers the monthly price. See the full plan breakdown on the{" "}
+          <Link href="/pricing" className="font-semibold text-fuchsia-700 hover:underline">
+            pricing page
+          </Link>
+          , or read{" "}
+          <Link href="/blog/how-much-do-contractor-leads-cost" className="font-semibold text-fuchsia-700 hover:underline">
+            how much contractor leads cost
+          </Link>{" "}
+          if you are comparing paid homeowner lead channels.
+        </p>
       </SubpageSection>
 
       <SubpageSection

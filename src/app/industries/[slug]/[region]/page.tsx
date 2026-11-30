@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} with owner names, verified emails and AI scores. 10 free leads.`,
     `${companies} in ${region.name} with owner names, verified emails and AI scores. 10 free leads.`,
   ];
-  const description = pickMetaText(descOptions, 140, 158);
+  const description = pickMetaText(descOptions, 140, 155);
 
   return buildMetadata({
     title,

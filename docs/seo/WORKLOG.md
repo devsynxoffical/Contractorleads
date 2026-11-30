@@ -408,3 +408,36 @@ no Google Indexing API.
 - llms.txt: today's 3 guides + 1 missing guide added. 21 prose em dashes removed from marketing/blog copy.
 - Verified locally: build, tsc, lint (0 errors), tests, 118 sitemap pages with valid titles/descriptions, one H1,
   FAQ schema = visible FAQs, no mobile overflow.
+
+## 30 Nov 2026 - Full SEO/AEO/GEO run (page standard, 6 new pages, technical)
+
+7-day rule respected: pages changed 29 Nov (/, /pricing, the 5 list pages, /industries/hvac, /features 26 Nov) were not edited.
+
+New pages (main keyword, to validate):
+| URL | Main keyword |
+|---|---|
+| /email-lists/landscaping | landscaping email list |
+| /email-lists/painting | painting contractor email list |
+| /email-lists/cleaning-services | cleaning business email list |
+| /email-lists/pest-control | pest control email list |
+| /email-lists/flooring | flooring contractor email list |
+| /email-lists/concrete | concrete contractor email list |
+
+Upgraded pages (before -> after):
+| URL | Title before -> after | Other |
+|---|---|---|
+| /contractor-lead-generation-software | "Contractor Lead Generation Software: Find B2B Leads" -> "Contractor Lead Generation Software for B2B Prospecting" | 59-word answer, pricing section from plans.ts, 7 FAQs (wrong 2,000/5,000 credit figures fixed to 2,500/6,000), Updated line, WebPage dateModified |
+| /apollo-alternative | "Apollo.io Alternative to Find Local Contractor Leads" -> "Apollo Alternative for Local Contractor Prospecting" | H1 now contains "Apollo alternative", unsourced claims softened, pipeline stages corrected to New/Contacted/Qualified/Closed, 7 FAQs |
+| /email-lists/roofing, /email-lists/hvac | unchanged titles | 7 FAQs each, links to roofing SEO and HVAC agency guides |
+| All 13 /email-lists pages (template) | unchanged titles | question H2s, numbered steps, pricing section from plans.ts, Updated line, sibling links |
+| /blog/best-contractor-lead-generation-companies | title kept | 59-word answer, numbered "how to choose", question H2s, 7 FAQs, link to /contractor-lead-generation-software |
+| /blog/how-much-do-contractor-leads-cost | title kept | 60-word answer, cost-per-lead steps, 6 FAQs, link to /contractor-lead-generation-software |
+| /blog/plumbing-contractor-leads | title kept | 59-word answer, buy vs build table, 6 FAQs, link to /email-lists/plumbing |
+
+Technical:
+- 11 meta descriptions over 155 chars shortened (industries hub, enterprise booking, 2 trade hubs via template, 5 help articles, 2 guides). /local-business-email-list (158) left: edited 29 Nov.
+- Organization + WebSite schema now on every page (root layout, shared @id).
+- llms-full.txt now includes pricing and every live landing and email-list page; llms.txt lists the 6 new pages.
+- Checked: all 8 named crawlers get 200 and identical HTML; robots.txt allows them; 404 and account pages are noindex.
+- Crawl after changes: 124 sitemap URLs, 0 broken links, 0 redirect chains, one H1 everywhere, FAQ schema = visible text, no mobile/desktop overflow.
+Not changed (needs owner): homepage "Trusted by" logo strip (10 unnamed logos, one is a German pediatric practice); cannot verify they are customers.
