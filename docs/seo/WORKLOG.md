@@ -456,3 +456,15 @@ Not changed (needs owner): homepage "Trusted by" logo strip (10 unnamed logos, o
 - Footer: LinkedIn, YouTube and Facebook now point to the real profiles; Instagram and the Facebook community group added.
 - Blog author box LinkedIn link and About page YouTube link now use the real profiles.
 - llms.txt Company section lists all five profiles. The community group is linked but kept out of sameAs (it is a group, not the brand profile).
+
+## 6 Dec 2026 - Audit (claude-seo plugin + Search Console) and sitemap index fix
+
+- Installed the claude-seo plugin (29 skills, 20 agents) and ran its crawler on 200 URLs: all 200 status 200, 0 broken links,
+  0 redirect chains, 0 duplicate titles/H1s on indexable pages; 15 thin pages (help articles, legal, /enterprise/book,
+  /register variants which canonicalise to /register).
+- Bug fixed: /sitemap.xml reported a fixed lastmod (20 Nov) for core, blog, help, industries and compare child sitemaps, so
+  Google had no signal that sitemap-blog/-core changed after 20 Nov (guides of 29-30 Nov were "unknown to Google").
+  Each child now reports the newest lastmod of its own URLs (core 30 Nov, blog 30 Nov, industries 29 Nov).
+- URL Inspection (4 of 9 key pages indexed): indexed /contractor-list, /businesses-without-websites,
+  /email-lists/landscaping, /industries/roofing; Discovered not indexed /pricing, /apollo-alternative,
+  /blog/google-maps-lead-generation; unknown /contractor-lead-generation-software, /blog/how-to-find-web-design-clients.
