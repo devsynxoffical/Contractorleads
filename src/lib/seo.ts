@@ -45,13 +45,20 @@ export const SEO = {
   social: {
     linkedin:
       process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN?.trim() ||
-      "https://www.linkedin.com/company/contractorleads",
+      "https://www.linkedin.com/company/contractorleadsus",
     youtube:
       process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE?.trim() ||
-      "https://www.youtube.com/@contractorleads",
+      "https://www.youtube.com/@thecontractorleads",
     facebook:
       process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK?.trim() ||
-      "https://www.facebook.com/contractorleads",
+      "https://www.facebook.com/profile.php?id=61596956833259",
+    instagram:
+      process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM?.trim() ||
+      "https://www.instagram.com/contractorleadsusa/",
+    /** Community group run by the company (not an identity profile, so kept out of sameAs). */
+    facebookGroup:
+      process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_GROUP?.trim() ||
+      "https://www.facebook.com/groups/1918340795514736",
   },
 } as const;
 
@@ -61,6 +68,7 @@ export function seoSameAs(): string[] {
     SEO.social.linkedin,
     SEO.social.youtube,
     SEO.social.facebook,
+    SEO.social.instagram,
   ].filter(Boolean);
 }
 
