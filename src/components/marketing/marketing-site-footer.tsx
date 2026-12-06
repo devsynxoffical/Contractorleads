@@ -42,6 +42,8 @@ const SOCIAL: Array<[string, string]> = [
   ["LinkedIn", SEO.social.linkedin],
   ["YouTube", SEO.social.youtube],
   ["Facebook", SEO.social.facebook],
+  ["Instagram", SEO.social.instagram],
+  ["Facebook Community", SEO.social.facebookGroup],
   ["Email", `mailto:${EMAIL_BRAND.contactEmail}`],
 ];
 

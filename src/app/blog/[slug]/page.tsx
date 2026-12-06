@@ -22,7 +22,7 @@ import {
 } from "@/components/seo/json-ld";
 import { BLOG_CLUSTER_LABELS, BLOG_POSTS, blogWordCount, getBlogPost, relatedBlogPosts } from "@/lib/blog-content";
 import { LinkedText, createLinkBudget } from "@/components/blog/linked-text";
-import { buildMetadata, getTradeBySlug } from "@/lib/seo";
+import { SEO, buildMetadata, getTradeBySlug } from "@/lib/seo";
 import { FREE_TOOLS } from "@/lib/tools";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -360,7 +360,7 @@ export default async function BlogPostPage({ params }: Params) {
               </Link>
               <span>·</span>
               <a
-                href="https://www.linkedin.com/company/contractorleads"
+                href={SEO.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-[#0A66C2] hover:underline"

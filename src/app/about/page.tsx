@@ -15,7 +15,7 @@ import {
 import { Reveal } from "@/components/marketing/marketing-ui";
 import { INDUSTRIES, TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { JsonLd, breadcrumbJsonLd, organizationJsonLd, personJsonLd, webPageJsonLd } from "@/components/seo/json-ld";
-import { buildMetadata } from "@/lib/seo";
+import { SEO, buildMetadata } from "@/lib/seo";
 import { EMAIL_BRAND } from "@/lib/email-brand";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa6";
 
@@ -223,7 +223,7 @@ export default function AboutPage() {
                 Connect on LinkedIn
               </a>
               <a
-                href="https://www.youtube.com/@contractorleads"
+                href={SEO.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube Channel"

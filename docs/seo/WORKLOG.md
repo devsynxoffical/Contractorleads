@@ -448,3 +448,11 @@ Not changed (needs owner): homepage "Trusted by" logo strip (10 unnamed logos, o
 - Linked from /blog/how-to-find-businesses-without-websites (weak websites section) and /blog/how-to-get-clients-for-marketing-agency (outbound section); both last changed 23 Nov.
 - Added to llms.txt. Verified locally: one H1, title 54, description 151, FAQ schema matches, in /sitemap-blog.xml, /blog and the homepage latest-guides block.
 - Yesterday's guides: /blog/contractor-lead-generation-services "Discovered - currently not indexed"; /blog/cold-email-template-business-without-website "unknown to Google".
+
+## 6 Dec 2026 - Real social profiles (owner supplied)
+
+- Organization sameAs (every page) before: linkedin.com/company/contractorleads, youtube.com/@contractorleads, facebook.com/contractorleads (placeholders that were not the real profiles).
+  After: LinkedIn /company/contractorleadsus, YouTube @thecontractorleads, Facebook profile.php?id=61596956833259, Instagram contractorleadsusa.
+- Footer: LinkedIn, YouTube and Facebook now point to the real profiles; Instagram and the Facebook community group added.
+- Blog author box LinkedIn link and About page YouTube link now use the real profiles.
+- llms.txt Company section lists all five profiles. The community group is linked but kept out of sameAs (it is a group, not the brand profile).
