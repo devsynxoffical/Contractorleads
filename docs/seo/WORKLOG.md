@@ -468,3 +468,18 @@ Not changed (needs owner): homepage "Trusted by" logo strip (10 unnamed logos, o
 - URL Inspection (4 of 9 key pages indexed): indexed /contractor-list, /businesses-without-websites,
   /email-lists/landscaping, /industries/roofing; Discovered not indexed /pricing, /apollo-alternative,
   /blog/google-maps-lead-generation; unknown /contractor-lead-generation-software, /blog/how-to-find-web-design-clients.
+
+## 8 Dec 2026 - International expansion, phase 1 (owner request)
+
+- New section /countries: hub + 4 country pages (United Kingdom, Australia, Canada, New Zealand) + 18 city guides
+  (London, Manchester, Birmingham, Glasgow, Leeds; Sydney, Melbourne, Brisbane, Perth, Adelaide; Toronto, Vancouver,
+  Calgary, Montreal, Ottawa; Auckland, Wellington, Christchurch). 23 URLs in the new sitemap-countries.xml.
+- Only countries the Lead Finder searches (TIER_ONE_COUNTRIES). Germany and UAE NOT built: the product cannot search
+  them yet, so a page would promise something the app does not do. Needs a product decision first.
+- Each country page: direct answer, who it is for, 5 numbered steps (HowTo schema), local trade wording table, licensing by
+  region, public registers, email law summary with regulator link, outreach notes, city links, 6 FAQs, Service schema with
+  areaServed. City pages: market, areas to search, 4 trades with city-specific reasons, local rules, 4 FAQs.
+- No statistics or market sizes. Regulator URLs are official home pages; they could not be fetched from the build
+  environment (network policy), so they need a manual click-check.
+- Linked from /locations, the homepage "most searched" list and llms.txt. Hub and country pages are index,follow.
+- Verified locally: build, tsc, lint, tests, one H1, valid JSON-LD, no overflow on phone or desktop, 148 sitemap pages pass.
