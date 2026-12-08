@@ -279,6 +279,7 @@ const MOST_SEARCHED: Array<{ href: string; label: string }> = [
   { href: "/contractor-list", label: "Contractor list and directory" },
   { href: "/local-business-email-list", label: "Local business email list" },
   { href: "/locations", label: "Contractor leads by state" },
+  { href: "/countries", label: "Contractor leads by country" },
   { href: "/contractor-email-list", label: "Contractor email lists" },
   { href: "/contractor-email-finder", label: "Contractor email finder" },
   { href: "/tools", label: "Free cold email tools" },

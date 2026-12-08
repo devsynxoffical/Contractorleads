@@ -92,6 +92,13 @@ Important facts:
 ## Find contractor leads by state
 - [All 50 states](https://www.contractorleads.us/locations): which trades have the strongest demand in each state, the largest markets and when to reach out
 
+## Find contractor leads by country
+- [Countries](https://www.contractorleads.us/countries): the five countries the Lead Finder searches (US, UK, Canada, Australia, New Zealand)
+- [United Kingdom](https://www.contractorleads.us/countries/united-kingdom): local trade terms, Gas Safe and Companies House, PECR email rules
+- [Australia](https://www.contractorleads.us/countries/australia): state licensing bodies, ABN Lookup, Spam Act 2003
+- [Canada](https://www.contractorleads.us/countries/canada): provincial licensing, CASL consent rules, French in Quebec
+- [New Zealand](https://www.contractorleads.us/countries/new-zealand): LBP scheme, Companies Office, Unsolicited Electronic Messages Act 2007
+
 ## Free tools (no sign-up)
 - [SPF, DKIM and DMARC checker](https://www.contractorleads.us/tools/email-deliverability-checker): check a sending domain before cold email
 - [Cold email subject line tester](https://www.contractorleads.us/tools/cold-email-subject-line-tester): length, spam words, caps and fake Re: checks

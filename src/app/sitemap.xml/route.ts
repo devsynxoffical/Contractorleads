@@ -7,6 +7,7 @@ import {
   TRADE_HUB_DEFAULT_UPDATED,
   TRADE_HUB_UPDATED,
 } from "@/lib/page-dates";
+import { COUNTRIES_UPDATED } from "@/lib/countries";
 import { BLOG_POSTS } from "@/lib/blog-content";
 import { ACADEMY_ARTICLES, NOINDEX_HELP_SLUGS } from "@/lib/academy-content";
 import { ALTERNATIVES } from "@/lib/alternatives-content";
@@ -28,6 +29,7 @@ export async function GET() {
     ["sitemap-core.xml", newest(Object.values(PAGE_UPDATED))],
     ["sitemap-industries.xml", newest([TRADE_HUB_DEFAULT_UPDATED, ...Object.values(TRADE_HUB_UPDATED)])],
     ["sitemap-locations.xml", LOCATIONS_UPDATED],
+    ["sitemap-countries.xml", COUNTRIES_UPDATED],
     ["sitemap-tools.xml", TOOLS_UPDATED],
     ["sitemap-help.xml", newest(ACADEMY_ARTICLES.filter((a) => !NOINDEX_HELP_SLUGS.has(a.slug)).map((a) => a.updatedAt))],
     ["sitemap-blog.xml", newest(BLOG_POSTS.map((p) => p.updatedDate))],
