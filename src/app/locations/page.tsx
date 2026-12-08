@@ -76,6 +76,13 @@ export default function LocationsHub() {
         description="Pick a state to see which trades have the strongest demand, the largest markets to search first and when to reach out."
       />
       <SubpageSection tone="light" eyebrow="All 50 states" title="Choose a state">
+        <p className="mx-auto mb-6 max-w-3xl text-center text-[14.5px] text-slate-600">
+          Selling outside the United States? See{" "}
+          <Link href="/countries" className="font-semibold text-fuchsia-700 hover:underline">
+            contractor leads by country
+          </Link>{" "}
+          for the United Kingdom, Canada, Australia and New Zealand.
+        </p>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...divisions.entries()].map(([division, states]) => (
             <div key={division}>
