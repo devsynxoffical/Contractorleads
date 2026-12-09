@@ -83,6 +83,21 @@ export default function LocationsHub() {
           </Link>{" "}
           for the United Kingdom, Canada, Australia and New Zealand.
         </p>
+        <p className="mx-auto mb-6 max-w-3xl text-center text-[14.5px] text-slate-600">
+          Popular trade and state lists:{" "}
+          <Link href="/industries/general-contractors/ohio" className="font-semibold text-fuchsia-700 hover:underline">
+            general contractors in Ohio
+          </Link>
+          ,{" "}
+          <Link href="/industries/general-contractors/kansas" className="font-semibold text-fuchsia-700 hover:underline">
+            general contractors in Kansas
+          </Link>{" "}
+          and{" "}
+          <Link href="/industries/cleaning-services/minnesota" className="font-semibold text-fuchsia-700 hover:underline">
+            cleaning companies in Minnesota
+          </Link>
+          .
+        </p>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...divisions.entries()].map(([division, states]) => (
             <div key={division}>

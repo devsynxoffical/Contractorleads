@@ -274,9 +274,10 @@ export const PROSPECTING_POSTS: BlogPost[] = [
     title: "How to Get Clients for Your Marketing Agency: 9 Channels That Work in 2026",
     titleTag: "How to Get Clients for a Marketing Agency: 9 Ways (2026)",
     metaDescription:
-      "How to get clients for a marketing agency: nine proven channels, from niche outbound and referrals to partnerships, with costs and time to results.",
+      "How to find clients for a marketing agency: nine proven channels, from niche outbound and referrals to partnerships, with costs and time to results.",
     primaryKeyword: "how to get clients for marketing agency",
     secondaryKeywords: [
+      "how to find clients for marketing agency",
       "how to get agency clients",
       "marketing agency client acquisition",
       "find clients for digital marketing agency",
@@ -287,7 +288,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
     growth: "steady",
     cluster: "agency-growth",
     publishedDate: PUBLISHED,
-    updatedDate: "2026-11-30",
+    updatedDate: "2026-12-09",
     readingMinutes: 11,
     author: AUTHOR,
     relatedIndustries: ["roofing", "hvac", "plumbing", "remodeling"],

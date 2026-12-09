@@ -19,7 +19,8 @@ import {
   QuickAnswer,
   StepCards,
 } from "@/components/marketing/keyword-page-parts";
-import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/components/seo/json-ld";
+import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/components/seo/json-ld";
+import { ADMIN_PLANS, PLAN_MONTHLY_CREDITS, STARTER_FREE_LEADS } from "@/lib/plans";
 import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 import { SEO_REGIONS, TRADE_PAGES, buildMetadata } from "@/lib/seo";
 import { topCitiesForState } from "@/lib/state-profiles";
@@ -39,6 +40,8 @@ export const metadata: Metadata = buildMetadata({
     "construction contractor email list",
     "contractor mailing list",
     "home service contractor email list",
+    "list of contractors",
+    "b2b leads database",
   ],
 });
 
@@ -136,6 +139,22 @@ const FAQS = [
     a: "A template is an empty sheet. Contractor Leads fills it with real, verified contractor contacts.",
   },
   {
+    q: "How accurate are the emails?",
+    a: "Every email is checked before export and labelled safe, catch-all, role-based or invalid, so you can see how far to trust each one. We do not publish a single accuracy rate, because it changes with the trade and area. Send to addresses marked safe first and leave invalid ones out.",
+  },
+  {
+    q: "How often is the data updated?",
+    a: "There is no stored list that goes stale. Each search pulls the contractors listed on Google on the day you run it, so new businesses appear and closed ones drop out. Run the same search again later to refresh a list; leads you already paid for are not charged twice.",
+  },
+  {
+    q: "Can I filter by state and city?",
+    a: "Yes. Choose a trade, then search by city, state or a radius around a place, in the United States, Canada, the United Kingdom, Australia or New Zealand. Smaller areas give tighter lists, so most agencies build one city at a time and combine the exports.",
+  },
+  {
+    q: "Can I export to CSV?",
+    a: "Yes. Export any list to CSV or Excel with the business name, address, phone, website, owner where matched, email and its status, rating, reviews and scores. You can also push leads to GoHighLevel, HubSpot or Zapier, or email them from the built-in outreach tool.",
+  },
+  {
     q: "What fields are in a contractor email list?",
     a: "Each record has the business name, trade, address, phone and website from Google; the owner or decision-maker where it can be matched; the email with its status (safe, catch-all, role-based or invalid); the Google rating and review count; and scores for website, SEO and ads.",
   },
@@ -167,6 +186,7 @@ export default function ContractorEmailListPage() {
             speakable: true,
           }),
           faqPageJsonLd(FAQS, PATH),
+          softwareApplicationJsonLd(),
         ]}
       />
 
@@ -277,6 +297,69 @@ export default function ContractorEmailListPage() {
             contractor email finder
           </Link>
           .
+        </p>
+      </SubpageSection>
+
+      <SubpageSection tone="tint" eyebrow="Pricing" title="How much does a contractor email list cost, and how do you export it?">
+        <div className="mx-auto max-w-3xl space-y-3 text-[15px] leading-relaxed text-slate-700">
+          <p>
+            You pay per lead, not per list. One credit is one lead, and your first {STARTER_FREE_LEADS} leads are free
+            with no credit card.
+          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            {ADMIN_PLANS.filter((p) => p.value !== "enterprise").map((p) => (
+              <li key={p.value}>
+                <span className="font-semibold">{p.label}:</span> ${p.priceMonthly} a month for{" "}
+                {PLAN_MONTHLY_CREDITS[p.value as keyof typeof PLAN_MONTHLY_CREDITS].toLocaleString("en-US")} credits
+              </li>
+            ))}
+          </ul>
+          <p>
+            Export formats: CSV and Excel, or a direct push to GoHighLevel, HubSpot or Zapier. See{" "}
+            <Link href="/pricing" className="font-semibold text-fuchsia-700 hover:underline">
+              full pricing
+            </Link>
+            .
+          </p>
+        </div>
+      </SubpageSection>
+
+      <SubpageSection tone="light" eyebrow="Use cases" title="How do agencies use a contractor email list?">
+        <ol className="mx-auto max-w-3xl list-decimal space-y-2.5 pl-5 text-[15px] leading-relaxed text-slate-700">
+          <li>
+            <span className="font-semibold">Pick one trade and one city.</span> A narrow list of contractors makes every
+            email specific. Browse the{" "}
+            <Link href="/industries" className="font-semibold text-fuchsia-700 hover:underline">
+              18 trades
+            </Link>{" "}
+            to choose a niche.
+          </li>
+          <li>
+            <span className="font-semibold">Sort by the gap you sell.</span> Web designers start with{" "}
+            <Link href="/businesses-without-websites" className="font-semibold text-fuchsia-700 hover:underline">
+              businesses without websites
+            </Link>
+            ; SEO and ads agencies start with low website, SEO or ads scores.
+          </li>
+          <li>
+            <span className="font-semibold">Email the owner, not info@.</span> Use the owner name and the address marked
+            safe, and open with what you saw on their Google listing.
+          </li>
+          <li>
+            <span className="font-semibold">Follow up and track replies.</span> Move leads through New, Contacted,
+            Qualified and Closed in the app, or work them in your own CRM after export.
+          </li>
+        </ol>
+        <p className="mx-auto mt-4 max-w-3xl text-[13.5px] text-slate-600">
+          Want a wider B2B leads database? The{" "}
+          <Link href="/local-business-email-list" className="font-semibold text-fuchsia-700 hover:underline">
+            local business email list
+          </Link>{" "}
+          adds marketing agencies and e-commerce brands, and the{" "}
+          <Link href="/google-maps-scraper" className="font-semibold text-fuchsia-700 hover:underline">
+            Google Maps scraper
+          </Link>{" "}
+          page compares raw scrapers.
         </p>
       </SubpageSection>
 

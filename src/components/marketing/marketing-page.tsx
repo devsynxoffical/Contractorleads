@@ -280,6 +280,9 @@ const MOST_SEARCHED: Array<{ href: string; label: string }> = [
   { href: "/local-business-email-list", label: "Local business email list" },
   { href: "/locations", label: "Contractor leads by state" },
   { href: "/countries", label: "Contractor leads by country" },
+  { href: "/industries/general-contractors/ohio", label: "General contractors in Ohio" },
+  { href: "/industries/general-contractors/kansas", label: "General contractors in Kansas" },
+  { href: "/industries/cleaning-services/minnesota", label: "Cleaning companies in Minnesota" },
   { href: "/contractor-email-list", label: "Contractor email lists" },
   { href: "/contractor-email-finder", label: "Contractor email finder" },
   { href: "/tools", label: "Free cold email tools" },
@@ -441,6 +444,8 @@ function ProblemSection() {
         <img
           src="/marketing/moon-walk.webp"
           alt=""
+          width={800}
+          height={598}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover"

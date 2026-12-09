@@ -29,6 +29,7 @@ import { leadFinderDeepLink } from "@/lib/marketing-us-regions";
 import {
   SEO_REGIONS,
   TRADE_PAGES,
+  INDEXED_STATE_PAGES,
   buildMetadata,
   getRegionBySlug,
   getTradeBySlug,
@@ -131,10 +132,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       `${trade.name.toLowerCase()} leads for agencies`,
       "verified contractor leads",
     ],
-    // City page plan 25 Nov 2026, week 1: all trade + state pages are noindex,follow
-    // (20 impressions, 0 clicks in 28 days). The 18 /industries/{trade} hubs stay indexable.
-    // Week 11 (about 10 Feb 2027): 301 each to its /industries/{trade} parent.
-    noIndex: true,
+    // Trade + state pages are noindex,follow (city page plan, 25 Nov 2026), except the few that
+    // earned Google clicks (SEO fix plan, 9 Dec 2026). The 18 /industries/{trade} hubs stay indexable.
+    noIndex: !INDEXED_STATE_PAGES.has(`${trade.slug}/${region.slug}`),
   });
 }
 
@@ -211,7 +211,7 @@ export default async function TradeRegionPage({ params }: Params) {
             href="/register"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-600 via-fuchsia-600 to-violet-600 px-5 py-2.5 text-[14px] font-semibold text-white transition hover:opacity-95"
           >
-            Start free — {region.name} {trade.name}
+            Start free: {region.name} {trade.name}
             <HiOutlineArrowRight className="h-4 w-4" />
           </Link>
           <Link
@@ -314,7 +314,7 @@ export default async function TradeRegionPage({ params }: Params) {
         tone="dark"
         eyebrow="Workflow"
         title={`From search to first reply in ${region.name}`}
-        description="Four steps in one workspace — no exporting, no second tool, no manual research pass."
+        description="Four steps in one workspace: no exporting, no second tool, no manual research pass."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {workflow.map((step, i) => {
