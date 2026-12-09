@@ -510,3 +510,4 @@ keyword); sample rows and a verification rate on the hub (no real published figu
 (it 308s to /contractor-email-list by the 20 Nov keyword plan).
 Internal links: the 3 kept state pages are linked from the homepage, /locations and their trade hubs.
 Verified locally: build, tsc, lint, tests, 151 sitemap URLs all 200 + indexable, one H1, no overflow.
+- /register (and its query-string variants): noindex,follow; long dash removed from its title.
