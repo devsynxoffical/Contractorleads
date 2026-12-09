@@ -483,3 +483,30 @@ Not changed (needs owner): homepage "Trusted by" logo strip (10 unnamed logos, o
   environment (network policy), so they need a manual click-check.
 - Linked from /locations, the homepage "most searched" list and llms.txt. Hub and country pages are index,follow.
 - Verified locally: build, tsc, lint, tests, one H1, valid JSON-LD, no overflow on phone or desktop, 148 sitemap pages pass.
+
+## 9 Dec 2026 - SEO Fix Plan of 9 Dec (owner PDF), Fix 1 + Option B
+
+Decision 1: Option B applied (agencies who want contractor data). It matches the product; Option A (selling homeowner
+leads to contractors) would need claims the product cannot support, so no Option A page was built.
+
+Fix 1, clean the index:
+- sitemap-legacy.xml removed (38 /trades URLs that redirect). Sitemap now holds only final, indexable 200 URLs (151).
+- Trade + state pages: 897 stay noindex,follow with self-canonical. Kept indexable and added to the sitemap, because they
+  are the only three with Google clicks since 24 Jul: /industries/general-contractors/ohio (24 impr., 1 click),
+  /industries/general-contractors/kansas (1 click), /industries/cleaning-services/minnesota (1 click).
+- robots.txt checked: only app paths and ?_rsc= fetches are blocked, no public page.
+
+Fix 2, key pages (before -> after):
+| Page | Title | Description / H1 |
+|---|---|---|
+| / | "Lead Generation for Marketing Agencies / Contractor Leads" -> "Contractor Leads Database: Find Local Business Leads" | H1 "Lead generation for marketing agencies, scored and ready to pitch." -> "Contractor leads database for agencies, scored and ready to pitch." |
+| /industries | "Find Contractor Leads by Trade: Roofing, HVAC, Plumbing" -> "Contractor Leads by Trade: Roofing, HVAC, Plumbing, Solar" | Description from the plan, with "real business counts" replaced (the page shows none); H1 "Contractor leads by trade: a list of contractors for every vertical" |
+| /contractor-email-list (the email-lists hub) | unchanged | Brief applied: pricing and export section, how agencies use the lists, 4 new FAQs (accuracy, freshness, state/city filter, CSV), SoftwareApplication + Offer schema, keywords list of contractors / b2b leads database |
+| /blog/how-to-get-clients-for-marketing-agency | unchanged | Description and keyword retargeted to "how to find clients for marketing agency" (no duplicate guide) |
+| /local-business-email-list | unchanged | Description 158 -> 147 chars |
+
+Not built, with reason: /google-maps-scraper-alternative (the existing /google-maps-scraper page already targets the
+keyword); sample rows and a verification rate on the hub (no real published figures); /email-lists as a separate hub
+(it 308s to /contractor-email-list by the 20 Nov keyword plan).
+Internal links: the 3 kept state pages are linked from the homepage, /locations and their trade hubs.
+Verified locally: build, tsc, lint, tests, 151 sitemap URLs all 200 + indexable, one H1, no overflow.

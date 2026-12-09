@@ -1,5 +1,5 @@
-import { TRADE_PAGES, seoBaseUrl } from "@/lib/seo";
-import { TRADE_HUB_DEFAULT_UPDATED, TRADE_HUB_UPDATED } from "@/lib/page-dates";
+import { INDEXED_STATE_PAGES, TRADE_PAGES, seoBaseUrl } from "@/lib/seo";
+import { STATE_PAGES_UPDATED, TRADE_HUB_DEFAULT_UPDATED, TRADE_HUB_UPDATED } from "@/lib/page-dates";
 
 export const dynamic = "force-static";
 
@@ -13,7 +13,18 @@ export async function GET() {
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`,
-  ).join("\n");
+  )
+    .concat(
+      [...INDEXED_STATE_PAGES].map(
+        (p) => `  <url>
+    <loc>${base}/industries/${p}</loc>
+    <lastmod>${STATE_PAGES_UPDATED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>`,
+      ),
+    )
+    .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

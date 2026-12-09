@@ -286,7 +286,7 @@ function ActivityCard({ reduced, delay }: { reduced: boolean; delay: number }) {
   );
 }
 
-const HEADLINE_WORDS = ["Lead", "generation", "for", "marketing", "agencies,"];
+const HEADLINE_WORDS = ["Contractor", "leads", "database", "for", "agencies,"];
 const HEADLINE_ACCENT = ["scored", "and", "ready", "to", "pitch."];
 const HOME_UPDATED = pageUpdated("/");
 

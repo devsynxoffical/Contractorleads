@@ -11,14 +11,24 @@ export function seoBaseUrl() {
 }
 
 /** Last date the core marketing pages changed. Bump when you edit copy; sitemaps use it for lastmod. */
+/**
+ * Trade + state pages that stay indexable (SEO fix plan, 9 Dec 2026): the only three that earned
+ * Google clicks since launch. Every other /industries/{trade}/{state} page is noindex,follow.
+ */
+export const INDEXED_STATE_PAGES = new Set([
+  "general-contractors/ohio",
+  "general-contractors/kansas",
+  "cleaning-services/minnesota",
+]);
+
 export const CONTENT_LAST_UPDATED = "2026-11-20";
 
 export const SEO = {
   siteName: "Contractor Leads",
-  defaultTitle: "Lead Generation for Marketing Agencies | Contractor Leads",
+  defaultTitle: "Contractor Leads Database: Find Local Business Leads",
   titleTemplate: "%s | Contractor Leads",
   defaultDescription:
-    "Find, score and email local contractors and businesses in any US city. Built for agencies selling to contractors. First list free, no credit card.",
+    "Contractor leads database for agencies: find local business leads by trade and city, with owner names and verified emails. First 10 leads free.",
   keywords: [
     "lead generation for marketing agencies",
     "local business leads",

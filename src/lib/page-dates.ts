@@ -6,14 +6,14 @@
  * whenever its visible content changes (not for code-only changes).
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-11-29",
+  "/": "2026-12-09",
   "/features": "2026-11-26",
   "/pricing": "2026-11-29",
   "/contractor-lead-generation-software": "2026-11-30",
   "/google-maps-scraper": "2026-11-29",
   "/apollo-alternative": "2026-11-30",
   "/alternatives": "2026-11-03",
-  "/industries": "2026-11-17",
+  "/industries": "2026-12-09",
   "/blog": "2026-11-29",
   "/help": "2026-11-03",
   "/faq": "2026-11-05",
@@ -29,9 +29,9 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/sms-marketing-for-contractors": "2026-11-05",
   "/contractor-email-finder": "2026-11-29",
   "/contractor-list": "2026-11-29",
-  "/contractor-email-list": "2026-11-29",
+  "/contractor-email-list": "2026-12-09",
   "/businesses-without-websites": "2026-11-29",
-  "/local-business-email-list": "2026-11-29",
+  "/local-business-email-list": "2026-12-09",
   // Contractor email list pages (first published 6 November; template upgrade and six new trades 30 November)
   "/email-lists/roofing": "2026-11-30",
   "/email-lists/hvac": "2026-11-30",

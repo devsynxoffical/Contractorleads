@@ -34,7 +34,6 @@ export async function GET() {
     ["sitemap-help.xml", newest(ACADEMY_ARTICLES.filter((a) => !NOINDEX_HELP_SLUGS.has(a.slug)).map((a) => a.updatedAt))],
     ["sitemap-blog.xml", newest(BLOG_POSTS.map((p) => p.updatedDate))],
     ["sitemap-compare.xml", newest([ALTERNATIVES_DEFAULT_UPDATED, ...ALTERNATIVES.map((a) => a.updatedDate)])],
-    ["sitemap-legacy.xml", "2026-11-16"],
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

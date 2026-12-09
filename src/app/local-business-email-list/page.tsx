@@ -28,7 +28,7 @@ const PATH = "/local-business-email-list";
 export const metadata: Metadata = buildMetadata({
   title: "Local Business Email List: Verified B2B Emails by City",
   description:
-    "Build a local business email list by city and business type: home-service companies, agencies and e-commerce brands, with owners and verified emails. 10 free.",
+    "Build a local business email list by city and business type: home-service companies, agencies and e-commerce brands, with verified emails. 10 free.",
   path: PATH,
   keywords: [
     "local business email list",

@@ -17,9 +17,9 @@ import { SEO_REGIONS, TRADE_PAGES, buildMetadata } from "@/lib/seo";
 import { getTradeHubContent } from "@/lib/trade-hub-content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Find Contractor Leads by Trade: Roofing, HVAC, Plumbing",
+  title: "Contractor Leads by Trade: Roofing, HVAC, Plumbing, Solar",
   description:
-    "Find contractor leads in 18 trades, from roofing, HVAC and plumbing to solar and remodeling, with owner names and verified emails in all 50 states.",
+    "Contractor leads in 18 trades, from roofing, HVAC and plumbing to solar and remodeling. Pick a trade and state to build a list of contractors.",
   path: "/industries",
   keywords: [
     "contractor leads by industry",
@@ -65,7 +65,7 @@ export default function TradesIndexPage() {
       />
       <MarketingSubpageHero
         eyebrow="Industries"
-        title="Contractor leads for every home-service vertical"
+        title="Contractor leads by trade: a list of contractors for every vertical"
         description="Agencies sell into specific trades. Jump into the vertical you pitch: each page is built around how that market buys marketing."
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
