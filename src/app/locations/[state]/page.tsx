@@ -7,6 +7,7 @@ import { SubpageCtaBand, SubpageLinkGrid, SubpageSection } from "@/components/ma
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/components/seo/json-ld";
 import { LOCATION_STATES, getLocation } from "@/lib/locations";
 import { buildStatePitch } from "@/lib/state-pitch";
+import { citiesForState, usCityPath } from "@/lib/us-cities";
 import { buildMetadata, joinList, lowerTradeLabel, pickMetaText } from "@/lib/seo";
 
 type Params = { params: Promise<{ state: string }> };
@@ -69,6 +70,7 @@ export default async function LocationPage({ params }: Params) {
     .filter((x) => x.pitch);
   const path = `/locations/${loc.slug}`;
   const near = [...loc.neighbours, ...loc.sameDivision].slice(0, 6);
+  const cityGuides = citiesForState(loc.slug);
 
   return (
     <MarketingSiteShell>
@@ -234,6 +236,12 @@ export default async function LocationPage({ params }: Params) {
           </dl>
         </section>
       </article>
+
+      {cityGuides.length > 0 && (
+        <SubpageSection tone="light" eyebrow="City guides" title={`City guides for ${loc.name}`}>
+          <SubpageLinkGrid columns={3} items={cityGuides.map((c) => ({ href: usCityPath(c), label: `Contractors in ${c.name}` }))} />
+        </SubpageSection>
+      )}
 
       <SubpageSection tone="soft" eyebrow="Nearby" title={`Contractor leads near ${loc.name}`}>
         <SubpageLinkGrid columns={3} items={near.map((s) => ({ href: `/locations/${s.slug}`, label: `Contractor leads in ${s.name}` }))} />

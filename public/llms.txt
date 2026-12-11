@@ -93,6 +93,7 @@ Important facts:
 - [All 50 states](https://www.contractorleads.us/locations): which trades have the strongest demand in each state, the largest markets and when to reach out
 
 ## Find contractor leads by country
+- [US city guides](https://www.contractorleads.us/locations): 30 metro guides at /locations/{state}/{city}, such as [Houston](https://www.contractorleads.us/locations/texas/houston), [Los Angeles](https://www.contractorleads.us/locations/california/los-angeles), [Chicago](https://www.contractorleads.us/locations/illinois/chicago), [New York City](https://www.contractorleads.us/locations/new-york/new-york-city), [Phoenix](https://www.contractorleads.us/locations/arizona/phoenix) and [Miami](https://www.contractorleads.us/locations/florida/miami): suburbs to search, trades to pitch, seasonal timing and who licenses contractors
 - [Countries](https://www.contractorleads.us/countries): the five countries the Lead Finder searches (US, UK, Canada, Australia, New Zealand)
 - [United Kingdom](https://www.contractorleads.us/countries/united-kingdom): local trade terms, Gas Safe and Companies House, PECR email rules
 - [Australia](https://www.contractorleads.us/countries/australia): state licensing bodies, ABN Lookup, Spam Act 2003

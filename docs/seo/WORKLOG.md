@@ -511,3 +511,29 @@ keyword); sample rows and a verification rate on the hub (no real published figu
 Internal links: the 3 kept state pages are linked from the homepage, /locations and their trade hubs.
 Verified locally: build, tsc, lint, tests, 151 sitemap URLs all 200 + indexable, one H1, no overflow.
 - /register (and its query-string variants): noindex,follow; long dash removed from its title.
+
+## 11 Dec 2026 - US city guides (30 metros) and location indexing
+
+Why: over the last 3 months, the only searches where the site ranks inside the top 40 with a location in the query are
+state pages (contractor leads ohio 19, electrical marketing louisiana 16, commercial construction leads texas 19,
+construction leads montana 24, new hampshire roofing contractor 35). Head terms sit near position 90.
+
+New pages (31):
+- 30 city guides at /locations/{state}/{city}: Houston, Dallas, San Antonio, Austin, Fort Worth, Miami, Tampa, Orlando,
+  Jacksonville, Atlanta, Los Angeles, San Diego, San Francisco, San Jose, Sacramento, Phoenix, Las Vegas, Denver, Seattle,
+  Portland, New York City, Chicago, Philadelphia, Boston, Charlotte, Nashville, Columbus, Detroit, Minneapolis, Indianapolis.
+  Each is written by hand for that city (about 1,100 words of unique copy): quick answer, market, 10 to 14 areas to search,
+  four first searches, four trades with local reasons, seasonal timing, who licenses contractors, five FAQs.
+  No populations, counts, prices or results are stated. Schema: BreadcrumbList, WebPage, Service (areaServed City), FAQPage.
+- /blog/contractor-leads-by-city: step-by-step guide that links the city guides (hub and spoke).
+
+Changed pages:
+- /locations: new "Contractor leads by city" section linking all 30 guides, plus links to five more state lists.
+- /locations/{state} (16 states): "City guides" block linking that state's guides.
+- Homepage popular links: four city guides and the by-city guide.
+- Trade + state pages made indexable again and added to the sitemap, because Google showed them for a state search:
+  general-contractors/texas, general-contractors/montana, electrical/louisiana, roofing/new-hampshire, remodeling/north-carolina.
+- sitemap-locations.xml: 1 -> 31 URLs. sitemap-industries.xml: 21 -> 26 URLs. llms.txt: city guides listed.
+
+Verified locally: build, tsc, tests (113 pass), 187 sitemap URLs all 200 and indexable, one H1 each, FAQ schema matches
+visible text, no duplicate titles or descriptions, no long dashes, no overflow on phone or desktop.
