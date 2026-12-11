@@ -44,7 +44,7 @@ export const CITIES_EAST: USCity[] = [
       },
       {
         search: "Electricians in The Bronx",
-        why: "Prewar buildings need panel upgrades and rewiring. The borough is searched less often by agencies than Manhattan, so inboxes are quieter.",
+        why: "Prewar buildings need panel upgrades and rewiring.",
       },
       {
         search: "Roofers in Staten Island",
@@ -86,7 +86,7 @@ export const CITIES_EAST: USCity[] = [
       },
       {
         q: "Are suburban contractors around New York worth prospecting?",
-        a: "Often more than the city itself. Yonkers, White Plains, Hempstead and the New Jersey towns across the Hudson have detached houses, so roofers, landscapers and fence installers are far more common there than in Manhattan. Owners in the suburbs also tend to get fewer cold pitches. Run the same trade in a city neighborhood and a suburb and compare the results.",
+        a: "Often more than the city itself. Yonkers, White Plains, Hempstead and the New Jersey towns across the Hudson have detached houses, so roofers, landscapers and fence installers are far more common there than in Manhattan. Run the same trade in a city neighborhood and a suburb and compare the results.",
       },
       {
         q: "Is it legal to cold email contractors in New York?",
@@ -268,7 +268,7 @@ export const CITIES_EAST: USCity[] = [
       },
       {
         q: "What makes a good opening line for a Philadelphia contractor?",
-        a: "Mention the kind of house they work on. A roofer in South Philadelphia knows flat roofs, and a mason in Germantown knows stone. Showing that you understand that, then pointing to one concrete gap such as no website or an unclaimed listing, earns more replies than a generic pitch. Keep the tone plain. Philadelphia owners are quick to spot filler.",
+        a: "Mention the kind of house they work on. A roofer in South Philadelphia knows flat roofs, and a mason in Germantown knows stone. Showing that you understand that, then pointing to one concrete gap such as no website or an unclaimed listing, gives the owner a reason to answer. Keep the tone plain. Philadelphia owners are quick to spot filler.",
       },
       {
         q: "Are Main Line contractors different from city contractors?",

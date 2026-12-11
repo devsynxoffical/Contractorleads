@@ -569,7 +569,7 @@ export const CITIES_WEST: USCity[] = [
     answer:
       "Finding contractors in Las Vegas means looking past the resort corridor to the neighborhoods where people live. Search a single trade in a single community, such as landscapers in Summerlin or plumbers in Henderson. Contractor Leads reads live Google business data and lists each company with its rating, number of reviews, phone, marketing score and website status, and it adds the owner's name and a checked email when it can match them.",
     market:
-      "Las Vegas fills a desert valley ringed by mountains, and most of its housing went up within living memory. Stucco houses with tile roofs, block walls and small yards make up large master planned communities such as Summerlin, Green Valley and Anthem, and homeowner associations set rules for much of what owners can change outside. A good deal of what people call Las Vegas is unincorporated county land with names like Paradise, Spring Valley and Enterprise. The climate is harsh on homes. Summers are extremely hot, the air is very dry and the sun fades and cracks exposed materials. The water is hard, which shortens the life of water heaters, fixtures and pool equipment. Water is also scarce, so grass is steadily giving way to desert landscaping. Hospitality is the main employer, and many residents work nights and weekends, which shapes when they want service.",
+      "Las Vegas fills a desert valley ringed by mountains, and most of its housing went up within living memory. Stucco houses with tile roofs, block walls and small yards make up large master planned communities such as Summerlin, Green Valley and Anthem, and homeowner associations set rules for much of what owners can change outside. A good deal of what people call Las Vegas is unincorporated county land with names like Paradise, Spring Valley and Enterprise. The climate is harsh on homes. Summers are extremely hot, the air is very dry and the sun fades and cracks exposed materials. The water is hard, which shortens the life of water heaters, fixtures and pool equipment. Water is also scarce, so grass is steadily giving way to desert landscaping. Hospitality shapes the local economy, and many residents work nights and weekends, which shapes when they want service.",
     seasons:
       "Cooling work dominates from late spring through early fall, and HVAC firms have little spare attention then. Summer storms can bring sudden flooding and wind, which leads to roof, drainage and block wall repairs. The pleasant months are fall, winter and spring, and that is when landscapers convert yards, painters and stucco crews work outside, and solar installs are easiest on the roof. A cold snap in winter brings heating calls. Write to HVAC companies in winter and to outdoor trades toward the end of summer.",
     areas: [
@@ -601,7 +601,7 @@ export const CITIES_WEST: USCity[] = [
       },
       {
         search: "Solar installers in Centennial Hills",
-        why: "Newer houses with large unshaded roofs suit solar well, and local installers compete with heavy door to door sales from bigger companies.",
+        why: "Newer houses with large unshaded roofs suit solar well, and local installers compete with larger national companies.",
       },
     ],
     bestTrades: [
