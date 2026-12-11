@@ -684,4 +684,151 @@ export const DAILY_POSTS: BlogPost[] = [
       },
     ],
   },
+  // 5. Contractor lead list by city
+  {
+    slug: "contractor-leads-by-city",
+    type: "cluster",
+    title: "Contractor Leads by City: How to Build a Local List That Gets Replies",
+    titleTag: "Contractor Leads by City: Build a Local Lead List",
+    metaDescription:
+      "How agencies build contractor lead lists city by city: choosing a metro, splitting it into suburbs, timing outreach by season and checking licenses.",
+    primaryKeyword: "contractor leads by city",
+    secondaryKeywords: [
+      "local contractor leads",
+      "contractor leads near me",
+      "contractor list by city",
+      "find contractors in a city",
+      "city contractor email list",
+    ],
+    searchVolume: NOT_MEASURED,
+    growth: NOT_MEASURED,
+    cluster: "agency-growth",
+    publishedDate: "2026-12-11",
+    updatedDate: "2026-12-11",
+    readingMinutes: 8,
+    author: AUTHOR,
+    relatedIndustries: ["roofing", "hvac", "plumbing", "remodeling", "landscaping"],
+    sources: [CAN_SPAM_GUIDE],
+    directAnswer:
+      "To build a contractor lead list by city, pick one metro area, split it into suburbs and districts, and search one trade in one area at a time. Keep businesses with good reviews and a visible marketing gap, confirm the owner through the public license record, and time your outreach to the local busy season. Small, local lists get more replies than one large statewide export.",
+    summary:
+      "A step-by-step way for agencies to build contractor lead lists one city at a time: how to choose a metro, how to split it into searchable areas, which trades fit which climates, when to send, and how license records confirm the owner.",
+    faqs: [
+      {
+        q: "Why build contractor lead lists by city instead of by state?",
+        a: "Contractors work a small area, often a few neighboring suburbs. A list built for one city lets you name the area in your message, use local examples and reuse your research. A statewide list mixes markets with different weather, housing and busy seasons, so the pitch ends up generic and replies drop.",
+      },
+      {
+        q: "How do I split a large city into smaller searches?",
+        a: "Use the names local people use: suburbs, districts and nearby towns. For Houston that means places like Katy, Sugar Land and The Woodlands. For Chicago it means Naperville, Evanston and Oak Park. Run one trade in one area per search, then move to the next area. The [city guides](/locations) list areas for 30 metros.",
+      },
+      {
+        q: "Which city should an agency start with?",
+        a: "Start with the metro you know best, usually your own. You already understand the neighborhoods, the weather and how people talk. If you want a second market, pick one with a similar climate so the same trades and the same pitch still apply.",
+      },
+      {
+        q: "How do I confirm who owns a contractor business?",
+        a: "Check the public license record. In states that license contractors, such as California, Florida and Arizona, the state board's search shows the business and the people named on the license. Where a state does not license general contractors, the city often does. Contractor Leads also shows the owner's name where it can be matched.",
+      },
+      {
+        q: "Can Contractor Leads search any city?",
+        a: "Yes. Pick one of 18 home-service trades and enter a city, suburb, state or radius. Results come from live Google data and show the rating, review count, website status and, where it can be matched, the owner's name and a checked email. The first 10 leads are free.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Why do city-level contractor lists work better?",
+        level: 2,
+        body: "A roofer in one suburb has little in common with a roofer three hours away. Their weather is different, their homes are different and their busy months are different. When you build a list for one city, every business on it shares the same conditions. You can write one honest, specific pitch and it fits all of them.\n\nThere is a second reason. Owners reply to messages that sound local. Naming the suburb you found them in, or the kind of work that is common there, shows you looked at their business and did not buy a national list.",
+      },
+      {
+        heading: "Step 1: How do you choose the metro?",
+        level: 2,
+        body: "Choose one metro and stay in it until the list is finished. Three things make a metro a good first choice.",
+        bullets: [
+          "You know it. Your own city is the easiest place to sound credible.",
+          "It has many suburbs. Spread-out metros such as [Dallas](/locations/texas/dallas), [Phoenix](/locations/arizona/phoenix) and [Atlanta](/locations/georgia/atlanta) give you dozens of separate local markets to search.",
+          "The weather creates steady work for the trade you serve. Heat favors air conditioning firms, storms favor roofers, and cold winters favor heating and plumbing firms.",
+        ],
+      },
+      {
+        heading: "Step 2: How do you split the metro into searchable areas?",
+        level: 2,
+        body: "Do not search the city name alone. A search for a whole metro returns the largest firms with the biggest marketing budgets, which are the hardest to win. Split the metro into the names local people use, then search each one. The table shows the idea for five metros.",
+        table: {
+          headers: ["Metro", "Example areas to search one at a time", "City guide"],
+          rows: [
+            ["Houston", "Katy, Sugar Land, The Woodlands, Pearland", "[Contractors in Houston](/locations/texas/houston)"],
+            ["Los Angeles", "Pasadena, Long Beach, Glendale, Torrance", "[Contractors in Los Angeles](/locations/california/los-angeles)"],
+            ["Chicago", "Naperville, Evanston, Oak Park, Schaumburg", "[Contractors in Chicago](/locations/illinois/chicago)"],
+            ["Miami", "Hialeah, Coral Gables, Kendall, Doral", "[Contractors in Miami](/locations/florida/miami)"],
+            ["Seattle", "Bellevue, Kirkland, Renton, Redmond", "[Contractors in Seattle](/locations/washington/seattle)"],
+          ],
+        },
+      },
+      {
+        heading: "Step 3: Which trade should you search in each city?",
+        level: 2,
+        body: "Let the climate and the housing decide. The same trade is not the best choice everywhere.",
+        table: {
+          headers: ["Local condition", "Trades it keeps busy", "Example metros"],
+          rows: [
+            ["Long, hot summers", "HVAC, pool services, solar", "Phoenix, Las Vegas, Houston"],
+            ["Hail and severe storms", "Roofing, windows and doors, fencing", "Dallas, Fort Worth, Denver"],
+            ["Hurricane season", "Roofing, windows and doors, general contractors", "Miami, Tampa, Jacksonville"],
+            ["Cold winters", "HVAC, plumbing, roofing", "Chicago, Minneapolis, Detroit, Boston"],
+            ["Older housing", "Remodeling, electrical, plumbing", "Philadelphia, Boston, New York City"],
+            ["Fast suburban growth", "Landscaping, fencing, concrete", "Austin, Charlotte, Nashville"],
+          ],
+        },
+      },
+      {
+        heading: "Step 4: Which businesses do you keep?",
+        level: 2,
+        body: "A raw search is not a lead list. Filter it down to businesses that can pay and have a problem you solve.",
+        bullets: [
+          "Keep firms with a solid rating and a healthy number of reviews. Reviews show real customers and steady work.",
+          "Keep firms with a visible gap: no website, a weak site, no ads or a thin Google profile.",
+          "Drop national franchises and call centers. The local manager rarely chooses the marketing agency.",
+          "Drop listings with no reviews and no phone number. They are often inactive.",
+        ],
+      },
+      {
+        heading: "Step 5: How do you confirm the owner?",
+        level: 2,
+        body: "A message addressed to the owner by name is far more likely to be read than one sent to an info address. The public license record is the most reliable free source. California, Florida, Arizona, Nevada and Oregon license contractors at state level and publish a searchable record. Texas, New York, Illinois, Colorado and Ohio leave general contractors to the cities, so check the city license search there. The [guide to finding owner names through license lookups](/blog/contractor-license-lookup-owner-name) walks through the process, and each [city guide](/locations) names the body that licenses contractors there.",
+      },
+      {
+        heading: "Step 6: When should you send?",
+        level: 2,
+        body: "Reach owners just before their busy season, not during it. An air conditioning contractor in Phoenix has no time to read email in the middle of summer, but is planning in early spring. A roofer in a hail market is easiest to reach in late winter. A heating firm in Minneapolis plans in late summer. Each city guide has a timing section built on the local weather.",
+        callout: {
+          title: "Keep outreach clean",
+          text: "Use your real name and business address, write honest subject lines, include an easy way to opt out and honor opt-outs promptly. These basics follow the FTC's CAN-SPAM guidance and protect your sender reputation.",
+        },
+      },
+      {
+        heading: "How does Contractor Leads speed this up?",
+        level: 2,
+        body: "The steps above work by hand with Google Maps and a spreadsheet. Contractor Leads does the searching, labelling and owner matching for you. The [contractor list](/contractor-list) page shows what a finished list looks like, and [pricing](/pricing) lists every plan.",
+        bullets: [
+          "Pick one of 18 home-service trades and a city, suburb, state or radius; results come from live Google data",
+          "Every lead shows its Google rating, review count and phone number",
+          "Every lead is marked No website or Website found",
+          "AI scores from 0 to 100 for website, SEO, ads and marketing show where the gap is",
+          "The owner's name and a checked email are shown where they can be matched, with each email labelled safe, catch-all, role-based or invalid",
+          "Export to CSV or Excel, or send to GoHighLevel, HubSpot or Zapier",
+        ],
+        callout: {
+          title: "Start with 10 free leads",
+          text: "Your first 10 leads are free, no credit card required. Paid plans are Starter at $19.99 a month for 750 credits, Growth at $49 for 2,500 and Agency at $99 for 6,000, and 1 credit equals 1 lead.",
+        },
+      },
+      {
+        heading: "Which city guides are available?",
+        level: 2,
+        body: "There are detailed guides for 30 US metros, each with areas to search, four first searches, the trades that fit, seasonal timing and local licensing. Start with [Houston](/locations/texas/houston), [Dallas](/locations/texas/dallas), [Los Angeles](/locations/california/los-angeles), [Phoenix](/locations/arizona/phoenix), [Chicago](/locations/illinois/chicago), [New York City](/locations/new-york/new-york-city), [Miami](/locations/florida/miami), [Atlanta](/locations/georgia/atlanta), [Denver](/locations/colorado/denver) and [Seattle](/locations/washington/seattle), or see [all locations](/locations). Outside the United States, see [contractor leads by country](/countries).",
+      },
+    ],
+  },
 ];

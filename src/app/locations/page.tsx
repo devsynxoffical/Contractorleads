@@ -6,6 +6,7 @@ import { JsonLd, breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd } from "@
 import { LOCATION_STATES, getLocation } from "@/lib/locations";
 import { buildMetadata } from "@/lib/seo";
 import { getStateProfile } from "@/lib/state-profiles";
+import { US_CITIES, usCityPath } from "@/lib/us-cities";
 
 export const metadata: Metadata = buildMetadata({
   title: "Find Contractor Leads by State: All 50 US States",
@@ -35,6 +36,9 @@ export default function LocationsHub() {
     const d = getStateProfile(s.code)?.division ?? "Other";
     divisions.set(d, [...(divisions.get(d) ?? []), s]);
   }
+  const byState = new Map<string, typeof US_CITIES>();
+  for (const c of US_CITIES) byState.set(c.stateName, [...(byState.get(c.stateName) ?? []), c]);
+  const cityGroups = [...byState.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
   const rows = LOCATION_STATES.flatMap((st) => {
     const loc = getLocation(st.slug);
     if (!loc) return [];
@@ -96,6 +100,26 @@ export default function LocationsHub() {
           <Link href="/industries/cleaning-services/minnesota" className="font-semibold text-fuchsia-700 hover:underline">
             cleaning companies in Minnesota
           </Link>
+          . Also:{" "}
+          <Link href="/industries/general-contractors/texas" className="font-semibold text-fuchsia-700 hover:underline">
+            general contractors in Texas
+          </Link>
+          ,{" "}
+          <Link href="/industries/general-contractors/montana" className="font-semibold text-fuchsia-700 hover:underline">
+            general contractors in Montana
+          </Link>
+          ,{" "}
+          <Link href="/industries/electrical/louisiana" className="font-semibold text-fuchsia-700 hover:underline">
+            electricians in Louisiana
+          </Link>
+          ,{" "}
+          <Link href="/industries/roofing/new-hampshire" className="font-semibold text-fuchsia-700 hover:underline">
+            roofers in New Hampshire
+          </Link>{" "}
+          and{" "}
+          <Link href="/industries/remodeling/north-carolina" className="font-semibold text-fuchsia-700 hover:underline">
+            remodelers in North Carolina
+          </Link>
           .
         </p>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -107,6 +131,29 @@ export default function LocationsHub() {
                   <li key={s.slug}>
                     <Link href={`/locations/${s.slug}`} className="text-[15px] font-semibold text-fuchsia-700 hover:underline">
                       Contractor leads in {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </SubpageSection>
+      <SubpageSection
+        tone="light"
+        eyebrow="City guides"
+        title="Contractor leads by city"
+        description="Detailed guides to the largest US metro areas: which suburbs to search, which trades to pitch, when to send outreach and who licenses contractors there."
+      >
+        <div className="mx-auto grid max-w-5xl gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cityGroups.map(([stateName, cities]) => (
+            <div key={stateName}>
+              <h3 className="text-[13px] font-bold uppercase tracking-wider text-slate-500">{stateName}</h3>
+              <ul className="mt-2 space-y-1.5">
+                {cities.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={usCityPath(c)} className="text-[15px] font-semibold text-fuchsia-700 hover:underline">
+                      Contractors in {c.name}
                     </Link>
                   </li>
                 ))}

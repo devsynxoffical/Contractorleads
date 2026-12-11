@@ -1,19 +1,23 @@
 import { seoBaseUrl } from "@/lib/seo";
 import { LOCATIONS_UPDATED } from "@/lib/page-dates";
+import { US_CITIES, US_CITIES_UPDATED, usCityPath } from "@/lib/us-cities";
 
 export const dynamic = "force-static";
 
-/** Location pages: the /locations hub only (state pages are noindex, see city page plan). */
+/** Location pages: the /locations hub and the US city guides (state pages are noindex, see city page plan). */
 export async function GET() {
   const base = seoBaseUrl();
-  const paths = ["/locations"];
+  const paths: Array<[string, string, string]> = [
+    ["/locations", LOCATIONS_UPDATED, "0.85"],
+    ...US_CITIES.map((c): [string, string, string] => [usCityPath(c), US_CITIES_UPDATED, "0.7"]),
+  ];
   const urls = paths
     .map(
-      (p) => `  <url>
+      ([p, lastmod, priority]) => `  <url>
     <loc>${base}${p}</loc>
-    <lastmod>${LOCATIONS_UPDATED}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>${priority}</priority>
   </url>`,
     )
     .join("\n");

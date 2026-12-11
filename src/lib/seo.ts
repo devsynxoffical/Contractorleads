@@ -19,6 +19,12 @@ export const INDEXED_STATE_PAGES = new Set([
   "general-contractors/ohio",
   "general-contractors/kansas",
   "cleaning-services/minnesota",
+  // 11 Dec 2026: pages Google showed for a state search at positions 16 to 35 in the last 3 months.
+  "general-contractors/texas",
+  "general-contractors/montana",
+  "electrical/louisiana",
+  "roofing/new-hampshire",
+  "remodeling/north-carolina",
 ]);
 
 export const CONTENT_LAST_UPDATED = "2026-11-20";
