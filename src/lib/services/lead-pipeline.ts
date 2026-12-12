@@ -23,7 +23,7 @@ import { matchYelpBusiness, searchYelpDirect, type DirectListingResult } from ".
 import { matchHouzzBusiness, searchHouzzDirect } from "./houzz";
 import { matchNextdoorBusiness, searchNextdoorDirect } from "./nextdoor";
 import type { PlaceResult } from "./google-places";
-import { findExistingLead } from "./lead-identity";
+import { findExistingLead, phoneMatchKey } from "./lead-identity";
 import { plausiblePersonName } from "./owner-discovery";
 import type { CompanySizeFilter } from "@/lib/search-criteria";
 import {
@@ -703,10 +703,9 @@ async function enrichAndPersistPlace(opts: {
         reviewCount: place.reviewCount ?? existingLead?.reviewCount,
         rating: place.rating ?? existingLead?.googleRating,
         website: website || existingLead?.website,
-        isUnclaimed: true,
-        hasSingleLocation: true,
+        // Claim status and location count are not known here, so they are
+        // not asserted.
         samePhoneNoSecretary: Boolean(place.phone || existingLead?.phone),
-        hasLocalDemand: true,
       });
       // Blend 60% solo contractor signals + 40% contact completeness
       finalLeadScore = Math.round(soloScore * 0.6 + scored.leadScore * 0.4);
@@ -722,9 +721,10 @@ async function enrichAndPersistPlace(opts: {
     const { firstName: dmFirstName, lastName: dmLastName } = splitFullName(ownerNameFinal);
 
     // Stage 4: Extract Established / Operating Year
-    const estInfo = extractEstablishedYear(
-      (websitePeople.pagesChecked?.join(" ") || "") + " " + place.name
-    );
+    // Read from the visible page text. Page addresses and the business name
+    // are not evidence of a founding year.
+    const siteText = websitePeople.pageText ?? "";
+    const estInfo = extractEstablishedYear(siteText);
     const estYears = estInfo.establishedYear
       ? new Date().getFullYear() - estInfo.establishedYear
       : (existingLead?.yearsInBusiness ?? null);
@@ -746,7 +746,7 @@ async function enrichAndPersistPlace(opts: {
       teamCount: websitePeople.team.length,
       reviewCount: place.reviewCount,
       yearsInBusiness: estYears,
-      snippetText: (websitePeople.pagesChecked?.join(" ") || "") + " " + place.name,
+      snippetText: `${siteText} ${place.name}`,
     });
 
     // Multi-source tracking
@@ -757,15 +757,26 @@ async function enrichAndPersistPlace(opts: {
     if (searchOwnerLinkedIn || existingLead?.linkedinUrl) sourcesUsed.push("LinkedIn");
 
     // Stage 10: 100-Point SME Lead Scoring
+    // Verified means a second independent source agrees with the listing:
+    // the business's own website answered, or its domain registration was found.
+    const businessVerified = Boolean(
+      place.name &&
+        (websitePeople.pagesChecked.length > 0 || rdapInfo?.createdDate),
+    );
+    // A direct line is only claimed when a separate one is already stored.
+    // The listing phone is the main business number.
+    const storedDirectPhone =
+      existingLead?.decisionMakerDirectPhone &&
+      phoneMatchKey(existingLead.decisionMakerDirectPhone) !== phoneMatchKey(place.phone)
+        ? existingLead.decisionMakerDirectPhone
+        : null;
+
     const smeScoring = calculateSmeQualityScore({
-      businessVerified: Boolean(place.name && (place.phone || website)),
+      businessVerified,
       hasWebsite: Boolean(website),
-      registrationVerified: Boolean(
-        existingLead?.registrationNumber ||
-        existingLead?.state ||
-        place.address ||
-        (place.name && /LLC|Inc|Corp|Co\b/i.test(place.name))
-      ),
+      // Only a stored registration number counts. An address or "LLC" in the
+      // name is not a registration check.
+      registrationVerified: Boolean(existingLead?.registrationNumber),
       businessAgeVerified: estYears !== null,
       domainAgeVerified: Boolean(rdapInfo?.createdDate),
       decisionMakerIdentified: dmFound,
@@ -883,8 +894,8 @@ async function enrichAndPersistPlace(opts: {
       decisionMakerEmail: (dmFound && emailClass.emailType !== "generic") ? emailFinal : null,
       decisionMakerEmailType: emailClass.emailType,
       decisionMakerEmailVerification: mailboxVerified ? "verified" : "unverified",
-      decisionMakerDirectPhone: place.phone || null,
-      decisionMakerPhoneType: phoneClass.phoneType,
+      decisionMakerDirectPhone: storedDirectPhone,
+      decisionMakerPhoneType: storedDirectPhone ? "direct_office" : phoneClass.phoneType,
       decisionMakerSource: dmFound ? "Cross-Source Discovery" : null,
       decisionMakerVerified: Boolean(dmFound && (searchOwnerLinkedIn || existingLead?.linkedinUrl)),
       decisionMakerVerificationDate: dmFound ? new Date() : null,
@@ -893,7 +904,7 @@ async function enrichAndPersistPlace(opts: {
       // Multi-Source Validation & 100-Point Scoring
       sourcesCount: sourcesUsed.length,
       sourcesUsedJson: JSON.stringify(sourcesUsed),
-      businessVerified: true,
+      businessVerified,
       smeQualityScore: smeScoring.score,
       isLowPriorityOrExcluded: smeScoring.isExcluded,
       exclusionReasonsJson: JSON.stringify(smeScoring.exclusionReasons),
@@ -1004,7 +1015,8 @@ async function enrichAndPersistPlace(opts: {
           zip: addr.zip,
           latitude: place.latitude,
           longitude: place.longitude,
-          verificationStatus: "verified",
+          // Nothing has verified a new lead yet. The mailbox check updates this.
+          verificationStatus: "unverified",
           ...smeData,
         },
       });
@@ -1419,7 +1431,7 @@ async function enrichAndPersistPlace(opts: {
         zip: addr.zip,
         latitude: place.latitude,
         longitude: place.longitude,
-        verificationStatus: "verified",
+        verificationStatus: "unverified",
       },
     });
   } catch (err) {

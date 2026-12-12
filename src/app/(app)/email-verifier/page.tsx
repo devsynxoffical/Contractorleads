@@ -21,12 +21,12 @@ export default async function EmailVerifierPage() {
     <div className="page-pad space-y-6">
       <PageHeader
         title="Email Verifier"
-        description="Verify any email address or batch-verify contact lists before cold emailing. 100% free and unlimited for all users."
-        backHref="/inbox"
-        backLabel="Back to Email Workspace"
+        description="Verify any email address or batch-verify contact lists before you use them. Free for all users."
+        backHref="/leads"
+        backLabel="Back to leads"
         crumbs={[
           { label: "Home", href: "/home" },
-          { label: "Email", href: "/inbox" },
+          { label: "Leads", href: "/leads" },
           { label: "Email Verifier" },
         ]}
         actions={

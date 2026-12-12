@@ -2850,3 +2850,25 @@ html[data-theme="dark"] .marketing-site .from-\[\#f3eef6\] {
 [data-reduced="true"] .hero-orbit-dot {
   animation: none;
 }
+
+/*
+ * Retired outreach tools. The app shell sets data-outreach="off" for accounts
+ * that never used them, so links and buttons into those tools disappear
+ * without touching each screen. Accounts with history see everything.
+ */
+[data-outreach="off"] .outreach-only,
+[data-outreach="off"] a[href^="/campaigns"],
+[data-outreach="off"] a[href^="/inbox"],
+[data-outreach="off"] a[href^="/email-accounts"],
+[data-outreach="off"] a[href^="/sms"],
+[data-outreach="off"] a[href^="/scripts"],
+[data-outreach="off"] a[href^="/leads/pipeline"],
+[data-outreach="off"] a[href^="/reports"],
+[data-outreach="off"] a[href^="/setup/email"],
+[data-legacy="off"] .legacy-only,
+[data-legacy="off"] a[href^="/academy"],
+[data-legacy="off"] a[href^="/ask-expert"],
+[data-legacy="off"] a[href^="/ai-tools"],
+[data-legacy="off"] a[href^="/facebook"] {
+  display: none !important;
+}

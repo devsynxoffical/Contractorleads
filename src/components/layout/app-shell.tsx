@@ -16,7 +16,6 @@ import {
   HiOutlineArrowUpTray,
   HiOutlineBookOpen,
   HiOutlineBookmark,
-  HiOutlineChartBar,
   HiOutlineChatBubbleLeftRight,
   HiOutlineChevronDoubleLeft,
   HiOutlineCog6Tooth,
@@ -25,7 +24,6 @@ import {
   HiOutlineDevicePhoneMobile,
   HiOutlineFire,
   HiOutlineHome,
-  HiOutlineHomeModern,
   HiOutlineInbox,
   HiOutlineMagnifyingGlass,
   HiOutlineMap,
@@ -59,7 +57,7 @@ import {
 import { openUpgradePlanModal } from "@/lib/client/upgrade-plan";
 import { UpgradePlanModalHost } from "@/components/billing/upgrade-plan-modal";
 import type { PlanFeatures } from "@/lib/plans";
-import { OUTREACH_NAV_HREFS } from "@/lib/outreach-nav";
+import { LEGACY_NAV_HREFS, OUTREACH_NAV_HREFS } from "@/lib/outreach-nav";
 
 type NavItem = {
   href: string;
@@ -80,14 +78,13 @@ function buildSections(user: SessionUser): NavSection[] {
     {
       title: "Main",
       items: [
-        { href: "/home", label: "Home", icon: HiOutlineHome },
-        { href: "/dashboard", label: "Dashboard", icon: HiOutlineChartBar },
+        { href: "/dashboard", label: "Dashboard", icon: HiOutlineHome },
         { href: "/leads/search", label: "Lead Finder", icon: HiOutlineMagnifyingGlass },
         { href: "/leads/bulk-finder", label: "Bulk Email Finder", icon: HiOutlineEnvelope, badge: true },
         { href: "/segments", label: "Lead Segments", icon: HiOutlineBookmark, badge: true },
         { href: "/leads", label: "All Leads", icon: HiOutlineSquares2X2 },
         { href: "/leads/saved", label: "Saved Leads", icon: HiOutlineStar },
-        { href: "/leads/hot", label: "Hot Leads", icon: HiOutlineFire, badge: true },
+        { href: "/leads?tier=hot", label: "Hot Leads", icon: HiOutlineFire, badge: true },
         { href: "/leads/pipeline", label: "Pipeline CRM", icon: HiOutlineViewColumns },
         { href: "/leads/map", label: "Lead Map", icon: HiOutlineMap },
       ],
@@ -141,7 +138,6 @@ function buildSections(user: SessionUser): NavSection[] {
     {
       title: "Platform",
       items: [
-        { href: "/leads/industries", label: "Industries", icon: HiOutlineHomeModern },
         { href: "/analytics", label: "Analytics", icon: HiOutlineArrowTrendingDown },
 
         {
@@ -169,12 +165,15 @@ function buildSections(user: SessionUser): NavSection[] {
 
   // Retired outreach tools show only for accounts that already use them.
   const showOutreach = user.outreachEnabled !== false;
+  const showLegacy = user.legacyToolsEnabled !== false;
   const filtered = sections
     .map((section) => ({
       ...section,
-      items: showOutreach
-        ? section.items
-        : section.items.filter((item) => !OUTREACH_NAV_HREFS.has(item.href)),
+      items: section.items.filter(
+        (item) =>
+          (showOutreach || !OUTREACH_NAV_HREFS.has(item.href)) &&
+          (showLegacy || !LEGACY_NAV_HREFS.has(item.href)),
+      ),
     }))
     .filter((section) => section.items.length > 0);
 
@@ -223,14 +222,18 @@ function isActive(
   href: string,
   from?: string | null,
   tab?: string | null,
+  tier?: string | null,
 ) {
+  if (href === "/leads?tier=hot") {
+    if (isLeadDetailPath(pathname)) return from === "hot";
+    return pathname === "/leads" && tier === "hot";
+  }
   // The inbox appears twice: the workspace (AI Assistant) and its mailbox setup tab (Setup).
   // Light up only one of them.
   if (href === "/inbox?tab=setup") return pathname === "/inbox" && tab === "setup";
   if (href === "/inbox") return pathname === "/inbox" && tab !== "setup";
   if (isLeadDetailPath(pathname)) {
     if (href === "/dashboard") return from === "dashboard";
-    if (href === "/leads/hot") return from === "hot";
     if (href === "/leads/saved") return from === "saved";
     if (href === "/leads/map") return from === "map";
     if (href === "/leads/pipeline") return from === "pipeline";
@@ -240,7 +243,7 @@ function isActive(
     return false;
   }
 
-  if (href === "/leads") return pathname === "/leads";
+  if (href === "/leads") return pathname === "/leads" && tier !== "hot";
   if (href === "/home") return pathname === "/home";
   if (href === "/dashboard") return pathname === "/dashboard";
   if (href === "/ask-expert") return pathname === "/ask-expert";
@@ -272,6 +275,7 @@ function SidebarNav({
   const searchParams = useSearchParams();
   const from = searchParams.get("from");
   const tab = searchParams.get("tab");
+  const tier = searchParams.get("tier");
   const router = useRouter();
 
   async function handleLogout() {
@@ -346,7 +350,7 @@ function SidebarNav({
             </p>
             <div className="space-y-0.5">
               {section.items.map((item) => {
-                const active = isActive(pathname, item.href, from, tab);
+                const active = isActive(pathname, item.href, from, tab, tier);
                 const Icon = item.icon;
                 const locked =
                   Boolean(item.feature) &&
@@ -575,6 +579,8 @@ export function AppShell({
         "flex h-[100dvh] overflow-hidden bg-transparent print:h-auto print:overflow-visible",
         hudMode && "app-shell--hud",
       )}
+      data-outreach={user.outreachEnabled === false ? "off" : undefined}
+      data-legacy={user.legacyToolsEnabled === false ? "off" : undefined}
     >
       <Suspense fallback={null}>
         <NavigationProgress />
@@ -672,6 +678,8 @@ export function AppShell({
       <SupportChatWidget user={shellUser} />
       <UpgradePlanModalHost currentPlan={user.plan} />
       <ProductTourWalkthrough
+        outreach={user.outreachEnabled !== false}
+        legacy={user.legacyToolsEnabled !== false}
         open={showProductTour}
         onCompleted={() => {
           setTourDone(true);

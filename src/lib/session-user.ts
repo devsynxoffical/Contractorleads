@@ -33,6 +33,8 @@ export type SessionUser = {
   permissions?: string[];
   /** False hides the retired outreach tools from the menu (see outreach-visibility.ts). */
   outreachEnabled?: boolean;
+  /** False hides Academy, the AI chat and the Facebook hub (see outreach-visibility.ts). */
+  legacyToolsEnabled?: boolean;
   /** True when a SUPER_ADMIN is viewing the app as this customer */
   impersonating?: boolean;
   /** Real admin id when impersonating */

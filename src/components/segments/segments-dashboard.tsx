@@ -1220,6 +1220,7 @@ export function SegmentsDashboard() {
                       Save Segment ({selectedLeadIds.size})
                     </Button>
                     <Button
+                      className="outreach-only"
                       size="sm"
                       loading={creating}
                       disabled={creating || selectedLeadIds.size === 0}

@@ -272,10 +272,15 @@ export function DashboardView({ user }: { user: SessionUser }) {
               Your leads, scores, and pipeline at a glance.
             </p>
           </div>
-          <Link href="/leads/search" className="hud-btn-primary">
-            <HiOutlineMagnifyingGlass className="h-4 w-4" />
-            Generate leads
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/digest" className="hud-btn-ghost">
+              Daily digest
+            </Link>
+            <Link href="/leads/search" className="hud-btn-primary">
+              <HiOutlineMagnifyingGlass className="h-4 w-4" />
+              Generate leads
+            </Link>
+          </div>
         </div>
 
         {!ready && (

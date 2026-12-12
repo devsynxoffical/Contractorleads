@@ -1090,7 +1090,12 @@ function toLegacyStatus(cat: EmailCategoryStatus): EmailVerificationStatus {
  */
 export async function verifyEmailAddress(
   rawEmail: string,
-  options?: { skipSmtp?: boolean; useLocalSmtpOnly?: boolean },
+  options?: {
+    skipSmtp?: boolean;
+    useLocalSmtpOnly?: boolean;
+    /** Never call a paid verification provider (used by automatic background checks). */
+    skipExternalProvider?: boolean;
+  },
 ): Promise<EmailVerificationResult> {
   const startTime = Date.now();
   const nowIso = new Date().toISOString();
@@ -1253,7 +1258,7 @@ export async function verifyEmailAddress(
   }
 
   // Optional External Verification API (ZeroBounce / NeverBounce / MillionVerifier / Bouncer / Hunter)
-  if (!options?.skipSmtp && !options?.useLocalSmtpOnly) {
+  if (!options?.skipSmtp && !options?.useLocalSmtpOnly && !options?.skipExternalProvider) {
     const extResult = await verifyViaExternalProvider(normalizedEmail, lowerUser, domain);
     if (extResult) {
       const intScore = Math.round(extResult.emailScore * 100);

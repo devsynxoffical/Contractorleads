@@ -24,6 +24,10 @@ export type WebsitePeopleResult = {
   email: string | null;
   emailSourceUrl: string | null;
   pagesChecked: string[];
+  /** Visible text of the pages read (capped). Used for founding year and size signals. */
+  pageText?: string;
+  /** Every plausible email seen on the site, best first is `email`. */
+  allEmails?: string[];
 };
 
 const USER_AGENT =
@@ -589,9 +593,14 @@ function extractFromHtml(html: string, sourceUrl: string) {
     }
   });
 
+  // Visible text only: scripts, styles and markup are not business claims.
+  $("script, style, noscript, svg").remove();
+  const text = $("body").text().replace(/\s+/g, " ").trim().slice(0, 12_000);
+
   return {
     members,
     emails: [...emails],
+    text,
     contactLinks: [...new Set(contactLinks)],
     peopleLinks: [...new Set(peopleLinks)],
     links: [...new Set([...contactLinks, ...peopleLinks])],
@@ -743,6 +752,11 @@ export async function extractWebsitePeople(
     email: bestEmail,
     emailSourceUrl,
     pagesChecked: uniquePages,
+    pageText: [home.text, ...extraPages.map((page) => page?.parsed.text ?? "")]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, 40_000),
+    allEmails: [...allEmails],
   };
 }
 

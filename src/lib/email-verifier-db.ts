@@ -76,7 +76,14 @@ export async function saveLeadEmailVerification(
       emailVerifySource: result.emailVerifySource,
       emailScore: result.emailScore,
       emailSubStatus: result.emailSubStatus,
-      verificationStatus: result.emailStatus === "invalid" ? "invalid" : "verified",
+      // "verified" only for a confirmed mailbox. Catch-all, role and unknown
+      // results are not a verification.
+      verificationStatus:
+        result.emailStatus === "invalid"
+          ? "invalid"
+          : result.emailStatus === "safe"
+            ? "verified"
+            : "risky",
       decisionMakerEmailVerification: dmVerifyStatus,
     },
   });

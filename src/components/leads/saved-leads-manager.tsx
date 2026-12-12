@@ -542,6 +542,7 @@ export function SavedLeadsManager({
                 </Button>
               </Link>
               <Button
+                className="outreach-only"
                 size="sm"
                 disabled={selectedCount === 0}
                 onClick={() => {

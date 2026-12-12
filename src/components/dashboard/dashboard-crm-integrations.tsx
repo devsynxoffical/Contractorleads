@@ -190,39 +190,41 @@ export function DashboardCrmIntegrations({
 
   return (
     <div className="space-y-5">
-      <HudPanel
-        title="Pipeline CRM"
-        subtitle="New → Contacted → Qualified → Closed"
-        actions={
-          <Link href="/leads/pipeline" className="hud-btn-ghost text-[11px]">
-            Open board
-          </Link>
-        }
-      >
-        <div className="grid gap-3 sm:grid-cols-4">
-          {stages.map((s) => {
-            const pct = total ? Math.round((s.count / total) * 100) : 0;
-            return (
-              <Link
-                key={s.key}
-                href="/leads/pipeline"
-                className="rounded-xl border border-brand-500/15 bg-[var(--input-bg)]/40 p-3 transition hover:border-brand-500/35"
-              >
-                <p className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">
-                  {s.label}
-                </p>
-                <p className="mt-1 text-[22px] font-bold tabular-nums text-ink">{s.count}</p>
-                <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/20">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{ width: `${Math.max(pct, s.count ? 8 : 0)}%`, background: s.color }}
-                  />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </HudPanel>
+      <div className="outreach-only">
+        <HudPanel
+          title="Pipeline CRM"
+          subtitle="New → Contacted → Qualified → Closed"
+          actions={
+            <Link href="/leads/pipeline" className="hud-btn-ghost text-[11px]">
+              Open board
+            </Link>
+          }
+        >
+          <div className="grid gap-3 sm:grid-cols-4">
+            {stages.map((s) => {
+              const pct = total ? Math.round((s.count / total) * 100) : 0;
+              return (
+                <Link
+                  key={s.key}
+                  href="/leads/pipeline"
+                  className="rounded-xl border border-brand-500/15 bg-[var(--input-bg)]/40 p-3 transition hover:border-brand-500/35"
+                >
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">
+                    {s.label}
+                  </p>
+                  <p className="mt-1 text-[22px] font-bold tabular-nums text-ink">{s.count}</p>
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/20">
+                    <div
+                      className="h-full rounded-full transition-all"
+                      style={{ width: `${Math.max(pct, s.count ? 8 : 0)}%`, background: s.color }}
+                    />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </HudPanel>
+      </div>
 
       <HudPanel
         title="Workspace setup"
