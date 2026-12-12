@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { getSessionUser } from "@/lib/auth";
+import { userSeesOutreach } from "@/lib/outreach-visibility";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -17,5 +18,7 @@ export default async function AppLayout({
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  return <AppShell user={user}>{children}</AppShell>;
+  const outreachEnabled = await userSeesOutreach(user);
+
+  return <AppShell user={{ ...user, outreachEnabled }}>{children}</AppShell>;
 }

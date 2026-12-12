@@ -31,6 +31,8 @@ export type SessionUser = {
   adminNotes?: string | null;
   /** Permission keys for admin staff (empty for agency users) */
   permissions?: string[];
+  /** False hides the retired outreach tools from the menu (see outreach-visibility.ts). */
+  outreachEnabled?: boolean;
   /** True when a SUPER_ADMIN is viewing the app as this customer */
   impersonating?: boolean;
   /** Real admin id when impersonating */

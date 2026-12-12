@@ -1,7 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { searchGooglePlaces } from "./google-places";
-import { resolveDomainMx } from "@/lib/email-verifier";
+import {
+  checkEmailDomain,
+  emailCheckFields,
+  type EmailDomainCheck,
+} from "./email-domain-check";
 import { findLinkedInCompanyUrl } from "./linkedin";
 import { finalizeLeadScore, qualifyLead, scoreSoloContractor } from "./qualification";
 import {
@@ -654,24 +658,24 @@ async function enrichAndPersistPlace(opts: {
       }
     }
 
-    // Verify candidate email domain has active MX records before finalizing
+    // Free check: the domain must exist and accept mail. A dead domain is
+    // dropped; a timeout keeps the email with no status recorded.
+    let emailCheck: EmailDomainCheck | null = null;
     if (emailFinal) {
-      try {
-        const domain = emailFinal.split("@")[1]?.toLowerCase();
-        if (domain) {
-          const { mxRecords, domainExists } = await withTimeout(
-            resolveDomainMx(domain),
-            1200,
-            { mxRecords: [], domainExists: true },
-          );
-          if (!domainExists || mxRecords.length === 0) {
-            emailFinal = null;
-          }
-        }
-      } catch {
-        /* keep if timeout */
+      emailCheck = await checkEmailDomain(emailFinal, 1200);
+      if (emailCheck.checked && !emailCheck.acceptsMail) {
+        emailFinal = null;
+        emailCheck = null;
       }
     }
+    const emailFields = emailCheckFields(emailFinal, emailCheck, existingLead);
+    // "verified" only when a mailbox-level check is already stored for this
+    // exact address. A DNS lookup alone is not a verification.
+    const mailboxVerified = Boolean(
+      emailFinal &&
+        existingLead?.email?.toLowerCase() === emailFinal.toLowerCase() &&
+        existingLead?.emailStatus === "safe",
+    );
 
     const emailSourceUrlFinal =
       emailFinal === websitePeople.email
@@ -878,7 +882,7 @@ async function enrichAndPersistPlace(opts: {
       decisionMakerLinkedIn: searchOwnerLinkedIn ?? existingLead?.linkedinOwnerUrl ?? null,
       decisionMakerEmail: (dmFound && emailClass.emailType !== "generic") ? emailFinal : null,
       decisionMakerEmailType: emailClass.emailType,
-      decisionMakerEmailVerification: (emailFinal && emailClass.emailType !== "generic") ? "verified" : "unverified",
+      decisionMakerEmailVerification: mailboxVerified ? "verified" : "unverified",
       decisionMakerDirectPhone: place.phone || null,
       decisionMakerPhoneType: phoneClass.phoneType,
       decisionMakerSource: dmFound ? "Cross-Source Discovery" : null,
@@ -917,6 +921,7 @@ async function enrichAndPersistPlace(opts: {
         : existingLead?.teamMembersJson,
       email: emailFinal,
       emailSourceUrl: emailSourceUrlFinal,
+      ...emailFields,
       facebook: existingLead?.facebook,
       instagram: existingLead?.instagram,
       youtube: existingLead?.youtube,
@@ -975,6 +980,7 @@ async function enrichAndPersistPlace(opts: {
           peopleEnrichedAt: ownerNameFinal || emailFinal ? new Date() : null,
           email: emailFinal,
           emailSourceUrl: websitePeople.emailSourceUrl,
+          ...emailFields,
           phone: place.phone,
           website: website || null,
           googleRating: place.rating,
@@ -1245,6 +1251,12 @@ async function enrichAndPersistPlace(opts: {
       ? websitePeople.emailSourceUrl ?? existingLead?.emailSourceUrl
       : existingLead?.emailSourceUrl ?? websitePeople.emailSourceUrl;
 
+  // Free check: does the email domain exist and accept mail? The email is
+  // kept either way (it came from the business itself), but a dead domain is
+  // marked invalid so it is not exported or charged as a usable contact.
+  const emailCheck = emailFinal ? await checkEmailDomain(emailFinal, 1500) : null;
+  const emailFields = emailCheckFields(emailFinal, emailCheck, existingLead);
+
   const websiteFinal = website ?? existingLead?.website ?? null;
   const hasSocial = Boolean(
     socialSnapshot.facebook ||
@@ -1300,6 +1312,7 @@ async function enrichAndPersistPlace(opts: {
       : existingLead?.teamMembersJson,
     email: emailFinal,
     emailSourceUrl: emailSourceUrlFinal,
+    ...emailFields,
     facebook: facebook ?? existingLead?.facebook,
     instagram: instagram ?? existingLead?.instagram,
     youtube: pack.youtube ?? existingLead?.youtube,
@@ -1364,6 +1377,7 @@ async function enrichAndPersistPlace(opts: {
             : null,
         email: emailFinal,
         emailSourceUrl: websitePeople.emailSourceUrl,
+        ...emailFields,
         facebook,
         instagram,
         youtube: pack.youtube,

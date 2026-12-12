@@ -12,6 +12,7 @@ import {
   unlockLeads,
 } from "@/lib/lead-access";
 import { CREDIT_COSTS } from "@/lib/constants";
+import { freeLeadIds } from "@/lib/lead-quality";
 
 /** Large volume searches can run several minutes. */
 export const maxDuration = 300;
@@ -137,6 +138,7 @@ export async function POST(request: Request) {
           let billedCreditsRemaining: number | null = null;
           let unlockedIds = new Set<string>();
           let leadsBilled = 0;
+          let leadsFree = 0;
           let skippedForCredits = 0;
 
           if (result.leads.length > 0) {
@@ -146,11 +148,13 @@ export async function POST(request: Request) {
                 leadIds: result.leads.map((l) => l.id),
                 action: "lead_generate",
                 allowPartial: true,
+                freeLeadIds: freeLeadIds(result.leads),
               });
               billedCharged = billed.charged;
               billedCreditsRemaining = billed.creditsRemaining;
               unlockedIds = new Set(billed.unlockedIds);
               leadsBilled = billed.newlyUnlocked.length;
+              leadsFree = billed.freeUnlocked.length;
               skippedForCredits = billed.skippedForCredits;
             } catch (err) {
               console.error("[leads/search stream] billing error:", err);
@@ -176,6 +180,7 @@ export async function POST(request: Request) {
               charged: billedCharged,
               leadsReturned: result.leads.length,
               leadsBilled,
+              leadsFree,
               skippedForCredits,
               requestedLeadCount: requestedCount,
             },
@@ -224,13 +229,14 @@ export async function POST(request: Request) {
               targetLeadCount,
               leadsReturned: result.leads.length,
               leadsBilled,
+              leadsFree,
               skippedForCredits,
               cappedByLeadLimit: capped,
               billing: {
                 searchCharged: billedCharged,
                 leadsBilled,
                 costPerLead: CREDIT_COSTS.lead,
-                note: `Charged for ${leadsBilled} lead${leadsBilled === 1 ? "" : "s"} returned (${CREDIT_COSTS.lead} credits each). Re-export is free.`,
+                note: `Charged for ${leadsBilled} lead${leadsBilled === 1 ? "" : "s"} returned (${CREDIT_COSTS.lead} credits each).${leadsFree > 0 ? ` ${leadsFree} with no phone or working email: free.` : ""} Re-export is free.`,
               },
             },
           });
@@ -280,6 +286,7 @@ export async function POST(request: Request) {
     let billedCreditsRemaining: number | null = null;
     let unlockedIds = new Set<string>();
     let leadsBilled = 0;
+    let leadsFree = 0;
     let skippedForCredits = 0;
     if (result.leads.length > 0) {
       try {
@@ -288,11 +295,13 @@ export async function POST(request: Request) {
           leadIds: result.leads.map((l) => l.id),
           action: "lead_generate",
           allowPartial: true,
+          freeLeadIds: freeLeadIds(result.leads),
         });
         billedCharged = billed.charged;
         billedCreditsRemaining = billed.creditsRemaining;
         unlockedIds = new Set(billed.unlockedIds);
         leadsBilled = billed.newlyUnlocked.length;
+        leadsFree = billed.freeUnlocked.length;
         skippedForCredits = billed.skippedForCredits;
 
         // Zero affordable slots (balance race) — unlockLeads throws; if it
@@ -351,6 +360,7 @@ export async function POST(request: Request) {
         charged: billedCharged,
         leadsReturned: result.leads.length,
         leadsBilled,
+        leadsFree,
         skippedForCredits,
         requestedLeadCount: requestedCount,
       },
@@ -398,13 +408,14 @@ export async function POST(request: Request) {
         targetLeadCount,
         leadsReturned: result.leads.length,
         leadsBilled,
+        leadsFree,
         skippedForCredits,
         cappedByLeadLimit: capped,
         billing: {
           searchCharged: billedCharged,
           leadsBilled,
           costPerLead: CREDIT_COSTS.lead,
-          note: `Charged for ${leadsBilled} lead${leadsBilled === 1 ? "" : "s"} returned (${CREDIT_COSTS.lead} credits each). Re-export is free.`,
+          note: `Charged for ${leadsBilled} lead${leadsBilled === 1 ? "" : "s"} returned (${CREDIT_COSTS.lead} credits each).${leadsFree > 0 ? ` ${leadsFree} with no phone or working email: free.` : ""} Re-export is free.`,
         },
       },
     });
