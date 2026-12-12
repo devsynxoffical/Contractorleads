@@ -59,6 +59,7 @@ import {
 import { openUpgradePlanModal } from "@/lib/client/upgrade-plan";
 import { UpgradePlanModalHost } from "@/components/billing/upgrade-plan-modal";
 import type { PlanFeatures } from "@/lib/plans";
+import { OUTREACH_NAV_HREFS } from "@/lib/outreach-nav";
 
 type NavItem = {
   href: string;
@@ -166,10 +167,14 @@ function buildSections(user: SessionUser): NavSection[] {
     },
   ];
 
+  // Retired outreach tools show only for accounts that already use them.
+  const showOutreach = user.outreachEnabled !== false;
   const filtered = sections
     .map((section) => ({
       ...section,
-      items: section.items,
+      items: showOutreach
+        ? section.items
+        : section.items.filter((item) => !OUTREACH_NAV_HREFS.has(item.href)),
     }))
     .filter((section) => section.items.length > 0);
 

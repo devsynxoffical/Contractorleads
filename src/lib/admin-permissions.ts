@@ -73,6 +73,7 @@ export const PATH_PERMISSION: Array<{
   { prefix: "/admin/customers", permission: "customers" },
   { prefix: "/admin/site-leads", permission: "customers" },
   { prefix: "/admin/leads", permission: "leads" },
+  { prefix: "/admin/data-quality", permission: "leads" },
   { prefix: "/admin/saved-leads", permission: "saved_leads" },
   { prefix: "/admin/searches", permission: "searches" },
   { prefix: "/admin/scrape", permission: "scrape" },

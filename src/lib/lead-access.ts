@@ -144,6 +144,11 @@ export async function unlockLeads(opts: {
   action?: "lead_export" | "lead_generate";
   /** Unlock as many as balance allows (used by Lead Finder generate) */
   allowPartial?: boolean;
+  /**
+   * Leads that failed the quality bar (see lead-quality.ts). They are unlocked
+   * at no charge and never count against the balance.
+   */
+  freeLeadIds?: string[];
 }) {
   const uniqueIds = [...new Set(opts.leadIds.filter(Boolean))];
   if (!uniqueIds.length) {
@@ -151,6 +156,7 @@ export async function unlockLeads(opts: {
       unlockedIds: [] as string[],
       charged: 0,
       newlyUnlocked: [] as string[],
+      freeUnlocked: [] as string[],
       skippedForCredits: 0,
       creditsRemaining: null as number | null,
     };
@@ -200,6 +206,7 @@ export async function unlockLeads(opts: {
         unlockedIds: ownedIds,
         charged: 0,
         newlyUnlocked: [] as string[],
+        freeUnlocked: [] as string[],
         skippedForCredits: 0,
         creditsRemaining: roundCredits(user.creditsRemaining),
       };
@@ -210,16 +217,44 @@ export async function unlockLeads(opts: {
       Math.floor(user.creditsRemaining / CREDIT_COSTS.lead + 1e-9),
     );
 
+    // Leads below the quality bar are unlocked free; only the rest is billed.
+    const freeSet = new Set(opts.freeLeadIds ?? []);
+    const freeToUnlock = toUnlock.filter((id) => freeSet.has(id));
+    toUnlock = toUnlock.filter((id) => !freeSet.has(id));
+
     let skippedForCredits = 0;
     if (toUnlock.length > maxAffordable) {
-      if (!allowPartial || maxAffordable <= 0) {
+      if ((!allowPartial || maxAffordable <= 0) && freeToUnlock.length === 0) {
         throw new Error("INSUFFICIENT_CREDITS");
       }
+      if (!allowPartial) throw new Error("INSUFFICIENT_CREDITS");
       skippedForCredits = toUnlock.length - maxAffordable;
       toUnlock = toUnlock.slice(0, maxAffordable);
     }
 
     const cost = roundCredits(CREDIT_COSTS.lead * toUnlock.length);
+
+    if (freeToUnlock.length > 0) {
+      await tx.leadUnlock.createMany({
+        data: freeToUnlock.map((leadId) => ({
+          userId: opts.userId,
+          leadId,
+          credits: 0,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    if (toUnlock.length === 0) {
+      return {
+        unlockedIds: [...already, ...freeToUnlock],
+        charged: 0,
+        newlyUnlocked: [] as string[],
+        freeUnlocked: freeToUnlock,
+        skippedForCredits,
+        creditsRemaining: roundCredits(user.creditsRemaining),
+      };
+    }
 
     const updated = await tx.user.updateMany({
       where: {
@@ -268,14 +303,16 @@ export async function unlockLeads(opts: {
           leadIds: toUnlock,
           cost,
           skippedForCredits,
+          freeLeadIds: freeToUnlock,
         }),
       },
     });
 
     return {
-      unlockedIds: [...already, ...toUnlock],
+      unlockedIds: [...already, ...freeToUnlock, ...toUnlock],
       charged: cost,
       newlyUnlocked: toUnlock,
+      freeUnlocked: freeToUnlock,
       skippedForCredits,
       creditsRemaining: roundCredits(fresh?.creditsRemaining ?? 0),
     };
