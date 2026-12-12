@@ -131,13 +131,11 @@ d("billing with the quality bar", () => {
     expect(report.unlocksLast30.free).toBeGreaterThanOrEqual(3);
   });
 
-  it("hides outreach from an account that never used it, shows it once used", async () => {
+  it("hides outreach for every account, admins and past users included", async () => {
     const { user } = await setup(1);
-    expect(await userSeesOutreach({ id: user.id, role: "AGENCY" })).toBe(false);
-    expect(await userSeesOutreach({ id: user.id, role: "SUPER_ADMIN" })).toBe(true);
     await prisma.script.create({
       data: { userId: user.id, type: "email", title: "t", content: "c" } as never,
     });
-    expect(await userSeesOutreach({ id: user.id, role: "AGENCY" })).toBe(true);
+    expect(await userSeesOutreach()).toBe(false);
   });
 });

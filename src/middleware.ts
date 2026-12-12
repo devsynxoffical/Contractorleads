@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isRetiredPath, outreachRestored } from "@/lib/outreach-nav";
 
 const CANONICAL_HOST = "www.contractorleads.us";
 const APEX_HOST = "contractorleads.us";
@@ -31,6 +32,14 @@ export function middleware(request: NextRequest) {
     const dest = new URL(request.url);
     dest.pathname = dest.pathname.toLowerCase();
     return NextResponse.redirect(dest, 308);
+  }
+
+  // 2b. Retired outreach screens go to the dashboard (login handles signed-out visitors).
+  if (isRetiredPath(url.pathname) && !outreachRestored()) {
+    const dest = new URL(request.url);
+    dest.pathname = "/dashboard";
+    dest.search = "";
+    return NextResponse.redirect(dest, 307);
   }
 
   // 3. Capture affiliate/referral attribution cookie across any marketing or landing page.
