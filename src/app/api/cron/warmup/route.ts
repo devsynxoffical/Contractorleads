@@ -1,3 +1,4 @@
+import { outreachRestored } from "@/lib/outreach-nav";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { runMailboxWarmupCycle, applyMailboxProtectionRules } from "@/lib/warmup-engine";
@@ -12,6 +13,10 @@ export const dynamic = "force-dynamic";
  * evaluates 7-day health scores, and applies auto-pause protection rules.
  */
 export async function GET(request: Request) {
+  // Outreach is retired: no scheduled sending unless it is switched back on.
+  if (!outreachRestored()) {
+    return NextResponse.json({ ok: true, skipped: "outreach retired" });
+  }
   const secret = process.env.CRON_SECRET;
   if (secret && !secretsMatch(bearerToken(request), secret)) {
     const url = new URL(request.url);

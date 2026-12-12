@@ -18,8 +18,8 @@ export default async function AppLayout({
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
-  const outreachEnabled = await userSeesOutreach(user);
-  const legacyToolsEnabled = await userSeesLegacyTools(user, outreachEnabled);
+  const outreachEnabled = await userSeesOutreach();
+  const legacyToolsEnabled = await userSeesLegacyTools();
 
   return <AppShell user={{ ...user, outreachEnabled, legacyToolsEnabled }}>{children}</AppShell>;
 }

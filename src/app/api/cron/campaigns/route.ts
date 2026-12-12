@@ -1,3 +1,4 @@
+import { outreachRestored } from "@/lib/outreach-nav";
 import { NextResponse } from "next/server";
 import { processCampaignSends } from "@/lib/campaign-runner";
 import { bearerToken, secretsMatch } from "@/lib/rate-limit";
@@ -7,6 +8,10 @@ import { bearerToken, secretsMatch } from "@/lib/rate-limit";
  * Secure with CRON_SECRET (Authorization: Bearer <secret>) or public fallback if not set.
  */
 export async function GET(request: Request) {
+  // Outreach is retired: no scheduled sending unless it is switched back on.
+  if (!outreachRestored()) {
+    return NextResponse.json({ ok: true, skipped: "outreach retired" });
+  }
   const secret = process.env.CRON_SECRET;
   if (secret && !secretsMatch(bearerToken(request), secret)) {
     // Check search params fallback for local dev / testing

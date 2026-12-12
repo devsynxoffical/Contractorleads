@@ -90,7 +90,7 @@ function buildSections(user: SessionUser): NavSection[] {
       ],
     },
     {
-      title: "AI Assistant",
+      title: "Tools",
       items: [
         {
           href: "/email-accounts",
