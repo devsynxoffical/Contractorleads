@@ -104,7 +104,7 @@ describe("mismatch audit", () => {
     decisionMakerEmail: "daniel@summitpeakroofing.com",
     linkedinOwnerUrl: "https://www.linkedin.com/in/daniel-okafor-12ab/",
   };
-  const zero = { ownerNotAPerson: 0, ownerEmailOffDomain: 0, linkedinNameMismatch: 0, emailOffDomain: 0 };
+  const zero = { ownerNotAPerson: 0, ownerEmailOffDomain: 0, linkedinNameMismatch: 0, emailOffDomain: 0, ownerDataWithheld: 0 };
 
   it("passes a consistent lead and a business that publishes a free mail address", () => {
     expect(auditLead(base)).toEqual(zero);
@@ -118,5 +118,82 @@ describe("mismatch audit", () => {
     expect(
       auditLead({ ...base, linkedinOwnerUrl: "https://www.linkedin.com/in/kevin-brandt/" }).linkedinNameMismatch,
     ).toBe(1);
+  });
+});
+
+import { companyInTitle, emailFitsName, ownerView } from "@/lib/owner-consistency";
+
+describe("owner consistency", () => {
+  const good = {
+    businessName: "Summit Peak Roofing",
+    website: "https://summitpeakroofing.com",
+    phone: "(512) 555-0142",
+    ownerName: "Daniel Okafor",
+    ownerTitle: "Owner",
+    decisionMakerEmail: "daniel@summitpeakroofing.com",
+    decisionMakerEmailVerification: "verified",
+    decisionMakerDirectPhone: "(512) 555-0199",
+    decisionMakerPhoneType: "direct_mobile",
+    linkedinOwnerUrl: "https://www.linkedin.com/in/daniel-okafor-12ab/",
+  };
+
+  it("shows a consistent owner in full", () => {
+    expect(ownerView(good)).toMatchObject({
+      name: "Daniel Okafor",
+      title: "Owner",
+      email: "daniel@summitpeakroofing.com",
+      emailConfirmed: true,
+      phone: "(512) 555-0199",
+      linkedin: "https://www.linkedin.com/in/daniel-okafor-12ab/",
+      withheld: [],
+    });
+  });
+
+  it("holds back a person whose title names another company, with their email", () => {
+    const v = ownerView({
+      businessName: "Floor Covering Weekly",
+      website: "https://www.floorcoveringweekly.com",
+      phone: "+1 212-649-7981",
+      decisionMakerName: "Michael Longwill",
+      decisionMakerRole: "Owner And President Of Airbase",
+      decisionMakerEmail: "mflinn@hearst.com",
+      decisionMakerEmailVerification: "verified",
+      decisionMakerDirectPhone: "+1 212-649-7981",
+      decisionMakerPhoneType: "main_company",
+    });
+    expect(v.name).toBeNull();
+    expect(v.email).toBeNull();
+    expect(v.phone).toBeNull();
+    expect(v.withheld.join(" ")).toContain("Airbase");
+  });
+
+  it("holds back an owner email on another company's domain or one that is not this person's", () => {
+    expect(ownerView({ ...good, decisionMakerEmail: "mflinn@hearst.com" }).email).toBeNull();
+    expect(ownerView({ ...good, decisionMakerEmail: "kevin@summitpeakroofing.com" }).email).toBeNull();
+    expect(ownerView({ ...good, decisionMakerEmail: "info@summitpeakroofing.com" }).email).toBeNull();
+    expect(ownerView({ ...good, decisionMakerEmail: "dokafor@summitpeakroofing.com" }).email).toBe(
+      "dokafor@summitpeakroofing.com",
+    );
+  });
+
+  it("never shows the business line as the owner's direct phone, or an unconfirmed email as confirmed", () => {
+    expect(ownerView({ ...good, decisionMakerDirectPhone: "512-555-0142" }).phone).toBeNull();
+    expect(ownerView({ ...good, decisionMakerPhoneType: "main_company" }).phone).toBeNull();
+    expect(ownerView({ ...good, decisionMakerEmailVerification: "unverified" }).emailConfirmed).toBe(false);
+  });
+
+  it("holds back a LinkedIn profile that is someone else's and a name that is not a person", () => {
+    expect(ownerView({ ...good, linkedinOwnerUrl: "https://www.linkedin.com/in/kevin-brandt/" }).linkedin).toBeNull();
+    const v = ownerView({ ...good, ownerName: "Quality Roofing" });
+    expect(v.name).toBeNull();
+    expect(v.email).toBeNull();
+  });
+
+  it("reads the company out of a title and keeps titles that name this business or a job function", () => {
+    expect(companyInTitle("Owner And President Of Airbase")).toBe("Airbase");
+    expect(companyInTitle("Director of Operations")).toBeNull();
+    expect(ownerView({ ...good, ownerTitle: "Owner at Summit Peak Roofing LLC" }).name).toBe("Daniel Okafor");
+    expect(ownerView({ ...good, ownerTitle: "Director of Operations" }).name).toBe("Daniel Okafor");
+    expect(emailFitsName("mflinn@hearst.com", "Michael Longwill")).toBe(false);
   });
 });

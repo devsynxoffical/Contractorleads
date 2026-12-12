@@ -188,6 +188,7 @@ export default function AdminDataQualityPage() {
                   ["Owner email on a different domain than the website", report.mismatches.ownerEmailOffDomain],
                   ["Owner LinkedIn does not contain the owner's name", report.mismatches.linkedinNameMismatch],
                   ["Main email on a different company domain than the website", report.mismatches.emailOffDomain],
+                  ["Leads with stored owner data held back from the lead page and exports", report.mismatches.ownerDataWithheld],
                 ] as Array<[string, number]>
               ).map(([label, count]) => (
                 <li key={label} className="flex items-center justify-between gap-4">
