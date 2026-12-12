@@ -13,7 +13,7 @@ import {
 } from "@/lib/lead-access";
 import { CREDIT_COSTS } from "@/lib/constants";
 import { freeLeadIds } from "@/lib/lead-quality";
-import { schedulePostSearchVerification } from "@/lib/services/post-search-verify";
+import { schedulePostSearchEnrichment } from "@/lib/services/post-search-verify";
 
 /** Large volume searches can run several minutes. */
 export const maxDuration = 300;
@@ -213,8 +213,8 @@ export async function POST(request: Request) {
             searchUrl: `${appBaseUrl()}/leads/search`,
           });
 
-          // Free mailbox checks run after the response; they never delay it.
-          void schedulePostSearchVerification(result.leads);
+          // Free owner search and mailbox checks run after the response; they never delay it.
+          void schedulePostSearchEnrichment(result.leads);
 
           const freshCapacity = await getLeadGenerationCapacity(user.id);
           const redacted = result.leads.map((lead) => ({
@@ -394,8 +394,8 @@ export async function POST(request: Request) {
       searchUrl: `${appBaseUrl()}/leads/search`,
     });
 
-    // Free mailbox checks run after the response; they never delay it.
-    void schedulePostSearchVerification(result.leads);
+    // Free owner search and mailbox checks run after the response; they never delay it.
+    void schedulePostSearchEnrichment(result.leads);
 
     const freshCapacity = await getLeadGenerationCapacity(user.id);
 
