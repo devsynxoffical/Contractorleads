@@ -221,3 +221,24 @@ export function schedulePostSearchVerification(
     .then(() => outcomes)
     .catch(() => outcomes);
 }
+
+/**
+ * Everything that runs after a search response is sent: first the deeper
+ * owner and LinkedIn search, then the mailbox checks, so a newly found owner
+ * can be used for the owner email patterns. Fire and forget; never throws.
+ */
+export async function schedulePostSearchEnrichment(
+  leads: Array<VerifiableLead & { city?: string | null; state?: string | null; linkedinOwnerUrl?: string | null }>,
+): Promise<void> {
+  try {
+    const { runPostSearchOwnerSearch } = await import("./owner-deep-search");
+    await runPostSearchOwnerSearch(leads);
+  } catch {
+    // The email checks still run.
+  }
+  try {
+    await schedulePostSearchVerification(leads);
+  } catch {
+    // Background work never surfaces an error.
+  }
+}

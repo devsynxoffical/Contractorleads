@@ -19,6 +19,8 @@ export type QualityWindow = {
   mailboxConfirmed: number;
   /** A personal address for the owner or decision maker is stored. */
   withOwnerEmail: number;
+  /** The owner's personal LinkedIn profile is stored. */
+  withOwnerLinkedIn: number;
   withOwner: number;
   withWebsite: number;
   /** Has a phone or a usable email: charged when returned by a search. */
@@ -62,6 +64,7 @@ async function windowCounts(
     emailInvalid,
     mailboxConfirmed,
     withOwnerEmail,
+    withOwnerLinkedIn,
     withOwner,
     withWebsite,
     passesBar,
@@ -77,6 +80,12 @@ async function windowCounts(
       AND: [
         { decisionMakerEmail: { not: null } },
         { decisionMakerEmail: { not: "" } },
+      ],
+    }),
+    count({
+      AND: [
+        { linkedinOwnerUrl: { not: null } },
+        { linkedinOwnerUrl: { not: "" } },
       ],
     }),
     count(present("ownerName")),
@@ -95,6 +104,7 @@ async function windowCounts(
     emailInvalid,
     mailboxConfirmed,
     withOwnerEmail,
+    withOwnerLinkedIn,
     withOwner,
     withWebsite,
     passesBar,

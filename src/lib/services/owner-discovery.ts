@@ -241,17 +241,13 @@ function scanHit(
   }
 
   if (linkedinUrl) {
+    // A profile that only mentions the business may be an employee. Take the
+    // name from the profile address only when the result also shows an
+    // owner-type title.
     const slugName = slugToName(url);
-    if (slugName) {
-      tryAddCandidate(
-        out,
-        slugName,
-        "Managing Director / Owner",
-        96,
-        url,
-        linkedinUrl,
-        businessName,
-      );
+    const slugRole = new RegExp(`\\b(${ROLE_SRC})\\b`).exec(text);
+    if (slugName && slugRole) {
+      tryAddCandidate(out, slugName, slugRole[1], 92, url, linkedinUrl, businessName);
     }
     for (const match of text.matchAll(NAME_ROLE_RE)) {
       tryAddCandidate(out, match[1], match[2], 94, url, linkedinUrl, businessName);

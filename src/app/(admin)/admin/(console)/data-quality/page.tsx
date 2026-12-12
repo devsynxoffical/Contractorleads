@@ -37,6 +37,11 @@ const ROWS: Array<{
     help: "A personal address for the owner or decision maker",
   },
   { key: "withOwner", label: "Owner name", help: "A named owner or decision maker" },
+  {
+    key: "withOwnerLinkedIn",
+    label: "Owner LinkedIn",
+    help: "The owner's personal LinkedIn profile",
+  },
   { key: "withWebsite", label: "Website", help: "Lead has a website" },
   {
     key: "passesBar",
