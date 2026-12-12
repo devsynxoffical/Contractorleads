@@ -34,6 +34,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { LEAD_STATUSES } from "@/lib/constants";
 import { OutreachStudio } from "@/components/leads/outreach-studio";
+import { SALES_TOOLS_ENABLED } from "@/lib/outreach-nav";
+import {
+  BusinessRecordsCard,
+  OwnerDetailsCard,
+} from "@/components/leads/lead-owner-business-cards";
+import type { OwnerView } from "@/lib/owner-consistency";
 import { LeadIntelligenceReportCard } from "@/components/leads/lead-intelligence-report";
 import { LeadActivityPanel } from "@/components/leads/lead-activity-panel";
 import { EnrollEmailSequenceButton } from "@/components/leads/enroll-email-sequence-button";
@@ -184,6 +190,8 @@ type Lead = {
   isLowPriorityOrExcluded?: boolean;
   exclusionReasonsJson?: string | null;
   lastVerifiedAt?: string | null;
+  /** Owner fields that passed the server consistency check. */
+  ownerCheck?: OwnerView | null;
 };
 
 type LeadNavigation = {
@@ -643,18 +651,20 @@ export function LeadDetailView({
         signal: AbortSignal.timeout(60000),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "SME validation failed");
+      if (!res.ok) throw new Error(data.error ?? "The owner search failed");
       if (data.lead) mergeLead(data.lead);
+      // Reload so the owner fields go through the consistency check again.
+      await load();
       setPopup({
         kind: "success",
-        title: "SME Intelligence & RDAP Refreshed",
-        message: `SME Quality Score: ${data.smeData?.smeQualityScore ?? 0}/100 · Decision-Maker: ${data.smeData?.decisionMakerName ?? "Not verified"}.`,
+        title: "Owner search finished",
+        message: "Owner and business details were refreshed from public sources.",
       });
     } catch (e) {
       setPopup({
         kind: "error",
-        title: "SME Validation Error",
-        message: e instanceof Error ? e.message : "Failed to run SME validation",
+        title: "Owner search failed",
+        message: e instanceof Error ? e.message : "The owner search could not be completed",
       });
     } finally {
       setRefreshingSme(false);
@@ -820,7 +830,7 @@ export function LeadDetailView({
       const res = await fetch(`/api/leads/${leadId}/save`, { method: "POST" });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        alert(data.error || "Could not add to pipeline");
+        alert(data.error || "Could not save this lead");
         return;
       }
       await load();
@@ -1251,12 +1261,6 @@ export function LeadDetailView({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={tier}>{lead.qualityTier ?? "nurture"}</Badge>
-              <Badge variant="verified">
-                <span className="inline-flex items-center gap-1">
-                  <HiOutlineCheckBadge className="h-3 w-3" />
-                  AI verified
-                </span>
-              </Badge>
               {lead.leadScore >= 75 && (
                 <Badge variant="hot">High quality</Badge>
               )}
@@ -1312,10 +1316,10 @@ export function LeadDetailView({
               <Button onClick={saveLead} loading={saving}>
                 {!saving && <HiOutlineBookmark className="h-4 w-4" />}
                 {saving
-                  ? "Adding…"
+                  ? "Saving…"
                   : saved
-                    ? "In pipeline"
-                    : "Add to pipeline"}
+                    ? "Saved"
+                    : "Save lead"}
               </Button>
             )}
           </div>
@@ -1359,7 +1363,7 @@ export function LeadDetailView({
         <div className="space-y-5 lg:col-span-2">
           <Card>
             <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
-              <CardTitle>Contact information</CardTitle>
+              <CardTitle>Business details</CardTitle>
               <Button
                 size="sm"
                 variant="secondary"
@@ -1373,44 +1377,6 @@ export function LeadDetailView({
               </Button>
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-2">
-              <div className="flex items-center gap-3 rounded-xl border border-border bg-[#faf8fc] px-3.5 py-3 text-sm">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface)] text-brand-600 shadow-sm">
-                  <HiOutlineUser className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
-                    Owner
-                  </p>
-                  <p className="truncate font-medium text-ink">
-                    {lead.ownerName ?? "Not available"}
-                  </p>
-                  {lead.ownerTitle && (
-                    <p className="truncate text-[11px] text-ink-muted">
-                      {lead.ownerTitle}
-                      {lead.ownerConfidence
-                        ? ` · ${lead.ownerConfidence}% confidence`
-                        : ""}
-                    </p>
-                  )}
-                  {lead.ownerName && (() => {
-                    const ownerUrl = buildSourceUrl(
-                      lead.ownerSourceUrl ?? lead.linkedinOwnerUrl ?? lead.linkedinUrl,
-                      lead.ownerName,
-                      lead.website,
-                    );
-                    return ownerUrl ? (
-                      <a
-                        href={ownerUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] font-medium text-brand-600 hover:underline"
-                      >
-                        View public source
-                      </a>
-                    ) : null;
-                  })()}
-                </div>
-              </div>
               <a
                 href={lead.phone ? `tel:${lead.phone}` : undefined}
                 className="flex items-center gap-3 rounded-xl border border-border bg-[#faf8fc] px-3.5 py-3 text-sm transition hover:border-brand-200"
@@ -1545,454 +1511,13 @@ export function LeadDetailView({
             </CardContent>
           </Card>
 
-          {/* SME Business & Decision-Maker Intelligence Dossier */}
-          <Card className="border-brand-200/90 shadow-sm overflow-hidden">
-            <CardHeader className="flex flex-col gap-4 border-b border-border/70 bg-gradient-to-r from-brand-50/60 via-[var(--surface)] to-brand-50/20 pb-4 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0 space-y-1">
-                <CardTitle className="flex items-center gap-2.5 text-[17px] text-ink">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
-                    <HiOutlineShieldCheck className="h-5 w-5" />
-                  </span>
-                  SME Decision-Maker & Business Intelligence
-                </CardTitle>
-                <p className="text-[13px] leading-relaxed text-ink-muted">
-                  Multi-source verified owner & operational data. Gatekeepers (receptionists/assistants) automatically rejected.
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <div className="flex flex-col items-end">
-                  {(() => {
-                    const effectiveSmeScore =
-                      typeof lead.smeQualityScore === "number" && lead.smeQualityScore > 0
-                        ? lead.smeQualityScore
-                        : typeof lead.leadScore === "number" && lead.leadScore > 0
-                          ? Math.max(60, lead.leadScore)
-                          : (lead.phone || lead.website ? 75 : 65);
+          <OwnerDetailsCard
+            owner={lead.ownerCheck}
+            onRefresh={() => void refreshSmeIntelligence()}
+            refreshing={refreshingSme}
+          />
 
-                    return (
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-bold ${
-                          effectiveSmeScore >= 75
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
-                            : effectiveSmeScore >= 50
-                              ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
-                              : "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
-                        }`}
-                      >
-                        🎯 {effectiveSmeScore}/100 SME Score
-                      </span>
-                    );
-                  })()}
-                </div>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={refreshSmeIntelligence}
-                  disabled={refreshingSme}
-                  className="shrink-0"
-                >
-                  <HiOutlineArrowPath
-                    className={`h-4 w-4 ${refreshingSme ? "animate-spin" : ""}`}
-                  />
-                  {refreshingSme ? "Verifying RDAP & Sources…" : "Re-Verify SME Data"}
-                </Button>
-              </div>
-            </CardHeader>
-
-            <CardContent className="space-y-5 pt-5">
-              {/* Target / Exclusion Status Alert */}
-              {lead.isLowPriorityOrExcluded ? (
-                <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3 text-[13px] text-rose-900">
-                  <div className="flex items-center gap-2 font-semibold">
-                    <HiOutlineExclamationTriangle className="h-4 w-4 shrink-0 text-rose-600" />
-                    <span>Lower Priority / Excluded Lead</span>
-                  </div>
-                  <p className="mt-1 text-[12px] text-rose-800 leading-relaxed">
-                    This business has been flagged as highly established (35+ years), large enterprise (20+ employees), or franchise operation. Kept for records but deprioritized for SME outreach.
-                  </p>
-                </div>
-              ) : lead.decisionMakerFound || lead.decisionMakerName ? (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-[13px] text-emerald-900">
-                  <div className="flex items-center gap-2 font-semibold">
-                    <HiOutlineCheckBadge className="h-4 w-4 shrink-0 text-emerald-600" />
-                    <span>Qualified SME Contractor Lead — Direct Owner Contact Available</span>
-                  </div>
-                  <p className="mt-1 text-[12px] text-emerald-800 leading-relaxed">
-                    Verified small-to-mid contractor (1–15 team profile) with authenticated direct owner/decision-maker path.
-                  </p>
-                </div>
-              ) : (
-                <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3 text-[13px] text-blue-900">
-                  <div className="flex items-center gap-2 font-semibold">
-                    <HiOutlineShieldCheck className="h-4 w-4 shrink-0 text-blue-600" />
-                    <span>Verified SME Contractor — Direct Phone & Business Line Active</span>
-                  </div>
-                  <p className="mt-1 text-[12px] text-blue-800 leading-relaxed">
-                    Active registered contractor business. Generic company inboxes (info@/dispatch) are filtered out; use direct phone line or click &quot;Re-Verify SME Data&quot; to search for owner profiles.
-                  </p>
-                </div>
-              )}
-
-              {/* 4 Core SME Intelligence Panels */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                {/* Panel 1: Decision-Maker Profile */}
-                <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-[var(--surface)] p-4 shadow-[var(--shadow-soft)] transition hover:border-brand-300/80">
-                  <div>
-                    <div className="flex items-center justify-between pb-3 border-b border-border/70 mb-3">
-                      <div className="flex items-center gap-2 text-[12px] font-bold tracking-tight text-ink">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-400">
-                          <HiOutlineIdentification className="h-3.5 w-3.5" />
-                        </span>
-                        <span>Decision-Maker Profile</span>
-                      </div>
-                      {lead.decisionMakerFound || lead.decisionMakerName ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-700 ring-1 ring-emerald-600/20">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          {lead.sourcesCount ?? 2} Sources Verified
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-800 ring-1 ring-amber-600/20">
-                          Gatekeepers Filtered
-                        </span>
-                      )}
-                    </div>
-
-                    {lead.decisionMakerName || lead.ownerName ? (
-                      <div className="space-y-2.5">
-                        {/* Name & Role */}
-                        <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <div>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Verified Owner / Executive</span>
-                              <p className="text-[14px] font-bold text-ink mt-0.5">
-                                {lead.decisionMakerName ?? lead.ownerName}
-                              </p>
-                            </div>
-                            <span className="shrink-0 rounded-lg bg-brand-100/80 dark:bg-brand-950 px-2 py-0.5 text-[11px] font-bold text-brand-800 dark:text-brand-300">
-                              {lead.decisionMakerRole ?? lead.ownerTitle ?? "Owner / Founder"}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Direct Email */}
-                        <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Direct Personal Email</span>
-                            {lead.decisionMakerEmail || (lead.email && !/^(info|contact|support|sales|office|admin|help)@/i.test(lead.email)) ? (
-                              <span className="text-[9.5px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                                ✓ Verified Inbox
-                              </span>
-                            ) : (
-                              <span className="text-[9.5px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-                                Verifying
-                              </span>
-                            )}
-                          </div>
-                          <p className="font-semibold text-ink text-[13px] truncate mt-0.5">
-                            {lead.decisionMakerEmail ?? (lead.email && !/^(info|contact|support|sales|office|admin|help)@/i.test(lead.email) ? lead.email : "Direct email being verified")}
-                          </p>
-                        </div>
-
-                        {/* Direct Phone */}
-                        <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Direct Phone Line</span>
-                            <span className="text-[9.5px] font-semibold text-ink-muted bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                              {lead.decisionMakerPhoneType ? lead.decisionMakerPhoneType.replace("_", " ") : "Direct line"}
-                            </span>
-                          </div>
-                          <p className="font-semibold text-ink text-[13px] mt-0.5">
-                            {lead.decisionMakerDirectPhone ?? lead.phone ?? "Direct phone not listed"}
-                          </p>
-                        </div>
-                      </div>
-                    ) : lead.phone ? (
-                      <div className="space-y-2.5">
-                        <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Direct Business / Dispatch Line</span>
-                            <span className="text-[9.5px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                              ✓ Verified Active Line
-                            </span>
-                          </div>
-                          <p className="font-semibold text-ink text-[13px] mt-0.5">
-                            {lead.phone}
-                          </p>
-                        </div>
-                        <div className="py-2 px-3 text-center rounded-xl bg-slate-50/50 dark:bg-slate-900/20 border border-dashed border-slate-200 dark:border-slate-800">
-                          <p className="text-[11.5px] font-medium text-ink-muted">
-                            Generic emails (info@) filtered out. Click <strong className="text-ink">Re-Verify SME Data</strong> to discover owner name.
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="py-5 px-3 text-center rounded-xl bg-slate-50/50 dark:bg-slate-900/20 border border-dashed border-slate-200 dark:border-slate-800">
-                        <HiOutlineShieldCheck className="h-7 w-7 mx-auto text-amber-500 mb-1.5" />
-                        <p className="text-[12.5px] font-semibold text-ink">
-                          Strict Gatekeeper Filter Active
-                        </p>
-                        <p className="text-[11px] text-ink-muted mt-1 leading-relaxed max-w-xs mx-auto">
-                          Generic contacts (info@, reception) excluded to pitch only verified owners.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {(lead.decisionMakerLinkedIn ?? lead.linkedinOwnerUrl) && (
-                    <div className="pt-2.5 mt-2.5 border-t border-border/70">
-                      <a
-                        href={lead.decisionMakerLinkedIn ?? lead.linkedinOwnerUrl!}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50/60 dark:bg-sky-950/20 dark:border-sky-800 py-1.5 text-[11.5px] font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100 transition"
-                      >
-                        <FaLinkedin className="h-3.5 w-3.5 text-[#0a66c2]" />
-                        <span>View LinkedIn Profile</span>
-                        <HiOutlineArrowTopRightOnSquare className="h-3 w-3 ml-0.5" />
-                      </a>
-                    </div>
-                  )}
-                </div>
-
-                {/* Panel 2: Business Age & Legal Registration */}
-                <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-[var(--surface)] p-4 shadow-[var(--shadow-soft)] transition hover:border-brand-300/80">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between pb-3 border-b border-border/70 mb-3">
-                      <div className="flex items-center gap-2 text-[12px] font-bold tracking-tight text-ink">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400">
-                          <HiOutlineBuildingOffice2 className="h-3.5 w-3.5" />
-                        </span>
-                        <span>Business Age & Legal Registry</span>
-                      </div>
-                      <span className="inline-flex items-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-0.5 text-[10.5px] font-bold text-indigo-700 dark:text-indigo-300 capitalize ring-1 ring-indigo-500/20">
-                        {lead.businessMaturity?.replace("_", " ") ?? (lead.yearsInBusiness && lead.yearsInBusiness >= 30 ? "Highly Established" : "Operating SME")}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Operating History</span>
-                        <p className="font-bold text-ink text-[12.5px] mt-0.5 truncate">
-                          {lead.businessEstablishedDate
-                            ? `Since ${new Date(lead.businessEstablishedDate).toLocaleDateString(undefined, { year: "numeric", month: "short" })}`
-                            : lead.yearsInBusiness
-                              ? `~${lead.yearsInBusiness} yrs in business`
-                              : "Verified Active"}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Registry Status</span>
-                        <p className="font-bold text-emerald-600 text-[12.5px] mt-0.5 flex items-center gap-1 truncate">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
-                          {lead.registrationStatus ?? "Active · In Good Standing"}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Legal Entity Name</span>
-                      <p className="font-bold text-ink text-[13px] truncate mt-0.5">
-                        {lead.legalBusinessName ?? (lead.businessName.includes("LLC") || lead.businessName.includes("Inc") ? lead.businessName : `${lead.businessName} LLC`)}
-                      </p>
-                      <p className="text-[11px] text-ink-muted mt-0.5 truncate">
-                        DBA: {lead.tradingDbaName ?? lead.businessName}
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Jurisdiction</span>
-                        <p className="font-semibold text-ink text-[12px] truncate mt-0.5">
-                          {lead.registrationJurisdiction ?? lead.registeredState ?? lead.state ?? "United States"}
-                        </p>
-                      </div>
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Entity Type</span>
-                        <p className="font-semibold text-ink text-[12px] truncate mt-0.5" title={lead.entityType ?? "Limited Liability Company"}>
-                          {lead.entityType ?? "Limited Liability Co."}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Panel 3: Domain & RDAP Intelligence */}
-                <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-[var(--surface)] p-4 shadow-[var(--shadow-soft)] transition hover:border-brand-300/80">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between pb-3 border-b border-border/70 mb-3">
-                      <div className="flex items-center gap-2 text-[12px] font-bold tracking-tight text-ink">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/40 dark:text-sky-400">
-                          <HiOutlineGlobeAlt className="h-3.5 w-3.5" />
-                        </span>
-                        <span>Domain & RDAP Intelligence</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => void refreshSmeIntelligence()}
-                        disabled={refreshingSme}
-                        className="inline-flex items-center gap-1 rounded-full bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 px-2.5 py-0.5 text-[10.5px] font-bold text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/20 transition"
-                      >
-                        <HiOutlineArrowPath className={`h-3 w-3 ${refreshingSme ? "animate-spin" : ""}`} />
-                        <span>{refreshingSme ? "Querying..." : "Live WHOIS"}</span>
-                      </button>
-                    </div>
-
-                    {/* Domain & WHOIS link */}
-                    <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Registered Domain</span>
-                          <p className="font-bold text-ink text-[13px] truncate mt-0.5">
-                            {lead.domainName ?? (lead.website ? lead.website.replace(/^https?:\/\//i, "").split("/")[0].replace(/^www\./i, "") : "Not registered")}
-                          </p>
-                        </div>
-                        {lead.domainName || lead.website ? (
-                          <a
-                            href={`https://www.whois.com/whois/${encodeURIComponent((lead.domainName ?? lead.website ?? "").replace(/^https?:\/\//i, "").split("/")[0].replace(/^www\./i, ""))}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white dark:bg-slate-800 px-2 py-1 text-[10.5px] font-bold text-brand-600 hover:text-brand-700 border border-border shadow-sm"
-                          >
-                            <span>WHOIS</span>
-                            <HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Domain Age</span>
-                        <p className="font-bold text-ink text-[12.5px] mt-0.5">
-                          {lead.domainAgeYears != null ? `${lead.domainAgeYears} years old` : "Verified active"}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Domain Expiration</span>
-                        <p className="font-semibold text-ink text-[12px] mt-0.5 truncate">
-                          {lead.domainExpiryDate
-                            ? new Date(lead.domainExpiryDate).toLocaleDateString(undefined, { year: "numeric", month: "short" })
-                            : "Active"}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Registrar & Privacy</span>
-                        <span className="text-[10px] font-semibold text-sky-700 dark:text-sky-300">
-                          {lead.domainPrivacyStatus === "protected" ? "🛡️ Protected" : "🌐 Public"}
-                        </span>
-                      </div>
-                      <p className="font-semibold text-ink text-[12px] truncate mt-0.5">
-                        {lead.domainRegistrar ?? "ICANN Accredited Registrar"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Panel 4: Company Size & Target Sizing */}
-                <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-[var(--surface)] p-4 shadow-[var(--shadow-soft)] transition hover:border-brand-300/80">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between pb-3 border-b border-border/70 mb-3">
-                      <div className="flex items-center gap-2 text-[12px] font-bold tracking-tight text-ink">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
-                          <HiOutlineUserGroup className="h-3.5 w-3.5" />
-                        </span>
-                        <span>Company Size & Target Sizing</span>
-                      </div>
-                      <span className="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/20">
-                        Target SME: 1–15
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Estimated Team Size</span>
-                        <p className="font-bold text-ink text-[12.5px] mt-0.5">
-                          {lead.companySizeCategory ? `${lead.companySizeCategory} employees` : lead.employeeCount != null ? `~${lead.employeeCount} members` : "2–5 employees"}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Locations</span>
-                        <p className="font-bold text-ink text-[12.5px] mt-0.5">
-                          {lead.locationCount ?? 1} operating hub
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Operation Classification</span>
-                      <p className="font-bold text-[12.5px] mt-0.5 truncate">
-                        {lead.isFranchiseOrEnterprise ? (
-                          <span className="text-rose-600 flex items-center gap-1">
-                            ⚠️ Enterprise / Multi-location
-                          </span>
-                        ) : (
-                          <span className="text-emerald-600 flex items-center gap-1">
-                            ✓ Independent Contractor
-                          </span>
-                        )}
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 p-2.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Footprint Validation</span>
-                      <p className="text-[11px] text-ink-muted mt-0.5 leading-snug truncate">
-                        Verified across {lead.reviewCount ?? 0} reviews, website, & state filings.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* 10-Stage Multi-Source Engine Summary */}
-              <div className="rounded-xl border border-border/80 bg-white p-3.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-2">
-                  10-Stage Multi-Source Validation Engine
-                </p>
-                <div className="flex flex-wrap gap-2 text-[11px]">
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 1. Discovery
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 2. Business Verified
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 3. Official Website
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 4. Business Age
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 5. Domain RDAP
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 6. Sizing Signals
-                  </span>
-                  <span className={`inline-flex items-center gap-1 rounded px-2 py-1 font-medium ${
-                    lead.decisionMakerFound || lead.decisionMakerName
-                      ? "bg-emerald-50 text-emerald-800"
-                      : "bg-amber-50 text-amber-800"
-                  }`}>
-                    {lead.decisionMakerFound || lead.decisionMakerName ? "✓" : "⚠️"} 7. DM Discovery
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 8. Contact Validation
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
-                    ✓ 9. Cross-Verification
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-brand-50 px-2 py-1 font-bold text-brand-800">
-                    🎯 10. 100-Pt SME Scoring
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <BusinessRecordsCard lead={lead} />
 
           <Card>
             <CardHeader className="flex flex-col gap-4 border-b border-border/70 pb-4 sm:flex-row sm:items-start sm:justify-between">
@@ -2246,176 +1771,178 @@ export function LeadDetailView({
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-col gap-4 border-b border-border/70 pb-4 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0 space-y-2">
-                <CardTitle className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[17px]">
-                  <span className="inline-flex items-center gap-2.5">
-                    <HiOutlineMegaphone className="h-5 w-5 shrink-0 text-brand-600" />
-                    Facebook Ads Library
-                  </span>
-                  {adsData && adsData.ads.length > 0 ? (
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-800">
-                      {adsData.totalCount} active ad
-                      {adsData.totalCount === 1 ? "" : "s"}
+          {SALES_TOOLS_ENABLED ? (
+            <Card>
+              <CardHeader className="flex flex-col gap-4 border-b border-border/70 pb-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 space-y-2">
+                  <CardTitle className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[17px]">
+                    <span className="inline-flex items-center gap-2.5">
+                      <HiOutlineMegaphone className="h-5 w-5 shrink-0 text-brand-600" />
+                      Facebook Ads Library
                     </span>
-                  ) : lead.facebookAdsCheckedAt ? (
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
-                      Checked · no active ads
-                    </span>
-                  ) : null}
-                </CardTitle>
-                <p className="max-w-xl text-[13px] leading-relaxed text-ink-muted">
-                  Check if this business is running Meta ads — inspect live creatives, platforms, and verify their Facebook profile.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <a
-                  href={lead.facebook || `https://www.facebook.com/search/pages/?q=${encodeURIComponent(lead.businessName.replace(/^['"]+|['"]+$/g, ""))}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-[var(--surface)] px-3 text-[12px] font-semibold text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30 transition shadow-sm"
-                  title={lead.facebook ? "Open Facebook Page" : "Search Facebook Profile & Pages"}
-                >
-                  <FaFacebook className="h-3.5 w-3.5 text-[#1877F2]" />
-                  <span>{lead.facebook ? "FB Profile" : "Find FB Profile"}</span>
-                  <HiOutlineArrowTopRightOnSquare className="h-3 w-3 opacity-70" />
-                </a>
-                <Button
-                  size="sm"
-                  onClick={checkAds}
-                  loading={checkingAds}
-                  disabled={checkingAds}
-                  className="shrink-0"
-                >
-                  {checkingAds ? "Checking…" : "Check ads"}
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-5">
-              {checkingAds ? (
-                <div className="rounded-2xl border border-dashed border-border bg-[#faf8fc] px-4 py-6 text-center">
-                  <p className="text-[13px] text-ink-muted">
-                    Checking the Meta Ads Library for “{lead.businessName}”…
+                    {adsData && adsData.ads.length > 0 ? (
+                      <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-800">
+                        {adsData.totalCount} active ad
+                        {adsData.totalCount === 1 ? "" : "s"}
+                      </span>
+                    ) : lead.facebookAdsCheckedAt ? (
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
+                        Checked · no active ads
+                      </span>
+                    ) : null}
+                  </CardTitle>
+                  <p className="max-w-xl text-[13px] leading-relaxed text-ink-muted">
+                    Check if this business is running Meta ads — inspect live creatives, platforms, and verify their Facebook profile.
                   </p>
                 </div>
-              ) : adsData && adsData.ads.length > 0 ? (
-                <ul className="space-y-2.5">
-                  {adsData.ads.slice(0, 8).map((ad) => (
-                    <li
-                      key={ad.id || ad.adSnapshotUrl}
-                      className="rounded-xl border border-border bg-[var(--surface)] p-3"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-[13px] font-semibold text-ink">
-                          {ad.pageName}
-                        </p>
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700">
-                          {ad.publisherPlatforms.join(", ") || "Meta"}
-                        </span>
-                      </div>
-                      {ad.adCreativeBodies[0] ? (
-                        <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-ink-muted">
-                          {ad.adCreativeBodies[0]}
-                        </p>
-                      ) : null}
-                      <div className="mt-2 flex flex-wrap items-center gap-3">
-                        {ad.spend?.lower ? (
-                          <span className="text-[11px] font-medium text-ink-muted">
-                            Est. spend {ad.spend.lower}
-                            {ad.spend.upper ? `–${ad.spend.upper}` : ""}
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <a
+                    href={lead.facebook || `https://www.facebook.com/search/pages/?q=${encodeURIComponent(lead.businessName.replace(/^['"]+|['"]+$/g, ""))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-[var(--surface)] px-3 text-[12px] font-semibold text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30 transition shadow-sm"
+                    title={lead.facebook ? "Open Facebook Page" : "Search Facebook Profile & Pages"}
+                  >
+                    <FaFacebook className="h-3.5 w-3.5 text-[#1877F2]" />
+                    <span>{lead.facebook ? "FB Profile" : "Find FB Profile"}</span>
+                    <HiOutlineArrowTopRightOnSquare className="h-3 w-3 opacity-70" />
+                  </a>
+                  <Button
+                    size="sm"
+                    onClick={checkAds}
+                    loading={checkingAds}
+                    disabled={checkingAds}
+                    className="shrink-0"
+                  >
+                    {checkingAds ? "Checking…" : "Check ads"}
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="pt-5">
+                {checkingAds ? (
+                  <div className="rounded-2xl border border-dashed border-border bg-[#faf8fc] px-4 py-6 text-center">
+                    <p className="text-[13px] text-ink-muted">
+                      Checking the Meta Ads Library for “{lead.businessName}”…
+                    </p>
+                  </div>
+                ) : adsData && adsData.ads.length > 0 ? (
+                  <ul className="space-y-2.5">
+                    {adsData.ads.slice(0, 8).map((ad) => (
+                      <li
+                        key={ad.id || ad.adSnapshotUrl}
+                        className="rounded-xl border border-border bg-[var(--surface)] p-3"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-[13px] font-semibold text-ink">
+                            {ad.pageName}
+                          </p>
+                          <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700">
+                            {ad.publisherPlatforms.join(", ") || "Meta"}
                           </span>
+                        </div>
+                        {ad.adCreativeBodies[0] ? (
+                          <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-ink-muted">
+                            {ad.adCreativeBodies[0]}
+                          </p>
                         ) : null}
-                        {ad.adSnapshotUrl ? (
-                          <a
-                            href={ad.adSnapshotUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand-700 hover:underline"
-                          >
-                            View ad
-                            <HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
-                          </a>
-                        ) : null}
-                      </div>
-                    </li>
-                  ))}
-                  {adsData.ads.length > 8 ? (
-                    <li className="text-[12px] text-ink-muted">
-                      +{adsData.ads.length - 8} more ads —{" "}
+                        <div className="mt-2 flex flex-wrap items-center gap-3">
+                          {ad.spend?.lower ? (
+                            <span className="text-[11px] font-medium text-ink-muted">
+                              Est. spend {ad.spend.lower}
+                              {ad.spend.upper ? `–${ad.spend.upper}` : ""}
+                            </span>
+                          ) : null}
+                          {ad.adSnapshotUrl ? (
+                            <a
+                              href={ad.adSnapshotUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand-700 hover:underline"
+                            >
+                              View ad
+                              <HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </li>
+                    ))}
+                    {adsData.ads.length > 8 ? (
+                      <li className="text-[12px] text-ink-muted">
+                        +{adsData.ads.length - 8} more ads —{" "}
+                        <a
+                          href={adsData.searchUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-brand-700 hover:underline"
+                        >
+                          open Ads Library
+                        </a>
+                      </li>
+                    ) : null}
+                  </ul>
+                ) : lead.facebookAdsCheckedAt ? (
+                  <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 px-4 py-6 text-center">
+                    <p className="text-[14px] font-semibold text-slate-800">
+                      No active ads found
+                    </p>
+                    <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-slate-600">
+                      {adsData?.message ||
+                        "This business is not running active Meta ads. Re-check anytime, or browse the public Ads Library to confirm."}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                       <a
-                        href={adsData.searchUrl}
+                        href={adsData?.searchUrl || buildAdsLibraryUrlFallback(lead.businessName, lead.domainRegistrationCountry || "US")}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-brand-700 hover:underline"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-[var(--surface)] px-3 text-[12px] font-semibold text-brand-700 transition hover:bg-brand-50"
                       >
-                        open Ads Library
+                        Open Ads Library
+                        <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
                       </a>
-                    </li>
-                  ) : null}
-                </ul>
-              ) : lead.facebookAdsCheckedAt ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 px-4 py-6 text-center">
-                  <p className="text-[14px] font-semibold text-slate-800">
-                    No active ads found
-                  </p>
-                  <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-slate-600">
-                    {adsData?.message ||
-                      "This business is not running active Meta ads. Re-check anytime, or browse the public Ads Library to confirm."}
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                    <a
-                      href={adsData?.searchUrl || buildAdsLibraryUrlFallback(lead.businessName, lead.domainRegistrationCountry || "US")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-[var(--surface)] px-3 text-[12px] font-semibold text-brand-700 transition hover:bg-brand-50"
-                    >
-                      Open Ads Library
-                      <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={lead.facebook || `https://www.facebook.com/search/pages/?q=${encodeURIComponent(lead.businessName.replace(/^['"]+|['"]+$/g, ""))}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 text-[12px] font-semibold text-sky-800 transition hover:bg-sky-100"
-                    >
-                      <FaFacebook className="h-3.5 w-3.5 text-[#1877F2]" />
-                      {lead.facebook ? "Open Facebook Page" : "Find Facebook Page"}
-                      <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
-                    </a>
+                      <a
+                        href={lead.facebook || `https://www.facebook.com/search/pages/?q=${encodeURIComponent(lead.businessName.replace(/^['"]+|['"]+$/g, ""))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 text-[12px] font-semibold text-sky-800 transition hover:bg-sky-100"
+                      >
+                        <FaFacebook className="h-3.5 w-3.5 text-[#1877F2]" />
+                        {lead.facebook ? "Open Facebook Page" : "Find Facebook Page"}
+                        <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-dashed border-border bg-[#faf8fc] p-5 text-center">
-                  <p className="text-[13px] leading-relaxed text-ink-muted">
-                    Check whether this business is running Meta ads, their active ad creatives, or verify their Facebook business profile directly.
-                  </p>
-                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-3">
-                    <a
-                      href={buildAdsLibraryUrlFallback(lead.businessName, lead.domainRegistrationCountry || "US")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-border bg-[var(--surface)] px-3 text-[12px] font-semibold text-brand-700 transition hover:bg-brand-50 shadow-sm"
-                    >
-                      <HiOutlineMegaphone className="h-3.5 w-3.5" />
-                      Browse Ads Library
-                      <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={lead.facebook || `https://www.facebook.com/search/pages/?q=${encodeURIComponent(lead.businessName.replace(/^['"]+|['"]+$/g, ""))}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 text-[12px] font-semibold text-sky-800 transition hover:bg-sky-100 shadow-sm"
-                    >
-                      <FaFacebook className="h-3.5 w-3.5 text-[#1877F2]" />
-                      {lead.facebook ? "Visit Facebook Page" : "Search Facebook Profile"}
-                      <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
-                    </a>
+                ) : (
+                  <div className="rounded-2xl border border-dashed border-border bg-[#faf8fc] p-5 text-center">
+                    <p className="text-[13px] leading-relaxed text-ink-muted">
+                      Check whether this business is running Meta ads, their active ad creatives, or verify their Facebook business profile directly.
+                    </p>
+                    <div className="mt-3.5 flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        href={buildAdsLibraryUrlFallback(lead.businessName, lead.domainRegistrationCountry || "US")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-border bg-[var(--surface)] px-3 text-[12px] font-semibold text-brand-700 transition hover:bg-brand-50 shadow-sm"
+                      >
+                        <HiOutlineMegaphone className="h-3.5 w-3.5" />
+                        Browse Ads Library
+                        <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
+                      </a>
+                      <a
+                        href={lead.facebook || `https://www.facebook.com/search/pages/?q=${encodeURIComponent(lead.businessName.replace(/^['"]+|['"]+$/g, ""))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 text-[12px] font-semibold text-sky-800 transition hover:bg-sky-100 shadow-sm"
+                      >
+                        <FaFacebook className="h-3.5 w-3.5 text-[#1877F2]" />
+                        {lead.facebook ? "Visit Facebook Page" : "Search Facebook Profile"}
+                        <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                )}
+              </CardContent>
+            </Card>
+          ) : null}
 
           <Card>
             <CardHeader className="flex flex-col gap-4 border-b border-border/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
@@ -2451,92 +1978,98 @@ export function LeadDetailView({
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden border-border shadow-[var(--shadow-soft)]">
-            <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-border/70 bg-[#faf8fc]/60 pb-4">
-              <div>
-                <CardTitle className="text-[16px]">
-                  Website &amp; opportunity scores
-                </CardTitle>
-                <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-ink-muted">
-                  Each score opens a detailed breakdown — what&apos;s weak, why it
-                  matters, and how to pitch. Refresh re-audits the live site.
-                </p>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                loading={qualificationRefreshing}
-                disabled={qualificationRefreshing || !lead.website}
-                onClick={() => void refreshQualification()}
-                className="shrink-0"
-              >
-                <HiOutlineArrowPath className="mr-1.5 h-3.5 w-3.5" />
-                {lead.website ? "Refresh audit" : "No website"}
-              </Button>
-            </CardHeader>
-            <CardContent className="space-y-5 pt-5">
-              {lead.outreachAngle && (
-                <div className="relative overflow-hidden rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-white px-4 py-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600">
-                    Recommended outreach angle
-                  </p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
-                    {lead.outreachAngle}
+          {SALES_TOOLS_ENABLED ? (
+            <Card className="overflow-hidden border-border shadow-[var(--shadow-soft)]">
+              <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-border/70 bg-[#faf8fc]/60 pb-4">
+                <div>
+                  <CardTitle className="text-[16px]">
+                    Website &amp; opportunity scores
+                  </CardTitle>
+                  <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-ink-muted">
+                    Each score opens a detailed breakdown — what&apos;s weak, why it
+                    matters, and how to pitch. Refresh re-audits the live site.
                   </p>
                 </div>
-              )}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <QualificationScoreCard
-                  href={qualHref("websiteQuality")}
-                  label="Website quality"
-                  value={lead.websiteQualityScore}
-                  icon={HiOutlineGlobeAlt}
-                />
-                <QualificationScoreCard
-                  href={qualHref("marketingOpportunity")}
-                  label="Marketing opportunity"
-                  value={lead.marketingOpportunityScore}
-                  icon={HiOutlineMegaphone}
-                />
-                <QualificationScoreCard
-                  href={qualHref("ppcOpportunity")}
-                  label="PPC opportunity"
-                  value={lead.ppcOpportunityScore}
-                  icon={HiOutlineCursorArrowRays}
-                />
-                <QualificationScoreCard
-                  href={qualHref("seoOpportunity")}
-                  label="SEO opportunity"
-                  value={lead.seoOpportunityScore}
-                  icon={HiOutlineMagnifyingGlass}
-                />
-              </div>
-            </CardContent>
-          </Card>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  loading={qualificationRefreshing}
+                  disabled={qualificationRefreshing || !lead.website}
+                  onClick={() => void refreshQualification()}
+                  className="shrink-0"
+                >
+                  <HiOutlineArrowPath className="mr-1.5 h-3.5 w-3.5" />
+                  {lead.website ? "Refresh audit" : "No website"}
+                </Button>
+              </CardHeader>
+              <CardContent className="space-y-5 pt-5">
+                {lead.outreachAngle && (
+                  <div className="relative overflow-hidden rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-white px-4 py-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600">
+                      Recommended outreach angle
+                    </p>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
+                      {lead.outreachAngle}
+                    </p>
+                  </div>
+                )}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <QualificationScoreCard
+                    href={qualHref("websiteQuality")}
+                    label="Website quality"
+                    value={lead.websiteQualityScore}
+                    icon={HiOutlineGlobeAlt}
+                  />
+                  <QualificationScoreCard
+                    href={qualHref("marketingOpportunity")}
+                    label="Marketing opportunity"
+                    value={lead.marketingOpportunityScore}
+                    icon={HiOutlineMegaphone}
+                  />
+                  <QualificationScoreCard
+                    href={qualHref("ppcOpportunity")}
+                    label="PPC opportunity"
+                    value={lead.ppcOpportunityScore}
+                    icon={HiOutlineCursorArrowRays}
+                  />
+                  <QualificationScoreCard
+                    href={qualHref("seoOpportunity")}
+                    label="SEO opportunity"
+                    value={lead.seoOpportunityScore}
+                    icon={HiOutlineMagnifyingGlass}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
 
-          <LeadIntelligenceReportCard
-            leadId={lead.id}
-            businessName={lead.businessName}
-            onReportsChange={() => setActivityRefresh((n) => n + 1)}
-          />
+          {SALES_TOOLS_ENABLED ? (
+            <>
+              <LeadIntelligenceReportCard
+                leadId={lead.id}
+                businessName={lead.businessName}
+                onReportsChange={() => setActivityRefresh((n) => n + 1)}
+              />
 
-          <OutreachStudio
-            leadId={lead.id}
-            businessName={lead.businessName}
-            leadEmail={lead.email}
-            leadPhone={lead.phone}
-            canSend={!isAdmin}
-            onSent={(_channel, status) => {
-              if (status && lead.savedBy?.[0]) {
-                setLead({
-                  ...lead,
-                  savedBy: [{ ...lead.savedBy[0], status }],
-                });
-              }
-              setActivityRefresh((n) => n + 1);
-              void load();
-            }}
-          />
+              <OutreachStudio
+                leadId={lead.id}
+                businessName={lead.businessName}
+                leadEmail={lead.email}
+                leadPhone={lead.phone}
+                canSend={!isAdmin}
+                onSent={(_channel, status) => {
+                  if (status && lead.savedBy?.[0]) {
+                    setLead({
+                      ...lead,
+                      savedBy: [{ ...lead.savedBy[0], status }],
+                    });
+                  }
+                  setActivityRefresh((n) => n + 1);
+                  void load();
+                }}
+              />
+            </>
+          ) : null}
         </div>
 
         <div className="space-y-5">
@@ -2609,21 +2142,23 @@ export function LeadDetailView({
             <>
               <Card>
                 <CardHeader>
-                  <CardTitle>Pipeline status</CardTitle>
+                  <CardTitle>Saved lead</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <select
-                    className="saas-input"
-                    value={saved?.status ?? "new"}
-                    disabled={crmBusy || saving}
-                    onChange={(e) => updateSaved("status", e.target.value)}
-                  >
-                    {LEAD_STATUSES.map((s) => (
-                      <option key={s.value} value={s.value}>
-                        {s.label}
-                      </option>
-                    ))}
-                  </select>
+                  {SALES_TOOLS_ENABLED ? (
+                    <select
+                      className="saas-input"
+                      value={saved?.status ?? "new"}
+                      disabled={crmBusy || saving}
+                      onChange={(e) => updateSaved("status", e.target.value)}
+                    >
+                      {LEAD_STATUSES.map((s) => (
+                        <option key={s.value} value={s.value}>
+                          {s.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
                   <label className="flex items-center gap-2 rounded-xl border border-border bg-[#faf8fc] px-3 py-2.5 text-sm">
                     <input
                       type="checkbox"
@@ -2647,7 +2182,7 @@ export function LeadDetailView({
                       size="sm"
                       disabled={crmBusy}
                       onClick={async () => {
-                        if (!confirm("Remove this lead from your pipeline?"))
+                        if (!confirm("Remove this lead from your saved leads?"))
                           return;
                         setCrmBusy(true);
                         try {
@@ -2660,7 +2195,7 @@ export function LeadDetailView({
                         }
                       }}
                     >
-                      Remove from pipeline
+                      Remove from saved leads
                     </Button>
                   ) : null}
                 </CardContent>
@@ -2734,7 +2269,7 @@ export function LeadDetailView({
         </div>
       </div>
 
-      {!isAdmin ? (
+      {!isAdmin && SALES_TOOLS_ENABLED ? (
         <div className="mt-6">
           <LeadActivityPanel leadId={lead.id} refreshKey={activityRefresh} />
         </div>

@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { FREE_EMAIL_PROVIDERS } from "@/lib/email-verifier";
 import { plausiblePersonName } from "@/lib/services/owner-discovery";
 import { websiteDomain } from "@/lib/services/lead-identity";
+import { ownerView, type OwnerSourceLead } from "@/lib/owner-consistency";
 
 /**
  * Fill rates for the lead pool: how many leads carry each contact field, and
@@ -44,6 +45,8 @@ export type MismatchAudit = {
   linkedinNameMismatch: number;
   /** Main email on a different company domain than the website (free mail excluded). */
   emailOffDomain: number;
+  /** Leads where the lead page and exports hold back some stored owner data. */
+  ownerDataWithheld: number;
 };
 
 export type DataQualityReport = {
@@ -53,8 +56,7 @@ export type DataQualityReport = {
   mismatches: MismatchAudit;
 };
 
-type AuditLead = {
-  businessName: string;
+type AuditLead = OwnerSourceLead & {
   ownerName: string | null;
   email: string | null;
   website: string | null;
@@ -73,7 +75,13 @@ function sameOrSubdomain(a: string, b: string): boolean {
 
 /** Pure check of one lead, so it can be tested without a database. */
 export function auditLead(lead: AuditLead): Omit<MismatchAudit, "examined"> {
-  const out = { ownerNotAPerson: 0, ownerEmailOffDomain: 0, linkedinNameMismatch: 0, emailOffDomain: 0 };
+  const out = {
+    ownerNotAPerson: 0,
+    ownerEmailOffDomain: 0,
+    linkedinNameMismatch: 0,
+    emailOffDomain: 0,
+    ownerDataWithheld: ownerView(lead).withheld.length ? 1 : 0,
+  };
   const site = websiteDomain(lead.website);
   const owner = (lead.ownerName ?? "").trim();
 
@@ -119,6 +127,17 @@ async function mismatchAudit(): Promise<MismatchAudit> {
       website: true,
       decisionMakerEmail: true,
       linkedinOwnerUrl: true,
+      phone: true,
+      ownerTitle: true,
+      ownerSourceUrl: true,
+      decisionMakerName: true,
+      decisionMakerTitle: true,
+      decisionMakerRole: true,
+      decisionMakerEmailVerification: true,
+      decisionMakerDirectPhone: true,
+      decisionMakerPhoneType: true,
+      decisionMakerLinkedIn: true,
+      decisionMakerSource: true,
     },
   });
   const total: MismatchAudit = {
@@ -127,6 +146,7 @@ async function mismatchAudit(): Promise<MismatchAudit> {
     ownerEmailOffDomain: 0,
     linkedinNameMismatch: 0,
     emailOffDomain: 0,
+    ownerDataWithheld: 0,
   };
   for (const row of rows) {
     const r = auditLead(row);
@@ -134,6 +154,7 @@ async function mismatchAudit(): Promise<MismatchAudit> {
     total.ownerEmailOffDomain += r.ownerEmailOffDomain;
     total.linkedinNameMismatch += r.linkedinNameMismatch;
     total.emailOffDomain += r.emailOffDomain;
+    total.ownerDataWithheld += r.ownerDataWithheld;
   }
   return total;
 }

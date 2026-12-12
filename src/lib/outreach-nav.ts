@@ -43,3 +43,11 @@ export function isRetiredPath(pathname: string): boolean {
 export function outreachRestored(): boolean {
   return process.env.OUTREACH_TOOLS === "all";
 }
+
+/**
+ * Agency sales tools on the lead page (Facebook ads check, website and
+ * opportunity scores, client pitch report, AI outreach studio, pipeline stage
+ * and the email and report activity panel). Retired with outreach: the lead
+ * page shows the lead's data only. Flip to true to bring them back.
+ */
+export const SALES_TOOLS_ENABLED: boolean = false;

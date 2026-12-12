@@ -1,3 +1,4 @@
+import { ownerView, type OwnerSourceLead } from "@/lib/owner-consistency";
 import ExcelJS from "exceljs";
 
 export type ExportLead = {
@@ -128,9 +129,12 @@ function rowFromLead(lead: ExportLead) {
   const linkedin =
     lead.linkedinUrl && lead.linkedinUrl.length > 0 ? lead.linkedinUrl : "";
 
+  // Owner columns carry only data that agrees with the business and the person.
+  const owner = ownerView(lead as unknown as OwnerSourceLead);
+
   return [
     lead.businessName,
-    lead.decisionMakerName ?? lead.ownerName ?? "",
+    owner.name ?? "",
     lead.phone ?? "",
     lead.email ?? "",
     lead.emailStatus ?? "unknown",
@@ -144,12 +148,12 @@ function rowFromLead(lead: ExportLead) {
         : String(lead.emailVerifiedAt)
       : "",
     lead.website ?? "",
-    lead.decisionMakerFound ? "YES" : "NO",
-    lead.decisionMakerRole ?? "",
-    lead.decisionMakerEmail ?? "",
-    lead.decisionMakerDirectPhone ?? "",
-    lead.decisionMakerLinkedIn ?? "",
-    lead.decisionMakerVerified ? "YES" : "NO",
+    owner.name ? "YES" : "NO",
+    owner.title ?? "",
+    owner.email ?? "",
+    owner.phone ?? "",
+    owner.linkedin ?? "",
+    owner.emailConfirmed ? "YES" : "NO",
     lead.businessEstablishedDate ?? "",
     lead.businessRegistrationDate ?? "",
     lead.businessAgeYears ?? lead.yearsInBusiness ?? "",

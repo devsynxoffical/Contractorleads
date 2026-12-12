@@ -6,6 +6,7 @@ import { CREDIT_COSTS } from "@/lib/constants";
 import { parseLeadFrom, type AppLeadFrom } from "@/lib/nav-context";
 import { findAccessibleLead } from "@/lib/lead-ownership";
 import { overlayWorkspaceContacts } from "@/lib/enrichment/inline";
+import { ownerView, type OwnerSourceLead } from "@/lib/owner-consistency";
 
 async function orderedIdsForFrom(
   userId: string,
@@ -191,8 +192,15 @@ export async function GET(
     !hidesUnpaidContacts(user.subscriptionStatus) ||
     (await isLeadUnlocked(user.id, id));
 
+  // Owner fields are shown only when they agree with the business and with
+  // each other. Locked leads show no owner data at all.
+  const ownerCheck = unlocked ? ownerView(withContact as unknown as OwnerSourceLead) : null;
+
   return NextResponse.json({
-    lead: redactLead(withContact as unknown as Record<string, unknown>, unlocked),
+    lead: {
+      ...redactLead(withContact as unknown as Record<string, unknown>, unlocked),
+      ownerCheck,
+    },
     unlock: {
       unlocked,
       cost: CREDIT_COSTS.lead,
