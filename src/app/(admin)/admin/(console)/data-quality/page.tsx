@@ -173,6 +173,38 @@ export default function AdminDataQualityPage() {
               (failed the quality bar): {report.unlocksLast30.free.toLocaleString()}.
             </p>
           </div>
+
+          <div className="mt-4 rounded-2xl border border-border/80 bg-[var(--surface)] p-4 text-[13px] shadow-[var(--shadow-card)]">
+            <p className="font-semibold">Mismatch checks</p>
+            <p className="mt-1 text-ink-muted">
+              Stored data that does not agree with itself, across the{" "}
+              {report.mismatches.examined.toLocaleString()} most recent leads
+              that carry owner data. Every number should be zero.
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              {(
+                [
+                  ["Owner name is not a person", report.mismatches.ownerNotAPerson],
+                  ["Owner email on a different domain than the website", report.mismatches.ownerEmailOffDomain],
+                  ["Owner LinkedIn does not contain the owner's name", report.mismatches.linkedinNameMismatch],
+                  ["Main email on a different company domain than the website", report.mismatches.emailOffDomain],
+                ] as Array<[string, number]>
+              ).map(([label, count]) => (
+                <li key={label} className="flex items-center justify-between gap-4">
+                  <span>{label}</span>
+                  <span
+                    className={
+                      count === 0
+                        ? "font-semibold tabular-nums text-ink-muted"
+                        : "font-semibold tabular-nums text-red-600"
+                    }
+                  >
+                    {count.toLocaleString()}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </>
       )}
     </div>

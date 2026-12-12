@@ -1,6 +1,7 @@
 import { searchPublicWeb, type WebSearchResult } from "./web-search";
 import { normalizeLinkedInProfileUrl, matchesBusinessName } from "./linkedin";
 import { classifyRole } from "./sme-intelligence";
+import { strictBusinessNameMatch } from "./business-match";
 
 export type OwnerDiscoveryResult = {
   ownerName: string | null;
@@ -235,8 +236,12 @@ function scanHit(
   const linkedinUrl = normalizeLinkedInProfileUrl(url);
   const textWithUrl = `${text} ${url}`;
 
-  // Strict check: The snippet/title or URL MUST match the business name
-  if (!matchesBusinessName(textWithUrl, businessName)) {
+  // The full business name must appear as one phrase. A loose word match
+  // would pair "Kingsley Roofing" with a person from "Kingsley Plumbing".
+  if (
+    !matchesBusinessName(textWithUrl, businessName) ||
+    !strictBusinessNameMatch(text, businessName, { allowSingleWord: true })
+  ) {
     return;
   }
 

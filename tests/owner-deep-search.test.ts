@@ -11,6 +11,7 @@ import {
 } from "@/lib/services/owner-deep-search";
 
 const BIZ = "Summit Peak Roofing";
+const LEAD = { city: "Austin", state: "TX", phone: "(512) 555-0142", website: "https://summitpeakroofing.com" };
 const hit = (url: string, title: string, snippet: string) => ({ url, title, snippet });
 
 describe("owner from a business profile page", () => {
@@ -22,6 +23,7 @@ describe("owner from a business profile page", () => {
         "Business Management: Mr. Daniel R. Okafor, Owner. Contact Information ...",
       ),
       BIZ,
+      LEAD,
     );
     expect(o).toMatchObject({ name: "Daniel Okafor", role: "Owner" });
     expect(o?.sourceUrl).toContain("bbb.org");
@@ -35,6 +37,7 @@ describe("owner from a business profile page", () => {
         "Family business owned and operated by Maria Delgado since 2009.",
       ),
       BIZ,
+      LEAD,
     );
     expect(o).toMatchObject({ name: "Maria Delgado", role: "Owner" });
   });
@@ -48,24 +51,27 @@ describe("owner from a business profile page", () => {
           "Summit Peak Roofing ... Lone Star Roofs. Owner: Kevin Brandt ...",
         ),
         BIZ,
+        LEAD,
       ),
     ).toBeNull();
   });
 
   it("ignores sites that are not business profiles, staff who are not owners, and non-names", () => {
     expect(
-      ownerFromProfileHit(hit("https://randomblog.com/x", "Summit Peak Roofing review", "Owner: Daniel Okafor"), BIZ),
+      ownerFromProfileHit(hit("https://randomblog.com/x", "Summit Peak Roofing review", "Owner: Daniel Okafor"), BIZ, LEAD),
     ).toBeNull();
     expect(
       ownerFromProfileHit(
         hit("https://www.facebook.com/summitpeakroofing/", "Summit Peak Roofing | Facebook", "Call Jenna Wells, Office Manager, for a quote."),
         BIZ,
+        LEAD,
       ),
     ).toBeNull();
     expect(
       ownerFromProfileHit(
         hit("https://www.facebook.com/summitpeakroofing/", "Summit Peak Roofing | Facebook", "locally owned by great people, owner: quality roofing"),
         BIZ,
+        LEAD,
       ),
     ).toBeNull();
   });
@@ -84,6 +90,8 @@ describe("owner LinkedIn profile", () => {
     const p = ownerFromLinkedInHit(
       hit("https://www.linkedin.com/in/daniel-okafor-12ab34", "Daniel Okafor - Owner - Summit Peak Roofing | LinkedIn", "Austin, Texas"),
       BIZ,
+      null,
+      LEAD,
     );
     expect(p).toMatchObject({ name: "Daniel Okafor", role: "Owner", confidence: 92 });
     expect(p?.url).toBe("https://www.linkedin.com/in/daniel-okafor-12ab34/");
@@ -115,20 +123,89 @@ describe("owner LinkedIn profile", () => {
   });
 });
 
+describe("no mismatches", () => {
+  const fb = (title: string, snippet: string) => hit("https://www.facebook.com/somepage/", title, snippet);
+
+  it("rejects a same-named business in another city", () => {
+    expect(
+      ownerFromProfileHit(fb("Summit Peak Roofing - Denver CO | Facebook", "Owner: Kevin Brandt. Serving Denver, Colorado."), BIZ, LEAD),
+    ).toBeNull();
+  });
+
+  it("rejects a result with no proof of which business it is", () => {
+    expect(ownerFromProfileHit(fb("Summit Peak Roofing | Facebook", "Owner: Kevin Brandt"), BIZ, LEAD)).toBeNull();
+  });
+
+  it("accepts on the phone number or website alone", () => {
+    expect(
+      ownerFromProfileHit(fb("Summit Peak Roofing | Facebook", "Call 512-555-0142. Owner: Daniel Okafor"), BIZ, LEAD)?.name,
+    ).toBe("Daniel Okafor");
+    expect(
+      ownerFromProfileHit(fb("Summit Peak Roofing | Facebook", "summitpeakroofing.com Owner: Daniel Okafor"), BIZ, LEAD)?.name,
+    ).toBe("Daniel Okafor");
+  });
+
+  it("rejects a business that only shares some words", () => {
+    expect(
+      ownerFromProfileHit(fb("Summit Roofing of Austin | Facebook", "Austin, TX. Owner: Kevin Brandt"), BIZ, LEAD),
+    ).toBeNull();
+    expect(
+      ownerFromProfileHit(fb("Summit Peak Plumbing | Facebook", "Austin, TX. Owner: Kevin Brandt"), BIZ, LEAD),
+    ).toBeNull();
+  });
+
+  it("does not read the words in or or as a state", () => {
+    const lead = { city: null, state: "IN", phone: null, website: null };
+    expect(
+      ownerFromProfileHit(fb("Summit Peak Roofing | Facebook", "Roofer in Denver. Owner: Kevin Brandt"), BIZ, lead),
+    ).toBeNull();
+    expect(
+      ownerFromProfileHit(fb("Summit Peak Roofing | Facebook", "Fort Wayne, IN. Owner: Daniel Okafor"), BIZ, lead)?.name,
+    ).toBe("Daniel Okafor");
+  });
+
+  it("LinkedIn: the /in/ in a profile address is not read as Indiana", () => {
+    const h = hit(
+      "https://www.linkedin.com/in/kevin-brandt",
+      "Kevin Brandt - Owner - Summit Peak Roofing | LinkedIn",
+      "Denver, Colorado, United States",
+    );
+    expect(ownerFromLinkedInHit(h, BIZ, null, { state: "IN" })).toBeNull();
+  });
+
+  it("LinkedIn: an owner of a same-named business elsewhere is not attached", () => {
+    const denver = hit(
+      "https://www.linkedin.com/in/kevin-brandt",
+      "Kevin Brandt - Owner - Summit Peak Roofing | LinkedIn",
+      "Denver, Colorado, United States",
+    );
+    expect(ownerFromLinkedInHit(denver, BIZ, null, LEAD)).toBeNull();
+  });
+
+  it("LinkedIn: the business must be in the headline, not only mentioned in the text", () => {
+    const mention = hit(
+      "https://www.linkedin.com/in/kevin-brandt",
+      "Kevin Brandt - Owner - Lone Star Roofs | LinkedIn",
+      "Austin, Texas. Previously worked with Summit Peak Roofing.",
+    );
+    expect(ownerFromLinkedInHit(mention, BIZ, null, LEAD)).toBeNull();
+  });
+});
+
 describe("deep owner search", () => {
   it("finds the owner on a profile page, then that owner's LinkedIn", async () => {
     const queries: string[] = [];
     const search = async (q: string) => {
       queries.push(q);
       if (q.includes("site:bbb.org")) {
-        return [hit("https://www.bbb.org/p/summit-peak-roofing", "Summit Peak Roofing | BBB", "Business Management: Mr. Daniel Okafor, Owner")];
+        return [hit("https://www.bbb.org/p/summit-peak-roofing", "Summit Peak Roofing | BBB", "Austin, TX. Business Management: Mr. Daniel Okafor, Owner")];
       }
       return [
         hit("https://www.linkedin.com/in/jenna-wells", "Jenna Wells - Estimator - Summit Peak Roofing | LinkedIn", ""),
         hit("https://www.linkedin.com/in/daniel-okafor", "Daniel Okafor - Summit Peak Roofing | LinkedIn", ""),
       ];
     };
-    const r = await deepOwnerSearch({ id: "1", businessName: BIZ, city: "Austin", state: "TX" }, search);
+    const r = await deepOwnerSearch({ id: "1", businessName: BIZ, ...LEAD }, search);
     expect(r).toMatchObject({
       ownerName: "Daniel Okafor",
       ownerRole: "Owner",
@@ -159,7 +236,7 @@ describe("deep owner search", () => {
     const search = async (q: string) => {
       if (q.includes("Broken")) throw new Error("search down");
       if (q.includes("site:bbb.org")) {
-        return [hit("https://www.facebook.com/summitpeak", "Summit Peak Roofing | Facebook", "Owner: Daniel Okafor")];
+        return [hit("https://www.facebook.com/summitpeak", "Summit Peak Roofing | Facebook", "Roofer in Austin. Owner: Daniel Okafor")];
       }
       return [];
     };
