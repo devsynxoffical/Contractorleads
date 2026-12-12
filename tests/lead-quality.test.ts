@@ -92,3 +92,31 @@ describe("retired outreach menu", () => {
     expect(OUTREACH_NAV_HREFS.has("/campaigns")).toBe(true);
   });
 });
+
+import { auditLead } from "@/lib/admin-data-quality";
+
+describe("mismatch audit", () => {
+  const base = {
+    businessName: "Summit Peak Roofing",
+    ownerName: "Daniel Okafor",
+    email: "info@summitpeakroofing.com",
+    website: "https://www.summitpeakroofing.com",
+    decisionMakerEmail: "daniel@summitpeakroofing.com",
+    linkedinOwnerUrl: "https://www.linkedin.com/in/daniel-okafor-12ab/",
+  };
+  const zero = { ownerNotAPerson: 0, ownerEmailOffDomain: 0, linkedinNameMismatch: 0, emailOffDomain: 0 };
+
+  it("passes a consistent lead and a business that publishes a free mail address", () => {
+    expect(auditLead(base)).toEqual(zero);
+    expect(auditLead({ ...base, email: "summitpeak@gmail.com" })).toEqual(zero);
+  });
+
+  it("flags each kind of mismatch", () => {
+    expect(auditLead({ ...base, ownerName: "Quality Roofing" }).ownerNotAPerson).toBe(1);
+    expect(auditLead({ ...base, decisionMakerEmail: "daniel@otherroofer.com" }).ownerEmailOffDomain).toBe(1);
+    expect(auditLead({ ...base, email: "sales@otherroofer.com" }).emailOffDomain).toBe(1);
+    expect(
+      auditLead({ ...base, linkedinOwnerUrl: "https://www.linkedin.com/in/kevin-brandt/" }).linkedinNameMismatch,
+    ).toBe(1);
+  });
+});

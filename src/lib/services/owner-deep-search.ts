@@ -1,6 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { searchPublicWeb, type WebSearchResult } from "./web-search";
-import { matchesBusinessName, normalizeLinkedInProfileUrl } from "./linkedin";
+import { normalizeLinkedInProfileUrl } from "./linkedin";
+import {
+  identityEvidence,
+  strictBusinessNameMatch,
+  type BusinessIdentity,
+} from "./business-match";
 import { plausiblePersonName } from "./owner-discovery";
 import { classifyRole } from "./sme-intelligence";
 
@@ -27,6 +32,8 @@ export type DeepSearchLead = {
   businessName: string;
   city?: string | null;
   state?: string | null;
+  phone?: string | null;
+  website?: string | null;
   ownerName?: string | null;
   linkedinOwnerUrl?: string | null;
 };
@@ -133,15 +140,20 @@ export type OwnerHit = {
 
 /**
  * Read an owner out of one search result for a business profile page.
- * The page title must name the business, so a directory listing page that
- * mixes several contractors is never used.
+ * The page title must carry the full business name, so a directory listing
+ * page that mixes several contractors is never used, and the result must
+ * also show the lead's own city, state, phone or website.
  */
 export function ownerFromProfileHit(
   hit: WebSearchResult,
   businessName: string,
+  identity: BusinessIdentity,
 ): OwnerHit | null {
   if (!sameSite(hit.url, PROFILE_SITES)) return null;
-  if (!matchesBusinessName(hit.title, businessName)) return null;
+  if (!strictBusinessNameMatch(hit.title, businessName, { allowSingleWord: true })) return null;
+  // Same name is not enough: the page must also show this business's city,
+  // state, phone or website, or it may be a namesake somewhere else.
+  if (!identityEvidence(`${hit.title} ${hit.snippet}`, hit.url, identity)) return null;
 
   const text = clean(`${hit.title}. ${hit.snippet}`);
   const found: OwnerHit[] = [];
@@ -191,14 +203,16 @@ export type LinkedInOwnerHit = {
  *
  * A profile that merely mentions the business is not enough: an estimator or
  * office manager works there too. Accepted when either
- *  - the profile is the owner we already know (same first and last name), or
- *  - the headline carries an owner-type title.
- * In both cases the result must name the business.
+ *  - the profile is the owner we already know (same first and last name) and
+ *    the result carries the full business name, or
+ *  - the headline carries an owner-type title together with the full business
+ *    name, and the result shows the lead's city or state.
  */
 export function ownerFromLinkedInHit(
   hit: WebSearchResult,
   businessName: string,
   knownOwner?: string | null,
+  identity: BusinessIdentity = {},
 ): LinkedInOwnerHit | null {
   const url = normalizeLinkedInProfileUrl(hit.url);
   if (!url) return null;
@@ -206,11 +220,13 @@ export function ownerFromLinkedInHit(
   if (!parsed) return null;
 
   const text = `${hit.title} ${hit.snippet}`;
-  if (!matchesBusinessName(text, businessName)) return null;
+  if (!strictBusinessNameMatch(text, businessName, { allowSingleWord: true })) return null;
   if (!plausiblePersonName(parsed.name, businessName)) return null;
 
   const roleMatch = OWNER_ROLE_RE.exec(parsed.headline);
-  const headlineNamesBusiness = matchesBusinessName(parsed.headline, businessName);
+  const headlineNamesBusiness = strictBusinessNameMatch(parsed.headline, businessName, {
+    allowSingleWord: true,
+  });
 
   if (knownOwner && sameName(parsed.name, knownOwner)) {
     return {
@@ -222,13 +238,17 @@ export function ownerFromLinkedInHit(
   }
   if (knownOwner) return null; // a different person at the same business
 
-  if (!roleMatch) return null;
+  // No owner on file: the profile headline itself must name the business with
+  // an owner title, and the result must show the lead's city or state, so an
+  // owner of a same-named business elsewhere is not attached.
+  if (!roleMatch || !headlineNamesBusiness) return null;
+  if (!identityEvidence(text, hit.url, identity)) return null;
   if (classifyRole(parsed.headline).isGatekeeper) return null;
   return {
     name: parsed.name,
     role: formatRole(roleMatch[1]),
     url,
-    confidence: headlineNamesBusiness ? 92 : 82,
+    confidence: 92,
   };
 }
 
@@ -260,7 +280,7 @@ export async function deepOwnerSearch(
     ).catch(() => []);
     let best: OwnerHit | null = null;
     for (const hit of hits) {
-      const owner = ownerFromProfileHit(hit, business);
+      const owner = ownerFromProfileHit(hit, business, lead);
       if (owner && (!best || owner.confidence > best.confidence)) best = owner;
     }
     if (best) {
@@ -280,7 +300,7 @@ export async function deepOwnerSearch(
     const hits = await search(query, 8).catch(() => []);
     let best: LinkedInOwnerHit | null = null;
     for (const hit of hits) {
-      const profile = ownerFromLinkedInHit(hit, business, owner);
+      const profile = ownerFromLinkedInHit(hit, business, owner, lead);
       if (profile && (!best || profile.confidence > best.confidence)) best = profile;
     }
     if (best) {
