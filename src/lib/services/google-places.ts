@@ -29,6 +29,9 @@ export type PlaceResult = {
   latitude?: number;
   longitude?: number;
   yearsInBusiness?: number;
+  /** Google place types, when the Places API returned them. */
+  types?: string[];
+  primaryType?: string;
   /** ISO country code the place belongs to, when known (per-query country or parsed from the address). */
   country?: string;
 };
@@ -548,6 +551,8 @@ type PlacesApiPlace = {
   location?: { latitude?: number; longitude?: number };
   googleMapsUri?: string;
   businessStatus?: string;
+  types?: string[];
+  primaryType?: string;
 };
 
 type PlacesTextSearchResponse = {
@@ -567,6 +572,8 @@ const PLACES_FIELD_MASK = [
   "places.location",
   "places.googleMapsUri",
   "places.businessStatus",
+  "places.types",
+  "places.primaryType",
 ].join(",");
 
 function parseScraperJson(raw: string): {
@@ -826,6 +833,8 @@ async function searchOfficialQuery(opts: {
           `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`,
         latitude: place.location?.latitude,
         longitude: place.location?.longitude,
+        types: place.types,
+        primaryType: place.primaryType,
       });
     }
     pageToken = data.nextPageToken;
