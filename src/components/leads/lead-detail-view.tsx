@@ -1112,8 +1112,6 @@ export function LeadDetailView({
   const saved = lead.savedBy?.[0];
   const linkedinCompany =
     lead.linkedinCompanyUrl && (lead.linkedinConfidenceScore ?? 0) >= 85;
-  const linkedinOwner =
-    lead.linkedinOwnerUrl && (lead.linkedinOwnerConfidenceScore ?? 0) >= 85;
   const teamMembers = parseTeamMembers(lead.teamMembersJson);
   const adsData = parseAdsData(lead.facebookAdsData);
   const additionalTeamMembers = teamMembers.filter(
@@ -1121,7 +1119,7 @@ export function LeadDetailView({
       member.name.trim().toLowerCase() !== lead.ownerName?.trim().toLowerCase(),
   );
   const publicPeopleCount =
-    additionalTeamMembers.length + (lead.ownerName ? 1 : 0);
+    additionalTeamMembers.length;
   const tier =
     lead.qualityTier === "hot"
       ? "hot"
@@ -1465,6 +1463,38 @@ export function LeadDetailView({
                 </div>
               </div>
               <div className="flex items-center gap-3 rounded-xl border border-border bg-[#faf8fc] px-3.5 py-3 text-sm">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface)] shadow-sm">
+                  <FaLinkedin className="h-4 w-4 text-[#0A66C2]" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+                    Company LinkedIn
+                  </p>
+                  {linkedinCompany ? (
+                    <a
+                      href={lead.linkedinCompanyUrl!}
+                      target="_blank"
+                      rel="noopener"
+                      className="block truncate font-medium text-brand-700 hover:underline"
+                    >
+                      {lead.linkedinCompanyUrl!.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")}
+                    </a>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-medium text-ink">Not found yet</p>
+                      <button
+                        type="button"
+                        onClick={findLinkedIn}
+                        disabled={findingLinkedin}
+                        className="text-[11px] font-semibold text-brand-600 hover:underline disabled:opacity-50"
+                      >
+                        {findingLinkedin ? "Finding…" : "Find company page"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl border border-border bg-[#faf8fc] px-3.5 py-3 text-sm">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface)] text-amber-500 shadow-sm">
                   <HiStar className="h-4 w-4" />
                 </span>
@@ -1524,7 +1554,7 @@ export function LeadDetailView({
               <div className="min-w-0 space-y-1.5">
                 <CardTitle className="flex items-center gap-2.5 text-[17px]">
                   <HiOutlineUserGroup className="h-5 w-5 shrink-0 text-brand-600" />
-                  Public decision makers
+                  Other team members
                 </CardTitle>
                 <p className="text-[13px] leading-relaxed text-ink-muted">
                   Verified from pages published by this business.
@@ -1553,8 +1583,8 @@ export function LeadDetailView({
                   }`}
                 >
                   {publicPeopleCount
-                    ? `${publicPeopleCount} public contact${publicPeopleCount === 1 ? "" : "s"} found`
-                    : "No public people confirmed"}
+                    ? `${publicPeopleCount} team member${publicPeopleCount === 1 ? "" : "s"} found`
+                    : "No team members confirmed"}
                 </span>
                 {lead.peopleEnrichedAt && (
                   <span className="text-ink-muted">
@@ -1562,48 +1592,6 @@ export function LeadDetailView({
                   </span>
                 )}
               </div>
-
-              {lead.ownerName && (() => {
-                const ownerUrl = buildSourceUrl(
-                  lead.ownerSourceUrl ?? lead.linkedinOwnerUrl ?? lead.linkedinUrl,
-                  lead.ownerName,
-                  lead.website,
-                );
-                return (
-                  <a
-                    href={ownerUrl ?? undefined}
-                    target={ownerUrl ? "_blank" : undefined}
-                    rel={ownerUrl ? "noopener noreferrer" : undefined}
-                    className="flex items-start gap-4 rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50/90 to-[var(--surface)] p-4 transition hover:border-brand-300"
-                  >
-                    <span
-                      className="btn-on-brand flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base font-bold text-[var(--btn-on-brand)] shadow-sm"
-                      style={{ background: LOGO_GRADIENT }}
-                    >
-                      {lead.ownerName.charAt(0).toUpperCase()}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-600">
-                        Primary decision maker
-                      </span>
-                      <span className="mt-0.5 block truncate text-base font-semibold text-ink">
-                        {lead.ownerName}
-                      </span>
-                      <span className="block text-[12px] text-ink-muted">
-                        {lead.ownerTitle || "Owner / leadership"}
-                        {lead.ownerConfidence
-                          ? ` · ${lead.ownerConfidence}% confidence`
-                          : ""}
-                      </span>
-                      {ownerUrl && (
-                        <span className="mt-1 block text-[11px] font-medium text-brand-600">
-                          Open public source ↗
-                        </span>
-                      )}
-                    </span>
-                  </a>
-                );
-              })()}
 
               {additionalTeamMembers.length > 0 ? (
                 <div>
@@ -1646,13 +1634,13 @@ export function LeadDetailView({
                     })}
                   </div>
                 </div>
-              ) : !lead.ownerName ? (
+              ) : (
                 <p className="text-sm leading-relaxed text-ink-muted">
-                  No owner or team member was confirmed from a public source.
+                  No other team member was confirmed from a public source.
                   Refresh to scan the business website and connected public
                   directories again.
                 </p>
-              ) : null}
+              )}
             </CardContent>
           </Card>
 
@@ -1702,7 +1690,7 @@ export function LeadDetailView({
                 )}
               </div>
 
-              {(linkedinCompany || linkedinOwner) && (
+              {linkedinCompany && (
                 <div className="space-y-2 rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
                   {linkedinCompany && (
                     <a
@@ -1716,22 +1704,10 @@ export function LeadDetailView({
                       <HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
                     </a>
                   )}
-                  {linkedinOwner && (
-                    <a
-                      href={lead.linkedinOwnerUrl!}
-                      target="_blank"
-                      rel="noopener"
-                      className="flex items-center gap-2 text-[13px] font-medium text-emerald-800 hover:underline"
-                    >
-                      <HiOutlineCheckBadge className="h-4 w-4" />
-                      {lead.ownerName ?? "Owner"} — verified
-                      <HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
-                    </a>
-                  )}
                 </div>
               )}
 
-              {!linkedinCompany && !linkedinOwner && (
+              {!linkedinCompany && (
                 <div className="space-y-3 rounded-xl border border-dashed border-border bg-[#faf8fc] p-3">
                   <p className="text-[12px] text-ink-muted">
                     LinkedIn company not found yet. We try: website link →
