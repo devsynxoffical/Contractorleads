@@ -25,6 +25,11 @@ import { matchNextdoorBusiness, searchNextdoorDirect } from "./nextdoor";
 import type { PlaceResult } from "./google-places";
 import { findExistingLead, phoneMatchKey } from "./lead-identity";
 import { plausiblePersonName } from "./owner-discovery";
+import {
+  isNonTargetPlace,
+  snippetEmailFits,
+  storedEmailStillFits,
+} from "./lead-relevance";
 import type { CompanySizeFilter } from "@/lib/search-criteria";
 import {
   classifyRole,
@@ -104,6 +109,24 @@ export function leadHasLinkedInAndSocial(lead: SocialFields): boolean {
     lead.facebook || lead.instagram || lead.youtube || lead.tiktok,
   );
   return hasLinkedIn && hasSocial;
+}
+
+/** A stored email is reused only while it still fits the business. */
+function keepStoredEmail(
+  existing:
+    | { email: string | null; emailSourceUrl: string | null; website: string | null }
+    | null
+    | undefined,
+  website?: string | null,
+): string | null {
+  const email = existing?.email;
+  if (!email) return null;
+  return storedEmailStillFits(email, {
+    website: website || existing?.website,
+    sourceUrl: existing?.emailSourceUrl,
+  })
+    ? email
+    : null;
 }
 
 /** Corporate conglomerates & franchise patterns to exclude when targeting small/micro businesses */
@@ -299,6 +322,12 @@ export async function runLeadPipeline(params: SearchParams) {
       if (isSatisfied()) break;
 
       if (!matchesCompanySizeCriteria(place, params.companySize)) {
+        continue;
+      }
+
+      // Magazines, associations, schools and public bodies that only share
+      // a keyword with the search are not prospects.
+      if (isNonTargetPlace(place, params.industry)) {
         continue;
       }
 
@@ -616,7 +645,8 @@ async function enrichAndPersistPlace(opts: {
           ? existingLead?.ownerConfidence ?? null
           : null;
 
-    const emailCandidates = [websitePeople.email, existingLead?.email].filter(
+    const storedEmail = keepStoredEmail(existingLead, website);
+    const emailCandidates = [websitePeople.email, storedEmail].filter(
       (e): e is string => Boolean(e),
     );
 
@@ -627,7 +657,7 @@ async function enrichAndPersistPlace(opts: {
         website || existingLead?.website,
       ) ??
       websitePeople.email ??
-      existingLead?.email ??
+      storedEmail ??
       null;
 
     // If still no email, search public snippets for contact email
@@ -645,7 +675,15 @@ async function enrichAndPersistPlace(opts: {
           for (const match of text.matchAll(
             /\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}\b/g,
           )) {
-            snippetEmails.add(match[0]);
+            // Only an email that provably belongs to this business.
+            if (
+              snippetEmailFits(match[0], text, {
+                name: place.name,
+                website: website || existingLead?.website,
+              })
+            ) {
+              snippetEmails.add(match[0]);
+            }
           }
         }
         emailFinal = pickBestEmail(
@@ -1246,7 +1284,8 @@ async function enrichAndPersistPlace(opts: {
     nextdoor: nextdoorUrlFinal ?? existingLead?.nextdoor,
   };
 
-  const emailCandidates = [websitePeople.email, existingLead?.email].filter(
+  const storedEmail = keepStoredEmail(existingLead, website);
+  const emailCandidates = [websitePeople.email, storedEmail].filter(
     (e): e is string => Boolean(e),
   );
   const emailFinal =
@@ -1256,7 +1295,7 @@ async function enrichAndPersistPlace(opts: {
       website ?? existingLead?.website ?? null,
     ) ??
     websitePeople.email ??
-    existingLead?.email ??
+    storedEmail ??
     null;
   const emailSourceUrlFinal =
     emailFinal === websitePeople.email
