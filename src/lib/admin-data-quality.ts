@@ -15,6 +15,10 @@ export type QualityWindow = {
   withUsableEmail: number;
   emailChecked: number;
   emailInvalid: number;
+  /** The mail server confirmed this exact mailbox exists. */
+  mailboxConfirmed: number;
+  /** A personal address for the owner or decision maker is stored. */
+  withOwnerEmail: number;
   withOwner: number;
   withWebsite: number;
   /** Has a phone or a usable email: charged when returned by a search. */
@@ -56,6 +60,8 @@ async function windowCounts(
     withUsableEmail,
     emailChecked,
     emailInvalid,
+    mailboxConfirmed,
+    withOwnerEmail,
     withOwner,
     withWebsite,
     passesBar,
@@ -66,6 +72,13 @@ async function windowCounts(
     count(usableEmail),
     count({ AND: [present("email"), { emailVerifySource: { not: null } }] }),
     count({ AND: [present("email"), { emailStatus: "invalid" }] }),
+    count({ AND: [present("email"), { emailStatus: "safe" }] }),
+    count({
+      AND: [
+        { decisionMakerEmail: { not: null } },
+        { decisionMakerEmail: { not: "" } },
+      ],
+    }),
     count(present("ownerName")),
     count(present("website")),
     count({ OR: [present("phone"), usableEmail] }),
@@ -80,6 +93,8 @@ async function windowCounts(
     withUsableEmail,
     emailChecked,
     emailInvalid,
+    mailboxConfirmed,
+    withOwnerEmail,
     withOwner,
     withWebsite,
     passesBar,

@@ -9,3 +9,6 @@ export const OUTREACH_NAV_HREFS = new Set([
   "/leads/pipeline",
   "/reports",
 ]);
+
+/** Menu items being retired alongside outreach (Academy, AI chat, Facebook hub). */
+export const LEGACY_NAV_HREFS = new Set<string>(["/ask-expert", "/academy", "/facebook"]);

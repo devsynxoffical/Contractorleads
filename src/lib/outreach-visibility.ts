@@ -33,3 +33,27 @@ export async function userSeesOutreach(user: {
     return true;
   }
 }
+
+/**
+ * Academy, the AI chat and the Facebook hub are also being retired. They stay
+ * for accounts that already use outreach or have an AI chat history.
+ *
+ * Set LEGACY_TOOLS=all to show them to everyone again.
+ */
+export async function userSeesLegacyTools(
+  user: { id: string; role: string },
+  outreachEnabled: boolean,
+): Promise<boolean> {
+  if (process.env.LEGACY_TOOLS === "all") return true;
+  if (outreachEnabled) return true;
+  if (user.role === "SUPER_ADMIN" || user.role === "OWNER") return true;
+  try {
+    const chat = await prisma.aiConversation.findFirst({
+      where: { userId: user.id },
+      select: { id: true },
+    });
+    return Boolean(chat);
+  } catch {
+    return true;
+  }
+}

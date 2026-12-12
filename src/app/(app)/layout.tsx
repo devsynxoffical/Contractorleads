@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { getSessionUser } from "@/lib/auth";
-import { userSeesOutreach } from "@/lib/outreach-visibility";
+import { userSeesLegacyTools, userSeesOutreach } from "@/lib/outreach-visibility";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -19,6 +19,7 @@ export default async function AppLayout({
   if (!user) redirect("/login");
 
   const outreachEnabled = await userSeesOutreach(user);
+  const legacyToolsEnabled = await userSeesLegacyTools(user, outreachEnabled);
 
-  return <AppShell user={{ ...user, outreachEnabled }}>{children}</AppShell>;
+  return <AppShell user={{ ...user, outreachEnabled, legacyToolsEnabled }}>{children}</AppShell>;
 }

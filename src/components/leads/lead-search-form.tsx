@@ -1828,7 +1828,7 @@ export function LeadSearchForm() {
                     type="button"
                     onClick={() => void submitSegment(true, true)}
                     disabled={savingSegment || !segmentName.trim()}
-                    className="rounded-xl bg-brand-600 px-4 py-2 text-[12px] font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
+                    className="outreach-only rounded-xl bg-brand-600 px-4 py-2 text-[12px] font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
                   >
                     🚀 Save &amp; Launch Campaign
                   </button>

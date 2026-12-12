@@ -2634,10 +2634,12 @@ export function LeadDetailView({
                     {crmBusy ? "Updating…" : "Mark as favorite"}
                   </label>
                   {saved && lead.email ? (
-                    <EnrollEmailSequenceButton
-                      savedLeadId={saved.id}
-                      hasEmail={Boolean(lead.email)}
-                    />
+                    <div className="outreach-only">
+                      <EnrollEmailSequenceButton
+                        savedLeadId={saved.id}
+                        hasEmail={Boolean(lead.email)}
+                      />
+                    </div>
                   ) : null}
                   {saved ? (
                     <Button
@@ -2664,27 +2666,29 @@ export function LeadDetailView({
                 </CardContent>
               </Card>
 
-              <LeadSendEmailCard
-                leadId={lead.id}
-                leadEmail={lead.email}
-                businessName={lead.businessName}
-                ownerName={lead.ownerName}
-                onSent={(status) => {
-                  if (lead.savedBy?.[0]) {
-                    setLead({
-                      ...lead,
-                      savedBy: [
-                        {
-                          ...lead.savedBy[0],
-                          status,
-                        },
-                      ],
-                    });
-                  }
-                  setActivityRefresh((n) => n + 1);
-                  void load();
-                }}
-              />
+              <div className="outreach-only">
+                <LeadSendEmailCard
+                  leadId={lead.id}
+                  leadEmail={lead.email}
+                  businessName={lead.businessName}
+                  ownerName={lead.ownerName}
+                  onSent={(status) => {
+                    if (lead.savedBy?.[0]) {
+                      setLead({
+                        ...lead,
+                        savedBy: [
+                          {
+                            ...lead.savedBy[0],
+                            status,
+                          },
+                        ],
+                      });
+                    }
+                    setActivityRefresh((n) => n + 1);
+                    void load();
+                  }}
+                />
+              </div>
 
               <Card>
                 <CardHeader>

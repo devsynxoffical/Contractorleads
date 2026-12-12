@@ -386,7 +386,7 @@ export function LeadSegmentBar() {
                   type="button"
                   onClick={() => void save(true)}
                   disabled={saving || !name.trim()}
-                  className="rounded-xl bg-brand-600 px-3.5 py-2 text-[12px] font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
+                  className="outreach-only rounded-xl bg-brand-600 px-3.5 py-2 text-[12px] font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-50"
                 >
                   🚀 Save &amp; Launch
                 </button>

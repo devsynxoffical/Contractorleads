@@ -2,15 +2,21 @@
 
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
-import { PRODUCT_TOUR_STEPS } from "@/lib/product-tour";
+import { getProductTourSteps } from "@/lib/product-tour";
 import { cn } from "@/lib/utils";
 
 export function ProductTourWalkthrough({
   open,
   onCompleted,
+  outreach = true,
+  legacy = true,
 }: {
   open: boolean;
   onCompleted: () => void;
+  /** False for accounts that never used the retired outreach tools. */
+  outreach?: boolean;
+  /** False hides the Academy step. */
+  legacy?: boolean;
 }) {
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(open);
@@ -23,8 +29,9 @@ export function ProductTourWalkthrough({
 
   if (!visible) return null;
 
-  const total = PRODUCT_TOUR_STEPS.length;
-  const current = PRODUCT_TOUR_STEPS[step];
+  const steps = getProductTourSteps({ outreach, legacy });
+  const total = steps.length;
+  const current = steps[Math.min(step, total - 1)];
   const Icon = current.icon;
   const isLast = step >= total - 1;
 
@@ -57,7 +64,7 @@ export function ProductTourWalkthrough({
             Product tour · {step + 1} of {total}
           </p>
           <div className="mt-3 flex gap-1.5">
-            {PRODUCT_TOUR_STEPS.map((s, i) => (
+            {steps.map((s, i) => (
               <span
                 key={s.id}
                 className={cn(

@@ -26,6 +26,16 @@ const ROWS: Array<{
     label: "Email invalid",
     help: "Domain does not exist or does not accept mail",
   },
+  {
+    key: "mailboxConfirmed",
+    label: "Mailbox confirmed",
+    help: "The mail server confirmed this exact address exists",
+  },
+  {
+    key: "withOwnerEmail",
+    label: "Owner email",
+    help: "A personal address for the owner or decision maker",
+  },
   { key: "withOwner", label: "Owner name", help: "A named owner or decision maker" },
   { key: "withWebsite", label: "Website", help: "Lead has a website" },
   {

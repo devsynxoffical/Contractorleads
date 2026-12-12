@@ -53,7 +53,7 @@ export const PRODUCT_TOUR_STEPS: ProductTourStep[] = [
       "Always save before heavy follow-up",
       "Open a lead for phone, website, and outreach angle",
     ],
-    href: "/leads/hot",
+    href: "/leads?tier=hot",
     hrefLabel: "Open Hot Leads",
     icon: HiOutlineFire,
   },
@@ -100,3 +100,55 @@ export const PRODUCT_TOUR_STEPS: ProductTourStep[] = [
     icon: HiOutlineBookmark,
   },
 ];
+
+const OUTREACH_STEP_IDS = new Set(["pipeline", "email"]);
+const LEGACY_STEP_IDS = new Set(["academy"]);
+
+/**
+ * Tour for the account in front of us. Accounts without the retired outreach
+ * tools get a shorter tour that only mentions screens they can open.
+ */
+export function getProductTourSteps(opts: {
+  outreach: boolean;
+  legacy: boolean;
+}): ProductTourStep[] {
+  if (opts.outreach && opts.legacy) return PRODUCT_TOUR_STEPS;
+  return PRODUCT_TOUR_STEPS.filter(
+    (s) =>
+      (opts.outreach || !OUTREACH_STEP_IDS.has(s.id)) &&
+      (opts.legacy || !LEGACY_STEP_IDS.has(s.id)),
+  ).map((s) => {
+    if (opts.outreach) return s;
+    if (s.id === "welcome") {
+      return {
+        ...s,
+        body: "Your workspace is ready. This short tour shows the daily loop agencies use to find contractor leads.",
+        bullets: [
+          "Search markets in Lead Finder",
+          "Work Hot leads first",
+          "Save keepers and export them",
+        ],
+      };
+    }
+    if (s.id === "hot-saved") {
+      return {
+        ...s,
+        body: "Hot Leads shows your highest scores first. Save keepers so they appear in Saved Leads.",
+        bullets: [
+          "Work Hot leads the same day",
+          "Save a lead before you follow up",
+          "Open a lead for phone, website, and owner details",
+        ],
+      };
+    }
+    if (s.id === "done") {
+      return {
+        ...s,
+        title: "You are ready",
+        body: "Suggested first hour: run one Lead Finder search, save the Hot keepers, then export your list.",
+        bullets: ["Credits live under Billing", "Support chat helps with product questions"],
+      };
+    }
+    return s;
+  });
+}
