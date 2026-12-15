@@ -560,3 +560,19 @@ should request indexing). /apollo-alternative exists at the root; /alternatives/
 
 Owner actions still open: mark sign_up as a key event in Google Analytics; approve directory listings; Hostinger
 sending block.
+
+### 15 Dec 2026, second batch: stop hubs linking to noindexed state pages
+
+Why: of 30 URLs inspected today, 12 were indexed, 10 were "Discovered, currently not indexed" (pricing, the roofing,
+HVAC, plumbing and electrical email lists, apollo-alternative, google-maps-scraper, lead generation software, countries,
+two guides) and 8 were "URL is unknown to Google" (/locations, two city guides, /faq, /contractor-email-finder,
+outscraper-alternative). All return 200, index,follow, self-canonical and are in the sitemap, so this is crawl demand,
+not a technical block. Meanwhile each trade hub linked 50 noindexed trade + state pages and /locations linked 157.
+
+Changed:
+- /industries/{trade} (priority trades): the "by state" grid of 50 links now lists only indexable trade + state pages
+  for that trade, 15 city guides and /locations. Section title "by state" -> "by city and state".
+- /locations: trade names in the state table link to the trade hub unless that trade + state page is indexable.
+- The noindexed pages still exist and are still reachable from /locations/{state}.
+
+Expected effect: Googlebot spends fewer visits on pages it may not index. This is a likely contributor, not a proven cause.
