@@ -537,3 +537,26 @@ Changed pages:
 
 Verified locally: build, tsc, tests (113 pass), 187 sitemap URLs all 200 and indexable, one H1 each, FAQ schema matches
 visible text, no duplicate titles or descriptions, no long dashes, no overflow on phone or desktop.
+
+## 15 Dec 2026 - Daily run 1: trade email-list pages and homepage links
+
+Why: in the last 28 days the site had about 3,000 Google impressions, about 98% on the homepage at position 90 for
+"contractor lead generation" searches (the wrong audience). The trade email-list pages rank 1 to 9 when shown but had
+1 to 5 impressions each, /email-lists/roofing was "Discovered, currently not indexed", and the homepage had no link to
+any trade email-list page.
+
+Changed (13 pages share one template):
+- Titles: "{Trade} Email List: Find Verified Contacts" -> "{Trade} Email List by City and State" (roofing, HVAC,
+  plumbing, electrical, solar, general contractors, remodeling). "... Verified Owner Contacts" -> "... Owner Contacts by
+  Area" or "by City or State" (landscaping, painting, cleaning, pest control, flooring, concrete). Reason: match how buyers
+  search (trade + email list + place) and stop claiming every contact is verified, which the product cannot prove.
+- Descriptions: "every email verified" and "verified emails" -> "each email checked" and "checked emails", the wording the
+  newer six pages already used.
+- H1: "{Trade} email list, built fresh and verified" -> "{Trade} email list, built fresh from live data".
+- Homepage popular links: added the roofing, HVAC, plumbing and electrical email-list pages.
+
+Checked, not changed: /pricing (title and description fine, no retired features mentioned; still not indexed, owner
+should request indexing). /apollo-alternative exists at the root; /alternatives/apollo-alternative never existed.
+
+Owner actions still open: mark sign_up as a key event in Google Analytics; approve directory listings; Hostinger
+sending block.
