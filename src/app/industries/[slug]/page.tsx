@@ -32,6 +32,7 @@ import {
 } from "@/components/seo/json-ld";
 import { TIER_ONE_COUNTRIES } from "@/lib/constants";
 import {
+  INDEXED_STATE_PAGES,
   SEO_REGIONS,
   TRADE_PAGES,
   buildMetadata,
@@ -47,6 +48,7 @@ import { getTradeHubContent } from "@/lib/trade-hub-content";
 import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 import { KeyFacts } from "@/components/marketing/keyword-page-parts";
 import { tradeHubUpdated } from "@/lib/page-dates";
+import { US_CITIES, usCityPath } from "@/lib/us-cities";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -425,16 +427,24 @@ export default async function TradePage({ params }: Params) {
           tone="tint"
           id="states"
           eyebrow="United States"
-          title={`${trade.name} contractor leads by state`}
-          description={`State-level market estimates, opening angles and FAQs for ${lower} contractors in every US state.`}
+          title={`${trade.name} contractor leads by city and state`}
+          description={`City guides and state pages to plan a search for ${lower} contractors.`}
         >
           <Reveal>
             <SubpageLinkGrid
               columns={5}
-              items={SEO_REGIONS.map((r) => ({
-                href: `/industries/${trade.slug}/${r.slug}`,
-                label: r.name,
-              }))}
+              items={[
+                // Only pages Google may index are linked here, so crawling goes to them.
+                ...SEO_REGIONS.filter((r) => INDEXED_STATE_PAGES.has(`${trade.slug}/${r.slug}`)).map((r) => ({
+                  href: `/industries/${trade.slug}/${r.slug}`,
+                  label: `${trade.name} in ${r.name}`,
+                })),
+                ...US_CITIES.filter((_, i) => i % 2 === 0).map((c) => ({
+                  href: usCityPath(c),
+                  label: `Contractors in ${c.name}`,
+                })),
+                { href: "/locations", label: "All states and cities" },
+              ]}
             />
           </Reveal>
         </SubpageSection>

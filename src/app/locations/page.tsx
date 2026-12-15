@@ -4,7 +4,7 @@ import { MarketingSiteShell, MarketingSubpageHero } from "@/components/marketing
 import { SubpageCtaBand, SubpageSection } from "@/components/marketing/marketing-subpage";
 import { JsonLd, breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd } from "@/components/seo/json-ld";
 import { LOCATION_STATES, getLocation } from "@/lib/locations";
-import { buildMetadata } from "@/lib/seo";
+import { INDEXED_STATE_PAGES, buildMetadata } from "@/lib/seo";
 import { getStateProfile } from "@/lib/state-profiles";
 import { US_CITIES, usCityPath } from "@/lib/us-cities";
 
@@ -196,7 +196,7 @@ export default function LocationsHub() {
                     {r.trades.map((t, i) => (
                       <span key={t.slug}>
                         {i > 0 && ", "}
-                        <Link href={`/industries/${t.slug}/${r.slug}`} className="hover:underline">
+                        <Link href={INDEXED_STATE_PAGES.has(`${t.slug}/${r.slug}`) ? `/industries/${t.slug}/${r.slug}` : `/industries/${t.slug}`} className="hover:underline">
                           {t.name}
                         </Link>
                       </span>
