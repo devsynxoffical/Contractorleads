@@ -5,15 +5,12 @@ import {
   HiOutlineArrowRight,
   HiOutlineBolt,
   HiOutlineChartBarSquare,
-  HiOutlineChatBubbleLeftRight,
   HiOutlineCheck,
-  HiOutlineCpuChip,
   HiOutlineEnvelope,
   HiOutlineFunnel,
   HiOutlineGlobeAmericas,
   HiOutlineMagnifyingGlass,
   HiOutlineMap,
-  HiOutlineMegaphone,
   HiOutlineRectangleStack,
   HiOutlineShieldCheck,
   HiOutlineSparkles,
@@ -43,9 +40,9 @@ import { INDUSTRIES, TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { TRADE_PAGES, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contractor Leads Features: Lead Finder, AI Scores, Outreach",
+  title: "Contractor Leads Features: Lead Finder, Owner Data, Export",
   description:
-    "Find contractor leads by trade and city with a B2B lead finder: owner names, verified emails, AI scores, outreach and CRM in one tool. 10 free leads.",
+    "Find contractor leads by trade and city with a B2B lead finder: owner names, checked emails, lead tiers and CSV or Excel export in one tool. 10 free leads.",
   path: "/features",
   keywords: [
     "contractor lead generation software",
@@ -54,7 +51,7 @@ export const metadata: Metadata = buildMetadata({
     "google maps scraper",
     "apollo alternative",
     "home service lead finder",
-    "cold outreach software for agencies",
+    "contractor email finder",
   ],
 });
 
@@ -108,11 +105,11 @@ const FEATURE_GROUPS: Array<{
     eyebrow: "Step 2: Qualify",
     heading: "Know who is worth a pitch before you open your mouth",
     intro:
-      "Scoring runs on the contractor's real digital footprint (their site, rankings and ad activity), so your first line already names a problem they recognise.",
+      "Each lead is sorted and checked before you see it, so you spend time on businesses you can reach instead of cleaning a list by hand.",
     features: [
       {
-        title: "AI lead scoring",
-        body: "Every lead gets website, PPC, SEO, and marketing-opportunity scores, so you dial the accounts with the biggest visible gap first.",
+        title: "Hot, Warm and Nurture tiers",
+        body: "Every lead is sorted Hot, Warm, or Nurture, so you can open the Hot list first and work down from there.",
         icon: HiOutlineSparkles,
       },
       {
@@ -121,9 +118,9 @@ const FEATURE_GROUPS: Array<{
         icon: HiOutlineUserCircle,
       },
       {
-        title: "Meta ads intel",
-        body: "Check Facebook Ads Library context before you pitch, so you know whether they already spend and what angle they are running.",
-        icon: HiOutlineMegaphone,
+        title: "Email ownership check",
+        body: "An email on another company's domain is dropped at search time. Owner details that do not match the business are held back instead of shown.",
+        icon: HiOutlineEnvelope,
       },
       {
         title: "Social presence filter",
@@ -136,55 +133,55 @@ const FEATURE_GROUPS: Array<{
         icon: HiOutlineShieldCheck,
       },
       {
-        title: "Qualification reports",
-        body: "Open any score to get a written breakdown of what is broken, why it matters commercially, and which service to lead with.",
+        title: "Business and owner kept apart",
+        body: "Each lead page lists business details and owner details in separate panels, with the company LinkedIn page next to the business email.",
         icon: HiOutlineChartBarSquare,
       },
     ],
   },
   {
-    eyebrow: "Step 3: Reach out",
-    heading: "Turn a scored lead into a booked call the same morning",
+    eyebrow: "Step 3: Check",
+    heading: "Check contacts before they reach your sending tool",
     intro:
-      "Outreach is generated per lead from that lead's own audit, so the copy references their actual site and their actual market instead of a generic template.",
+      "A bad address costs more than a missing one. These tools catch weak contacts before you export.",
     features: [
       {
-        title: "Outreach Studio",
-        body: "Generate cold email, SMS, follow-up sequences, and call scripts for a specific lead in one click, then save the winners to your library.",
+        title: "Email Verifier",
+        body: "Check one address or a whole list for syntax, disposable domains, MX records, and mailbox acceptance. Free for all users.",
+        icon: HiOutlineShieldCheck,
+      },
+      {
+        title: "Bulk Email Finder",
+        body: "Look up emails, owner names, phone numbers, and LinkedIn profiles for a batch of businesses in one run.",
         icon: HiOutlineEnvelope,
       },
       {
-        title: "Email and SMS sending",
-        body: "Send from your own SMTP mailbox so replies land where you already work, and add Twilio SMS with the Messaging add-on for text follow-up.",
-        icon: HiOutlineChatBubbleLeftRight,
-      },
-      {
-        title: "Morning Digest",
-        body: "Start the day with a short ranked list of the leads most worth contacting right now, each one ready to email without extra digging.",
+        title: "CSV and Excel export",
+        body: "Export any list on every plan, including the 10 free leads. Owner details that failed the match check are left out of the file.",
         icon: HiOutlineBolt,
       },
     ],
   },
   {
     eyebrow: "Step 4: Manage",
-    heading: "Keep the pipeline in one place and feed the tools you already pay for",
+    heading: "Keep your lists in one place and feed the tools you already pay for",
     intro:
-      "Contractor Leads does not ask you to abandon your CRM or your reporting stack. It fills them, and it answers questions about your own pipeline.",
+      "Contractor Leads does not ask you to abandon your CRM or your reporting stack. It fills them.",
     features: [
       {
-        title: "Pipeline CRM",
-        body: "Save leads, move stages, favourite hot accounts, and keep notes and call outcomes without paying for a second tool.",
+        title: "Saved leads and segments",
+        body: "Save the leads worth keeping and group them into segments by trade, city, or client, so each list is ready to export.",
         icon: HiOutlineRectangleStack,
       },
       {
         title: "Integrations",
-        body: "Push new leads and status changes to GoHighLevel, Zapier, Make, HubSpot, Slack, or any custom webhook, and export to CSV when someone wants a spreadsheet.",
+        body: "Push new leads to GoHighLevel, Zapier, Make, HubSpot, Slack, or any custom webhook, and export to CSV when someone wants a spreadsheet.",
         icon: HiOutlineArrowRight,
       },
       {
-        title: "Ask Contractor Leads",
-        body: "A growth assistant that already knows your agency, your ICP, and your goal from onboarding, so you skip re-explaining context every session.",
-        icon: HiOutlineCpuChip,
+        title: "Team seats",
+        body: "Add teammates on the Agency plan so the whole team searches and saves from one account and one credit balance.",
+        icon: HiOutlineUserCircle,
       },
     ],
   },
@@ -203,13 +200,13 @@ const WORKFLOW = [
   },
   {
     step: "03",
-    title: "Send the first touch",
-    body: "Generate email, SMS, or a call script from that lead's audit and send it from your own mailbox in the same session.",
+    title: "Check the contacts",
+    body: "Run the list through the free Email Verifier, and use the Bulk Email Finder to fill in emails for businesses you already have.",
   },
   {
     step: "04",
-    title: "Work the pipeline",
-    body: "Track replies and stages in the built-in CRM while webhooks mirror every change into your CRM of record.",
+    title: "Export and send",
+    body: "Save leads into segments, export to CSV or Excel, or push them to your CRM by webhook, then send from the email tool you already use.",
   },
 ];
 
@@ -226,13 +223,13 @@ const COMPARISON: Array<{ point: string; us: string; them: string }> = [
   },
   {
     point: "Prioritisation",
-    us: "AI scores for website, SEO, PPC, and overall marketing opportunity",
+    us: "Hot, Warm, and Nurture tiers on every lead",
     them: "An alphabetical spreadsheet with no signal about who needs you",
   },
   {
-    point: "Outreach",
-    us: "Per-lead email, SMS, and call scripts written from that lead's audit",
-    them: "One generic template you rewrite by hand for every prospect",
+    point: "Mismatched data",
+    us: "Emails on another company's domain are dropped; owner details that do not match are held back",
+    them: "Contacts for the wrong business mixed into the list with no warning",
   },
   {
     point: "Coverage",
@@ -260,15 +257,15 @@ const FEATURE_FAQ = [
   },
   {
     q: "Do I need my own OpenAI API key?",
-    a: "No. Scoring, qualification reports, outreach generation, and the Ask Contractor Leads assistant all run on our backend. There is nothing extra to configure or pay for separately.",
+    a: "No. Search, owner lookup, and lead sorting all run on our backend. There is nothing extra to configure or pay for separately.",
   },
   {
     q: "Can I push leads into my existing CRM?",
     a: "Yes. Contractor Leads delivers new leads and status changes to GoHighLevel, Zapier, Make, HubSpot, Slack, or any custom webhook endpoint, and you can export to CSV at any time.",
   },
   {
-    q: "Do I send outreach from Contractor Leads or from my own mailbox?",
-    a: "From your own mailbox. Connect your SMTP credentials so email arrives from your domain and replies land in the inbox you already monitor. SMS sending is available through Twilio with the Messaging add-on.",
+    q: "Does Contractor Leads send emails or texts for me?",
+    a: "No. Contractor Leads is a lead-finding tool. It finds contractors and their contact details, and you export the list to CSV or Excel or push it to your CRM, then send from the email tool you already use.",
   },
 ];
 
@@ -288,8 +285,8 @@ export default function FeaturesPage() {
       />
       <MarketingSubpageHero
         eyebrow="Features"
-        title="Contractor Leads features: find, score and pitch contractors"
-        description="Live business search, AI scoring, owner contacts, ad intel, and outreach in one workspace, for agencies selling into home-service trades across five Tier-1 markets."
+        title="Contractor Leads features: find, check and export contractor leads"
+        description="Live business search, owner contacts, email checks, and export in one workspace, for agencies selling into home-service trades across five Tier-1 markets."
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -331,7 +328,7 @@ export default function FeaturesPage() {
           <p className={`${SPEAKABLE_CLASS} mt-3 text-[15.5px] leading-relaxed text-slate-700`}>
             Contractor Leads finds home-service contractors for agencies and sales teams to pitch. It searches live
             Google data for 18 trades in the US, Canada, the UK, Australia and New Zealand, adds owner names and
-            verified emails, scores each business Hot, Warm or Nurture, and drafts the first email. The first 10 leads
+            checked emails, sorts each business Hot, Warm or Nurture, and exports the list to CSV or Excel. The first 10 leads
             are free.
           </p>
         </div>
@@ -524,7 +521,7 @@ export default function FeaturesPage() {
         align="center"
         eyebrow="Industries"
         title={`Every feature works across ${INDUSTRIES.length} home-service trades`}
-        description="Scoring weights and outreach angles adapt to the vertical you pitch. Open a trade to see how that market buys marketing."
+        description="Open a trade to see how that market buys marketing and what a lead list for it looks like."
       >
         <Reveal>
           <ul className="flex flex-wrap justify-center gap-2">

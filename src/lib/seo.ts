@@ -34,7 +34,7 @@ export const SEO = {
   defaultTitle: "Contractor Leads Database: Find Local Business Leads",
   titleTemplate: "%s | Contractor Leads",
   defaultDescription:
-    "Contractor leads database for agencies: find local business leads by trade and city, with owner names and verified emails. First 10 leads free.",
+    "Contractor leads database for agencies: find local business leads by trade and city, with owner names and checked emails. First 10 leads free.",
   keywords: [
     "lead generation for marketing agencies",
     "local business leads",

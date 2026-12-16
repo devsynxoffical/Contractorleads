@@ -218,7 +218,7 @@ export function MarketingFluidHero() {
         </h1>
 
         <p className="mkt-flow-sub mkt-flow-sub--deck mt-4" data-reveal="sub">
-          Live Google data, AI lead scores, owner names and outreach scripts for agencies that sell to roofers, HVAC, plumbers and 15 more trades.
+          Live Google data, owner names, checked emails and lead tiers for agencies that sell to roofers, HVAC, plumbers and 15 more trades.
         </p>
 
         <div className="mkt-flow-cta-row" data-reveal="cta">

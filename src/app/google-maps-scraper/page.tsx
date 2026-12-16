@@ -45,7 +45,7 @@ const SCRAPER_GUIDES = BLOG_POSTS.filter((p) =>
 export const metadata: Metadata = buildMetadata({
   title: "Google Maps Scraper: Find Contractor Leads With Emails",
   description:
-    "Find contractor leads with a Google Maps scraper for agencies: business data, owner names, verified emails, AI scores and Excel export. 10 free leads.",
+    "Find contractor leads with a Google Maps scraper for agencies: business data, owner names, checked emails, lead tiers and Excel export. 10 free leads.",
   path: "/google-maps-scraper",
   keywords: [
     "google maps scraper",
@@ -97,7 +97,7 @@ export default function GoogleMapsScraperPage() {
         data={serviceJsonLd({
           name: "Google Maps scraper for contractor leads",
           description:
-            "Google business data for home-service contractors with owner names, verified emails, AI scores and Excel export.",
+            "Google business data for home-service contractors with owner names, checked emails, lead tiers and Excel export.",
           path: "/google-maps-scraper",
           serviceType: "Google Maps lead scraping and enrichment",
         })}

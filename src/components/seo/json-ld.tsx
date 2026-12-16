@@ -34,7 +34,7 @@ export const SCHEMA_IDS = {
 };
 
 const COMPANY_DESCRIPTION =
-  "Contractor Leads is B2B lead-finding software: marketing agencies, media buyers and sales teams use it to find contractor leads (roofers, HVAC, plumbers and 15 more trades) from live Google data, with owner names, verified emails, AI scores and outreach. It does not sell homeowner leads.";
+  "Contractor Leads is B2B lead-finding software: marketing agencies, media buyers and sales teams use it to find contractor leads (roofers, HVAC, plumbers and 15 more trades) from live Google data, with owner names, checked emails and lead tiers. It does not sell homeowner leads.";
 
 const ADDRESS = {
   "@type": "PostalAddress",
@@ -109,7 +109,6 @@ export function organizationJsonLd() {
       "Contractor lead generation",
       "Home-service marketing",
       "Google Maps lead generation",
-      "Cold email outreach",
       "Email deliverability",
       "Local Services Ads",
     ],
@@ -159,13 +158,11 @@ export function softwareApplicationJsonLd() {
     },
     featureList: [
       "Lead Finder (live Google Places search)",
-      "AI lead scoring (Hot, Warm, Nurture)",
+      "Lead tiers (Hot, Warm, Nurture)",
       "Owner enrichment",
       "Email verification",
-      "Meta Ads Intel",
-      "Outreach Studio (cold email, SMS, call scripts)",
-      "Mailbox warmup with SPF, DKIM, DMARC and MX checks",
-      "Pipeline CRM",
+      "Bulk Email Finder",
+      "Saved leads and segments",
       "Lead Map",
       "CSV and Excel export",
       "Integrations: GoHighLevel, Zapier, Make, HubSpot, Slack, webhooks",

@@ -24,7 +24,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "What is Contractor Leads?",
-        a: "Contractor Leads is prospecting software for marketing agencies, media buyers and sales teams that sell services to home-service contractors. Contractor Leads finds contractors from live Google data, scores each one on website, SEO, PPC and marketing gaps, adds the owner's name and Meta ad status, and writes the first outreach email.",
+        a: "Contractor Leads is prospecting software for marketing agencies, media buyers and sales teams that sell services to home-service contractors. Contractor Leads finds contractors from live Google data, sorts each one Hot, Warm or Nurture, adds the owner's name and contact details where they can be found, and exports the list to CSV or Excel.",
       },
       {
         q: "Who is Contractor Leads for?",
@@ -86,23 +86,19 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "outreach",
-    title: "Email, SMS and outreach",
+    title: "Emails and email checking",
     items: [
       {
         q: "Does Contractor Leads send emails for me?",
-        a: "Contractor Leads sends outreach from the user's own mailbox, such as Gmail, Outlook or any SMTP account, so replies land in the inbox the user already checks. Email and SMS sending require the Messaging add-on at $15.50 a month, which unlocks one-to-one email, bulk email, sequences, campaigns and Twilio SMS.",
-      },
-      {
-        q: "Do replies thread correctly in Gmail?",
-        a: "Yes. Contractor Leads sets the In-Reply-To and References headers and keeps the original subject on replies and follow-ups, so a sequence shows as one conversation in Gmail or Outlook rather than separate emails.",
+        a: "No. Contractor Leads is a lead-finding tool and does not send email or SMS. It finds contractors and their contact details, and the user exports the list to CSV or Excel, or pushes it to a CRM, then sends from the email tool they already use.",
       },
       {
         q: "Does Contractor Leads verify email addresses?",
         a: "Yes. The Email Verifier checks syntax, disposable domains, typos, MX records and mailbox acceptance, and marks each address as valid, risky or invalid. Catch-all domains are reported as risky rather than valid, and only addresses marked valid count as verified in segments.",
       },
       {
-        q: "What does Outreach Studio generate?",
-        a: "Outreach Studio writes a cold email, an SMS and a call script for a specific lead using that lead's own audit, so the first sentence names the real gap, such as a slow site or no Local Services Ads. Winners can be saved to the Scripts library and reused.",
+        q: "How does Contractor Leads check that an email belongs to the business?",
+        a: "At search time, an email is kept when it is on the business's own website domain or was published on the business's own website. An address on another company's domain is dropped. Owner details that do not match the business are held back instead of shown.",
       },
     ],
   },
@@ -116,7 +112,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "Does Contractor Leads have an API?",
-        a: "Yes. API and MCP access are included on Growth and above, with rate limits that rise by plan. Agency and Enterprise also include team seats, client reports and SSO options.",
+        a: "Yes. API and MCP access are included on Growth and above, with rate limits that rise by plan. Agency and Enterprise also include team seats and SSO options.",
       },
     ],
   },

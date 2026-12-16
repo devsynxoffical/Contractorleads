@@ -71,7 +71,7 @@ export const ALTERNATIVES: Alternative[] = [
     website: "outscraper.com",
     titleTag: "Outscraper Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "Looking for an Outscraper alternative? Compare its Google Maps export with Contractor Leads' live data, verified owner names, AI lead scores and outreach.",
+      "Looking for an Outscraper alternative? Compare its Google Maps export with Contractor Leads' live data, owner names, checked emails and lead tiers.",
     h1: "The Outscraper alternative for agencies that sell to contractors",
     intro:
       "Outscraper is a cloud scraping service that exports Google Maps, reviews and other public data into spreadsheets, priced by usage. It is a capable data tool. Contractor Leads solves a narrower problem: giving agencies and sales teams a ranked, enriched list of home-service contractors with the owner's name, a marketing-gap score, ad status and the first email already drafted.",
@@ -568,7 +568,7 @@ export const ALTERNATIVES: Alternative[] = [
     website: "hunter.io",
     titleTag: "Hunter.io Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "A Hunter.io alternative for agencies selling to contractors: find local businesses by trade and city, then get owner names, AI lead scores and outreach.",
+      "A Hunter.io alternative for agencies selling to contractors: find local businesses by trade and city, then get owner names and checked emails.",
     h1: "The Hunter.io alternative that finds local contractors, not just email addresses",
     intro:
       "Hunter is an email finder and verifier: give it a company domain, or a person's name and domain, and it returns professional email addresses with a confidence score. It works best when you already know which companies you want. Most contractors have no domain-based email pattern to find, and many use Gmail or Outlook addresses that Hunter does not search. Contractor Leads starts earlier: it finds every contractor in a trade and market from live Google data, scores the marketing gap, and surfaces the owner and the contact details published by the business.",
