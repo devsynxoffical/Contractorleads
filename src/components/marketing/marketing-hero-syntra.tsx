@@ -344,7 +344,7 @@ export function MarketingHeroSyntra() {
               {HEADLINE_WORDS.map((w, i) => (
                 <span
                   key={w}
-                  className="hero-rise inline-block"
+                  className="hero-rise"
                   style={{ animationDelay: `${0.05 + i * 0.05}s` }}
                 >
                   {w}&nbsp;
@@ -353,7 +353,7 @@ export function MarketingHeroSyntra() {
               {HEADLINE_ACCENT.map((w, i) => (
                 <span
                   key={w}
-                  className="hero-rise inline-block bg-gradient-to-r from-pink-300 via-fuchsia-300 to-violet-300 bg-clip-text text-transparent"
+                  className="hero-rise bg-gradient-to-r from-pink-300 via-fuchsia-300 to-violet-300 bg-clip-text text-transparent"
                   style={{ animationDelay: `${0.05 + (HEADLINE_WORDS.length + i) * 0.05}s` }}
                 >
                   {w}&nbsp;
@@ -368,7 +368,7 @@ export function MarketingHeroSyntra() {
               style={{ animationDelay: "0.3s" }}
             >
               Contractor and local business lead lists for agencies: live Google data, owner names,
-              verified emails and AI scores for roofers, HVAC, plumbers and {INDUSTRIES.length - 3} more trades.
+              checked emails and AI scores for roofers, HVAC, plumbers and {INDUSTRIES.length - 3} more trades.
             </p>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
