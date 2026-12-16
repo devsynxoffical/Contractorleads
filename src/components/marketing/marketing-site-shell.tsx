@@ -7,6 +7,7 @@ import { MarketingScrollProgress } from "./marketing-motion";
 import { MarketingMobileNav } from "./marketing-mobile-nav";
 import { MarketingAuthActions } from "./marketing-auth-actions";
 import { MarketingSiteFooter } from "./marketing-site-footer";
+import { FloatingContactButtons } from "./floating-contact-buttons";
 import { formatUpdatedLabel } from "@/lib/page-dates";
 
 const NAV = [
@@ -58,6 +59,7 @@ export function MarketingSiteShell({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
       <MarketingSiteFooter />
+      <FloatingContactButtons />
     </div>
   );
 }

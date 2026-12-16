@@ -69,6 +69,7 @@ import {
 } from "./marketing-motion";
 import { FooterLivePurchases } from "./footer-live-purchases";
 import { MarketingSiteFooter } from "./marketing-site-footer";
+import { FloatingContactButtons } from "./floating-contact-buttons";
 import { MarketingMobileNav } from "./marketing-mobile-nav";
 import { MarketingHeroSyntra } from "./marketing-hero-syntra";
 import { MarketingComparison } from "./marketing-comparison";
@@ -1233,6 +1234,7 @@ export function MarketingPage({
       <MarketingEmailOptIn />
       <FooterLivePurchases floating />
       <MarketingSiteFooter />
+      <FloatingContactButtons />
       <StickyCta />
       <MarketingTrialModals />
     </div>
