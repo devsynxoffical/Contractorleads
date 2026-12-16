@@ -295,6 +295,7 @@ const MOST_SEARCHED: Array<{ href: string; label: string }> = [
   { href: "/email-lists/electrical", label: "Electrical contractor email list" },
   { href: "/contractor-email-finder", label: "Contractor email finder" },
   { href: "/tools", label: "Free cold email tools" },
+  { href: "/apollo-alternative", label: "Apollo alternative" },
   { href: "/contractor-lead-generation-software", label: "Lead generation software" },
   { href: "/google-maps-scraper", label: "Google Maps scraper" },
   { href: "/blog/best-contractor-lead-generation-companies", label: "Best contractor lead generation companies" },
