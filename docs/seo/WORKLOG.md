@@ -576,3 +576,38 @@ Changed:
 - The noindexed pages still exist and are still reachable from /locations/{state}.
 
 Expected effect: Googlebot spends fewer visits on pages it may not index. This is a likely contributor, not a proven cause.
+
+## 16 Dec 2026 - Daily run 2: stop advertising retired tools, fix "verified" wording
+
+Numbers (16 Nov to 13 Dec, Search Console): 3,098 impressions, 3 clicks, average position about 89. Baseline on
+15 Dec was about 3,000 impressions, 3 clicks, position about 90. No real change yet, which is expected one day after
+the first batch.
+
+Index check (10 URLs): / and /alternatives indexed. /pricing, /email-lists/roofing, /email-lists/hvac,
+/apollo-alternative, /google-maps-scraper are still "Discovered, currently not indexed". /locations and /faq moved
+from "URL is unknown to Google" to "Discovered, currently not indexed". /contractor-email-finder is still unknown.
+Google's last homepage crawl was 5 Dec, so it has not yet seen the 15 Dec changes.
+
+Why this batch: the features page, the FAQ and several descriptions still sold email and SMS sending, Outreach
+Studio, the $15.50 Messaging add-on, Meta ads intel, the pipeline CRM and the AI assistant. All of those were retired
+from the product. A buyer who signs up for them finds they are gone, and the same text is in the FAQ schema that AI
+assistants read.
+
+Changed:
+- /features: title "... Lead Finder, AI Scores, Outreach" -> "... Lead Finder, Owner Data, Export". Description, hero,
+  short answer, steps, comparison table and FAQ rewritten to the product as it is: search, Hot/Warm/Nurture tiers, owner
+  lookup, email ownership check, Email Verifier, Bulk Email Finder, CSV and Excel export, segments, integrations, team
+  seats. "Step 3: Reach out" became "Step 3: Check".
+- /faq: title "... Email and Affiliates" -> "... Exports and Affiliates". "Does Contractor Leads send emails for me?"
+  now answers no. Removed the Gmail threading and Outreach Studio questions; added how email ownership is checked.
+  Removed the Messaging add-on price and "client reports".
+- Descriptions, "verified emails" -> "checked emails" and retired claims removed: homepage, /google-maps-scraper,
+  /contractor-lead-generation-software, /contractor-email-finder (title too: "... Find Owner Emails, Verified" ->
+  "... Find Owner Emails by Trade"), /alternatives/hunter-alternative, /alternatives/outscraper-alternative.
+- Homepage hero line and the site-wide organization description no longer mention outreach scripts.
+- Site-wide product schema: removed Meta Ads Intel, Outreach Studio, mailbox warmup and Pipeline CRM from the feature
+  list; added Bulk Email Finder and saved leads and segments.
+
+Not done, for later runs: body copy on the homepage and the other alternatives pages (PhantomBuster, UpLead, Prospeo)
+still mentions outreach; /sms-marketing-for-contractors and /contractor-crm describe retired tools and need an owner
+decision (rewrite or redirect); /locations state descriptions still say "verified emails".

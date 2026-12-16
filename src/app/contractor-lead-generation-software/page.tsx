@@ -42,7 +42,7 @@ const PATH = "/contractor-lead-generation-software";
 const UPDATED = pageUpdated(PATH);
 
 const DESCRIPTION =
-  "Find contractors to pitch from live Google data, with owner names, verified emails and gap scores. Plans from $19.99 for 750 leads. 10 leads free.";
+  "Find contractors to pitch from live Google data, with owner names, checked emails and lead tiers. Plans from $19.99 for 750 leads. 10 leads free.";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contractor Lead Generation Software for B2B Prospecting",

@@ -31,9 +31,9 @@ const GROUP_GUIDES: Record<string, string[]> = {
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contractor Leads FAQ: Pricing, Data, Email and Affiliates",
+  title: "Contractor Leads FAQ: Pricing, Data, Exports and Affiliates",
   description:
-    "Answers about Contractor Leads, the B2B tool to find contractor leads: data sources, credits, pricing, email and SMS sending, integrations, affiliates.",
+    "Answers about Contractor Leads, the B2B tool to find contractor leads: data sources, credits, pricing, email checks, exports, integrations, affiliates.",
   path: "/faq",
   keywords: [
     "contractor leads faq",
