@@ -621,3 +621,31 @@ decision (rewrite or redirect); /locations state descriptions still say "verifie
 - Conclusion: bottleneck is domain authority (near-zero backlinks) + Google rationing index budget. Fixed by links + time + Request Indexing, not code.
 - Actions taken: submitted 10 money-page URLs to IndexNow (Bing/Yandex). Wrote SEO-OVERHAUL-REPORT-2026-12-17.md (full deliverable: data, keyword->URL map, competitor framing, backlink plan ref, 90-day roadmap, KPIs, owner action list).
 - No code change this session (none would move rankings; on-page already done). CLS fix shipped prior day remains live.
+
+## 17 Dec 2026 - Comparison pages: retired outreach claims removed
+
+Reason: all nine /alternatives pages still promoted features that are retired (Outreach Studio, generated cold email, SMS and call scripts, "first email already drafted"). That is an accuracy defect on buyer-intent pages. No new pages, no title changes.
+
+Pages: outscraper, apify-google-maps-scraper, phantombuster, zoominfo, lusha, d7-lead-finder, uplead, hunter and prospeo alternative.
+
+What changed on every page:
+- Comparison table: the "Outreach generation" row is removed.
+- "Where it falls short" points and switch steps no longer refer to outreach drafts or Outreach Studio. They now refer to the marketing audit, owner names, contact details, CRM push and CSV export.
+
+Meta descriptions, before and after:
+- Apify: "...get live contractor data with owner names, AI scores and outreach." to "...get live contractor data with owner names, checked emails and AI scores." (148)
+- PhantomBuster: "...live Google data, verified owner names, AI lead scores and outreach scripts." to "...live Google data, owner names, checked emails and AI lead scores, no LinkedIn needed." (151)
+- Lusha: "...then get owner names, marketing scores and outreach." to "...then get owner names, checked emails and marketing scores." (154)
+- D7 Lead Finder: "Contractor Leads adds AI gap scores, verified owner names, Meta ad status and outreach to local contractor data." to "Contractor Leads adds AI gap scores, owner names, checked emails and Meta ad status for local contractors." (145)
+- UpLead: "...owner names, AI lead scores and outreach. 10 free leads." to "...owner names, checked emails and AI lead scores. 10 free leads." (155)
+- Prospeo: "...then get owner names, AI lead scores and outreach." to "...then get owner names, checked emails and AI scores." (152)
+
+H1, before and after:
+- Prospeo: "The Prospeo alternative built for finding and pitching local contractors" to "The Prospeo alternative built for finding local contractors"
+
+Checked: one H1, title 60 or fewer, description 120 to 155, self canonical and no overflow at 390px and 1280px on all nine pages.
+
+Not done, for later runs:
+- /locations state text and the trade hubs still say "verified emails". Hold until the owner confirms the paid data providers are live, because that decides the wording.
+- The comparison pages still list "Meta ad status per business". Confirm with the owner whether that feature is still offered.
+- /sms-marketing-for-contractors and /contractor-crm still describe retired tools (owner decision: rewrite or redirect).
