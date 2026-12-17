@@ -79,6 +79,18 @@ export const SEO = {
 } as const;
 
 /** Profiles included in JSON-LD sameAs (non-empty only). */
+/**
+ * The company that owns Contractor Leads, and its Google Business Profile.
+ * The profile belongs to the parent company (it is named "Vaishali Media Productions LLC"),
+ * so it sits on the parent, never in the brand's own sameAs. The same block can be reused
+ * on the other sites the company owns so they all point at one profile.
+ */
+export const PARENT_COMPANY = {
+  name: "Vaishali Media Productions LLC",
+  alternateName: "VMPL",
+  googleBusinessProfile: "https://share.google/mzNtE3dN27B7hNJGo",
+} as const;
+
 export function seoSameAs(): string[] {
   return [
     SEO.social.linkedin,

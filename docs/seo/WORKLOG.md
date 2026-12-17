@@ -649,3 +649,11 @@ Not done, for later runs:
 - /locations state text and the trade hubs still say "verified emails". Hold until the owner confirms the paid data providers are live, because that decides the wording.
 - The comparison pages still list "Meta ad status per business". Confirm with the owner whether that feature is still offered.
 - /sms-marketing-for-contractors and /contractor-crm still describe retired tools (owner decision: rewrite or redirect).
+
+## 17 Dec 2026 - Parent company and Google Business Profile (owner request)
+
+- The Google Business Profile the owner supplied is named "Vaishali Media Productions LLC" (confirmed by opening the link). It is the parent company's profile, not a Contractor Leads profile.
+- Organization schema: added `parentOrganization` (Vaishali Media Productions LLC, alternate name VMPL, New Delhi, IN) with the profile link in its `sameAs`. The profile is not in Contractor Leads' own `sameAs`.
+- Footer, registered office block: added a visible link "Vaishali Media Productions LLC on Google" so the schema matches visible content.
+- The parent block lives in one constant (`PARENT_COMPANY` in the SEO module) so it can be copied to the owner's other sites.
+- Open point for the owner: the site shows the registered office in Sheridan, WY, while the profile is in Rajouri Garden, New Delhi. Both are shown as they are; nothing was changed.

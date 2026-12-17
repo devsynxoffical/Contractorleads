@@ -1,4 +1,4 @@
-import { absoluteUrl, MARKETING_FAQ, SEO, seoBaseUrl, seoSameAs } from "@/lib/seo";
+import { absoluteUrl, MARKETING_FAQ, PARENT_COMPANY, SEO, seoBaseUrl, seoSameAs } from "@/lib/seo";
 import { EMAIL_BRAND } from "@/lib/email-brand";
 
 /**
@@ -44,6 +44,19 @@ const ADDRESS = {
   postalCode: "82801",
   addressCountry: "US",
 };
+
+const parentOrganization = () => ({
+  "@type": "Organization",
+  name: PARENT_COMPANY.name,
+  alternateName: PARENT_COMPANY.alternateName,
+  sameAs: [PARENT_COMPANY.googleBusinessProfile],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "New Delhi",
+    addressRegion: "Delhi",
+    addressCountry: "IN",
+  },
+});
 
 /** Markets the product covers (as stated on the site). */
 const AREA_SERVED = ["US", "CA", "GB", "AU", "NZ"].map((code) => ({ "@type": "Country", name: code }));
@@ -113,6 +126,7 @@ export function organizationJsonLd() {
       "Local Services Ads",
     ],
     founder: { "@id": SCHEMA_IDS.founder(), "@type": "Person", name: "Vaishali Kapoor" },
+    parentOrganization: parentOrganization(),
   };
 }
 

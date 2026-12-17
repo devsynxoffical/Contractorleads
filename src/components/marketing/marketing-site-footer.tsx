@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { HiOutlineArrowRight, HiOutlineChevronRight } from "react-icons/hi2";
 import { EMAIL_BRAND } from "@/lib/email-brand";
-import { SEO } from "@/lib/seo";
+import { PARENT_COMPANY, SEO } from "@/lib/seo";
 import { subscribeMarketingEmail } from "@/lib/client/marketing-track";
 
 const NAV_PRIMARY: Array<[string, string]> = [
@@ -271,6 +271,15 @@ export function MarketingSiteFooter() {
                 <br />
                 {EMAIL_BRAND.address}
               </p>
+              <a
+                href={PARENT_COMPANY.googleBusinessProfile}
+                target="_blank"
+                rel="noopener"
+                className="mt-2 inline-block font-semibold text-slate-800 underline-offset-2 hover:text-fuchsia-700 hover:underline"
+              >
+                Vaishali Media Productions LLC on Google
+              </a>
+              <br />
               <a
                 href={`mailto:${EMAIL_BRAND.contactEmail}`}
                 className="mt-3 inline-block break-all font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-tight text-slate-900 hover:text-fuchsia-700"
