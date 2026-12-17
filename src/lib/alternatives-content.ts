@@ -47,11 +47,6 @@ const SHARED_ROWS_TAIL: AlternativeRow[] = [
     us: "Checked against the Meta Ads Library on every lead",
   },
   {
-    point: "Outreach generation",
-    them: "Not offered or generic templates",
-    us: "Cold email, SMS and call scripts written from that lead's audit",
-  },
-  {
     point: "Trades and markets",
     them: "Any category you can query",
     us: "18 home-service trades across the US, Canada, UK, Australia and New Zealand",
@@ -74,7 +69,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Looking for an Outscraper alternative? Compare its Google Maps export with Contractor Leads' live data, owner names, checked emails and lead tiers.",
     h1: "The Outscraper alternative for agencies that sell to contractors",
     intro:
-      "Outscraper is a cloud scraping service that exports Google Maps, reviews and other public data into spreadsheets, priced by usage. It is a capable data tool. Contractor Leads solves a narrower problem: giving agencies and sales teams a ranked, enriched list of home-service contractors with the owner's name, a marketing-gap score, ad status and the first email already drafted.",
+      "Outscraper is a cloud scraping service that exports Google Maps, reviews and other public data into spreadsheets, priced by usage. It is a capable data tool. Contractor Leads solves a narrower problem: giving agencies and sales teams a ranked, enriched list of home-service contractors with the owner's name, a marketing-gap score and ad status on every row.",
     keywords: [
       "outscraper alternative",
       "outscraper alternatives",
@@ -90,7 +85,7 @@ export const ALTERNATIVES: Alternative[] = [
     gaps: [
       "No owner or decision-maker name, so every row still needs a manual lookup",
       "No scoring: an alphabetical export does not tell a rep who to call first",
-      "No ad intelligence or outreach, so the research and writing work stays with your team",
+      "No ad intelligence or marketing audit, so the research work stays with your team",
       "Scraping the Maps interface sits in a grey area with Google's terms; check them for your use",
     ],
     rows: [
@@ -117,7 +112,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Export your last Outscraper run for one trade and city",
       "Run the same trade and city in Contractor Leads Lead Finder",
       "Count rows with an owner name, a score and ad status in each file",
-      "Push the Hot tier to your CRM and start outreach from Outreach Studio",
+      "Push the Hot tier to your CRM or export it to CSV",
     ],
     faqs: [
       {
@@ -130,7 +125,7 @@ export const ALTERNATIVES: Alternative[] = [
       },
       {
         q: "Which is cheaper?",
-        a: "For a large raw export, a usage-priced scraper is often cheaper per row. For a list you intend to call, Contractor Leads is usually cheaper per usable lead because the owner lookup, audit and first draft are included.",
+        a: "For a large raw export, a usage-priced scraper is often cheaper per row. For a list you intend to call, Contractor Leads is usually cheaper per usable lead because the owner lookup and the marketing audit are included.",
       },
     ],
     relatedIndustries: ["roofing", "hvac", "plumbing"],
@@ -142,10 +137,10 @@ export const ALTERNATIVES: Alternative[] = [
     website: "apify.com",
     titleTag: "Apify Alternative for Google Maps Contractor Leads (2026)",
     metaDescription:
-      "An Apify Google Maps Scraper alternative for agencies: skip actor setup and get live contractor data with owner names, AI scores and outreach.",
+      "An Apify Google Maps Scraper alternative for agencies: skip actor setup and get live contractor data with owner names, checked emails and AI scores.",
     h1: "The Apify Google Maps Scraper alternative with owner names and scores",
     intro:
-      "Apify is a developer platform where you run 'actors', including several Google Maps scrapers, and pay for compute and results. It is flexible and powerful if you are comfortable configuring runs and handling output. Contractor Leads is the no-setup route for agencies: pick a trade and a city, and get scored contractor leads with owner names and a drafted first email.",
+      "Apify is a developer platform where you run 'actors', including several Google Maps scrapers, and pay for compute and results. It is flexible and powerful if you are comfortable configuring runs and handling output. Contractor Leads is the no-setup route for agencies: pick a trade and a city, and get scored contractor leads with owner names and checked emails.",
     keywords: [
       "apify google maps scraper alternative",
       "apify alternative",
@@ -160,7 +155,7 @@ export const ALTERNATIVES: Alternative[] = [
     ],
     gaps: [
       "Setup time: choosing an actor, configuring inputs and parsing results before the first lead",
-      "No owner enrichment, scoring, ad intelligence or outreach in the raw output",
+      "No owner enrichment, scoring or ad intelligence in the raw output",
       "Costs scale with compute and result volume, which is hard to predict for a sales team",
       "Terms-of-service exposure sits with you as the operator of the actor",
     ],
@@ -201,7 +196,7 @@ export const ALTERNATIVES: Alternative[] = [
       },
       {
         q: "Which is faster to a first call?",
-        a: "Contractor Leads, because the owner name, the gap and the first email are on the lead card. With a scraper the research work begins after the export.",
+        a: "Contractor Leads, because the owner name, the contact details and the marketing gap are on the lead card. With a scraper the research work begins after the export.",
       },
     ],
     relatedIndustries: ["roofing", "hvac", "general-contractors"],
@@ -213,7 +208,7 @@ export const ALTERNATIVES: Alternative[] = [
     website: "phantombuster.com",
     titleTag: "PhantomBuster Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "A PhantomBuster alternative for agencies prospecting contractors: live Google data, verified owner names, AI lead scores and outreach scripts.",
+      "A PhantomBuster alternative for agencies prospecting contractors: live Google data, owner names, checked emails and AI lead scores, no LinkedIn needed.",
     h1: "The PhantomBuster alternative built for contractor prospecting",
     intro:
       "PhantomBuster runs automations called 'Phantoms' that extract and act on data from LinkedIn, Google Maps, Instagram and other platforms. It is strong for social-led prospecting of people with active profiles. Most contractors are owner-operators who live on Google Maps and their own website rather than LinkedIn, which is the gap Contractor Leads is built around.",
@@ -233,7 +228,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Contractors are thin on LinkedIn, so social automations miss most of the market",
       "Google Maps extraction returns listing fields only, with no owner name or scoring",
       "Platform automation carries account risk on the networks it touches",
-      "No audit-based outreach; messages are templates you write",
+      "No marketing audit of the business, so you still research each one by hand",
     ],
     rows: [
       {
@@ -249,7 +244,7 @@ export const ALTERNATIVES: Alternative[] = [
       {
         point: "Account risk",
         them: "Automation on third-party networks can trigger restrictions",
-        us: "No social automation; sending is from your own mailbox",
+        us: "No social automation; you contact leads from your own accounts",
       },
       ...SHARED_ROWS_TAIL,
     ],
@@ -264,7 +259,7 @@ export const ALTERNATIVES: Alternative[] = [
     faqs: [
       {
         q: "Does Contractor Leads automate LinkedIn?",
-        a: "No. It finds and scores contractors from live Google data and helps you email, text or call them from your own accounts. Social presence is a filter and a signal, not an automation target.",
+        a: "No. It finds and scores contractors from live Google data and gives you the contact details to reach them from your own accounts. Social presence is a filter and a signal, not an automation target.",
       },
       {
         q: "Can I still see which contractors have LinkedIn profiles?",
@@ -304,7 +299,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Thin coverage of small owner-operated contractors",
       "Annual seat pricing is out of reach for most agencies prospecting local trades",
       "No marketing-gap scoring, review signals or Meta ad status for a local business",
-      "No outreach written from a specific contractor's digital footprint",
+      "No audit of a specific contractor's website, SEO and ads",
     ],
     rows: [
       {
@@ -355,7 +350,7 @@ export const ALTERNATIVES: Alternative[] = [
     website: "lusha.com",
     titleTag: "Lusha Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "A Lusha alternative for agencies selling to contractors: find businesses from live Google data, then get owner names, marketing scores and outreach.",
+      "A Lusha alternative for agencies selling to contractors: find businesses from live Google data, then get owner names, checked emails and marketing scores.",
     h1: "The Lusha alternative that finds the contractor, not just the contact",
     intro:
       "Lusha is a contact enrichment tool: you find a person on LinkedIn or a company site and Lusha supplies the phone or email, sold in monthly credits. It is useful once you know who you are looking for. Contractor Leads starts a step earlier for home services, finding every contractor in a trade and area, scoring the marketing gap, and only then surfacing the owner.",
@@ -375,7 +370,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Does not build the list; you still need to find the contractors",
       "Relies on professional profiles that most contractors do not maintain",
       "No scoring, reputation signals or ad intelligence",
-      "No outreach generation",
+      "No marketing audit of the business",
     ],
     rows: [
       {
@@ -400,7 +395,7 @@ export const ALTERNATIVES: Alternative[] = [
     switchSteps: [
       "Pick one trade and metro you enrich today",
       "Run it in Contractor Leads and note owner-name coverage",
-      "Compare the first-touch quality using Outreach Studio drafts",
+      "Compare how much you know about each business before the first call",
       "Use Lusha only where a contractor's owner is missing and has a professional profile",
     ],
     faqs: [
@@ -414,7 +409,7 @@ export const ALTERNATIVES: Alternative[] = [
       },
       {
         q: "Which is better for cold calling contractors?",
-        a: "Contractor Leads, because the call script is generated from the business's own audit and the owner's name is on the card.",
+        a: "Contractor Leads, because the owner's name and the business's marketing gaps are on the lead card before you dial.",
       },
     ],
     relatedIndustries: ["plumbing", "electrical", "painting"],
@@ -426,10 +421,10 @@ export const ALTERNATIVES: Alternative[] = [
     website: "d7leadfinder.com",
     titleTag: "D7 Lead Finder Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "Comparing D7 Lead Finder alternatives? Contractor Leads adds AI gap scores, verified owner names, Meta ad status and outreach to local contractor data.",
+      "Comparing D7 Lead Finder alternatives? Contractor Leads adds AI gap scores, owner names, checked emails and Meta ad status for local contractors.",
     h1: "The D7 Lead Finder alternative for agencies that sell to contractors",
     intro:
-      "D7 Lead Finder is a popular tool for agencies that want local business lists by keyword and city, with basic website and social checks. It is close in spirit to Contractor Leads. The difference is depth: Contractor Leads specialises in home-service trades, pulls live Google data, scores each business on four marketing dimensions, finds the owner from the business website, checks Meta ads and writes the outreach.",
+      "D7 Lead Finder is a popular tool for agencies that want local business lists by keyword and city, with basic website and social checks. It is close in spirit to Contractor Leads. The difference is depth: Contractor Leads specialises in home-service trades, pulls live Google data, scores each business on four marketing dimensions, finds the owner from the business website and checks Meta ads.",
     keywords: [
       "d7 lead finder alternative",
       "d7 lead finder alternatives",
@@ -446,7 +441,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Generic across categories, so trade-specific signals and angles are missing",
       "Owner or decision-maker names are not the focus",
       "No AI scoring that ranks who to call first by marketing gap",
-      "No audit-based outreach or Meta ad intelligence",
+      "No marketing audit or Meta ad intelligence",
     ],
     rows: [
       {
@@ -472,12 +467,12 @@ export const ALTERNATIVES: Alternative[] = [
       "Run the same trade and city in both tools",
       "Compare owner-name coverage and the depth of website analysis",
       "Sort Contractor Leads results by the score that matches your service",
-      "Push the Hot tier to your CRM and send the first Outreach Studio email",
+      "Push the Hot tier to your CRM or export it to CSV",
     ],
     faqs: [
       {
         q: "How is Contractor Leads different from D7 Lead Finder?",
-        a: "Contractor Leads is specialised for home-service trades and goes deeper on each lead: four marketing scores, owner enrichment, Meta ad status and generated outreach. D7 is broader across categories with lighter checks.",
+        a: "Contractor Leads is specialised for home-service trades and goes deeper on each lead: four marketing scores, owner enrichment and Meta ad status. D7 is broader across categories with lighter checks.",
       },
       {
         q: "Does Contractor Leads cover non-contractor businesses?",
@@ -497,7 +492,7 @@ export const ALTERNATIVES: Alternative[] = [
     website: "uplead.com",
     titleTag: "UpLead Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "An UpLead alternative for agencies prospecting roofers, HVAC and plumbers: live Google data, owner names, AI lead scores and outreach. 10 free leads.",
+      "An UpLead alternative for agencies prospecting roofers, HVAC and plumbers: live Google data, owner names, checked emails and AI lead scores. 10 free leads.",
     h1: "The UpLead alternative for agencies prospecting local contractors",
     intro:
       "UpLead is a B2B database with verified work emails, technographics and intent data, sold in monthly credits. It performs well for companies with employees online. Owner-run contractors rarely appear with the depth a database needs, so agencies selling to them are better served by a tool that starts from Google business data and the contractor's own website.",
@@ -517,7 +512,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Coverage of small local contractors is thin",
       "No reputation, website or ad signals for a local business",
       "No scoring tied to the services an agency sells",
-      "No outreach written from a specific business's audit",
+      "No audit of a specific business's website, SEO and ads",
     ],
     rows: [
       {
@@ -588,7 +583,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Does not build the list; you need the companies or domains first",
       "Searches professional domains, so many contractors' Gmail or Outlook addresses are out of scope",
       "No local business data such as ratings, reviews, trade or service area",
-      "No marketing-gap scoring or outreach written from the business's own audit",
+      "No marketing-gap scoring or audit of the business",
     ],
     rows: [
       {
@@ -609,7 +604,7 @@ export const ALTERNATIVES: Alternative[] = [
       {
         point: "Email verification",
         them: "Built-in verifier",
-        us: "Built-in verification before export and sending",
+        us: "Built-in verification before export",
       },
       ...SHARED_ROWS_TAIL,
     ],
@@ -618,7 +613,7 @@ export const ALTERNATIVES: Alternative[] = [
     switchSteps: [
       "Pick one trade and city you prospect today",
       "Run it in Contractor Leads and note how many owners and contacts you get",
-      "Compare reply rates using Outreach Studio drafts built from each lead's audit",
+      "Compare how many rows you can act on without more research",
       "Keep Hunter for B2B companies outside home services if you still need it",
     ],
     faqs: [
@@ -645,10 +640,10 @@ export const ALTERNATIVES: Alternative[] = [
     website: "prospeo.io",
     titleTag: "Prospeo Alternative to Find Contractor Leads (2026)",
     metaDescription:
-      "A Prospeo alternative for agencies prospecting contractors: find local businesses by trade and city, then get owner names, AI lead scores and outreach.",
-    h1: "The Prospeo alternative built for finding and pitching local contractors",
+      "A Prospeo alternative for agencies prospecting contractors: find local businesses by trade and city, then get owner names, checked emails and AI scores.",
+    h1: "The Prospeo alternative built for finding local contractors",
     intro:
-      "Prospeo finds work emails and mobile numbers for people you already know, from a name and company, a domain, or a profile URL, and sells lookups in monthly credits. It suits B2B teams enriching known contacts. Contractor Leads is built for agencies selling to home-service businesses: it discovers every contractor in a trade and area from live Google data, scores how much marketing help each one needs, and gives you the owner and an outreach draft for that specific business.",
+      "Prospeo finds work emails and mobile numbers for people you already know, from a name and company, a domain, or a profile URL, and sells lookups in monthly credits. It suits B2B teams enriching known contacts. Contractor Leads is built for agencies selling to home-service businesses: it discovers every contractor in a trade and area from live Google data, scores how much marketing help each one needs, and gives you the owner and the contact details published by that business.",
     keywords: [
       "prospeo alternative",
       "prospeo alternatives",
@@ -665,7 +660,7 @@ export const ALTERNATIVES: Alternative[] = [
       "Does not discover local businesses by trade and city",
       "Relies on professional profiles and domains that many contractors do not have",
       "No local signals such as ratings, reviews and service area",
-      "No marketing-gap scoring or business-specific outreach",
+      "No marketing-gap scoring or audit of the business",
     ],
     rows: [
       {
@@ -690,13 +685,13 @@ export const ALTERNATIVES: Alternative[] = [
     switchSteps: [
       "Pick one trade and metro you prospect today",
       "Run it in Contractor Leads and compare owner and contact coverage",
-      "Send Outreach Studio drafts to a test batch and compare replies",
+      "Contact a test batch from each list and compare replies",
       "Keep Prospeo for enriching B2B contacts outside home services if needed",
     ],
     faqs: [
       {
         q: "What is the difference between Prospeo and Contractor Leads?",
-        a: "Prospeo enriches people you have already found with emails and phone numbers. Contractor Leads finds the local contractors for you, scores their marketing gaps and gives you the owner and outreach for each business.",
+        a: "Prospeo enriches people you have already found with emails and phone numbers. Contractor Leads finds the local contractors for you, scores their marketing gaps and gives you the owner and contact details for each business.",
       },
       {
         q: "Is Contractor Leads cheaper than Prospeo for contractor prospecting?",
