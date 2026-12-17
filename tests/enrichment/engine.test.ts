@@ -5,6 +5,7 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { prisma } from "@/lib/prisma";
 import { claimDueRows, processRow, type ProcessDeps } from "@/lib/enrichment/engine";
+import { isPayingWorkspace, scheduleAutoEnrichment } from "@/lib/enrichment/auto";
 import { cancelEnrichmentJob, createEnrichmentJob, getJobView, jobToCsv } from "@/lib/enrichment/jobs";
 import type { EnrichmentSettings } from "@/lib/enrichment/registry";
 import type { EnrichmentTarget, ProviderId } from "@/lib/enrichment/types";
@@ -310,5 +311,105 @@ d("enrichment engine", () => {
     expect(view!.rows!.every((r) => r.status === "cancelled")).toBe(true);
     const csv = jobToCsv(view!);
     expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
+  });
+
+  it("personal address from a finder: rejected by default, accepted when the setting is on", async () => {
+    const route: Route = (url) =>
+      url.includes("findymail") ? { status: 200, body: { contact: { email: "john.smith.roofs@gmail.com" } } } : null;
+    const order = { work_email: ["findymail"] as ProviderId[], owner: [] };
+
+    const off = await user();
+    const jobOff = await createEnrichmentJob({ userId: off.id, targets: ["work_email"], preset: { revealMobile: false }, budgetCredits: 10, feePerRow: 1, rows: [ROW] });
+    const [rowOff] = await rowsOf(jobOff.id);
+    expect((await processRow(rowOff.id, deps(vendors(route).impl, order))).status).toBe("not_found");
+
+    const on = await user();
+    const jobOn = await createEnrichmentJob({ userId: on.id, targets: ["work_email"], preset: { revealMobile: false }, budgetCredits: 10, feePerRow: 1, rows: [ROW] });
+    const [rowOn] = await rowsOf(jobOn.id);
+    const d2 = deps(vendors(route).impl, order);
+    d2.settings = { ...d2.settings!, acceptPersonalEmails: true };
+    expect((await processRow(rowOn.id, d2)).status).toBe("succeeded");
+    const res = JSON.parse((await prisma.enrichmentRow.findUnique({ where: { id: rowOn.id } }))!.resultJson!);
+    expect(res.work_email.value).toBe("john.smith.roofs@gmail.com");
+    expect(res.work_email.personal).toBe(true);
+  });
+
+  it("personal address that fails verification is never accepted", async () => {
+    const u = await user();
+    const v = vendors((url) => (url.includes("findymail") ? { status: 200, body: { contact: { email: "john.smith.roofs@gmail.com" } } } : null));
+    const job = await createEnrichmentJob({ userId: u.id, targets: ["work_email"], preset: { revealMobile: false }, budgetCredits: 10, feePerRow: 1, rows: [ROW] });
+    const [row] = await rowsOf(job.id);
+    const d2 = deps(v.impl, { work_email: ["findymail"], owner: [] }, async () => ({ status: "invalid", source: "test_verifier" }));
+    d2.settings = { ...d2.settings!, acceptPersonalEmails: true };
+    expect((await processRow(row.id, d2)).status).toBe("not_found");
+    expect((await prisma.user.findUnique({ where: { id: u.id } }))!.creditsRemaining).toBe(100);
+  });
+
+  it("Apollo: asks for personal emails only when allowed, and a work email wins", async () => {
+    const bodies: Array<Record<string, unknown>> = [];
+    const person = { id: "p1", name: "John Smith", email: null, personal_emails: ["johnsmith@gmail.com"] };
+    const route: Route = (url, body) => {
+      if (!url.includes("apollo.io")) return null;
+      bodies.push(body as Record<string, unknown>);
+      return { status: 200, body: { person } };
+    };
+    const u = await user();
+    const mk = async () => {
+      const job = await createEnrichmentJob({ userId: u.id, targets: ["work_email"], preset: { revealMobile: false }, budgetCredits: 10, feePerRow: 1, rows: [ROW] });
+      return (await rowsOf(job.id))[0];
+    };
+    const base = deps(vendors(route).impl, { work_email: ["apollo"], owner: [] });
+    base.keys = { ...KEYS, apolloApiKey: "k-apollo" };
+
+    const r1 = await mk();
+    expect((await processRow(r1.id, base)).status).toBe("not_found");
+    expect(bodies[0].reveal_personal_emails).toBeUndefined();
+
+    const r2 = await mk();
+    const allowed = { ...base, settings: { ...base.settings!, acceptPersonalEmails: true } };
+    expect((await processRow(r2.id, allowed)).status).toBe("succeeded");
+    expect(bodies[1].reveal_personal_emails).toBe(true);
+    const res = JSON.parse((await prisma.enrichmentRow.findUnique({ where: { id: r2.id } }))!.resultJson!);
+    expect(res.work_email).toMatchObject({ value: "johnsmith@gmail.com", personal: true, verifiedBy: "test_verifier" });
+
+    (person as { email: string | null }).email = "john@acmeroofing.com";
+    const r3 = await mk();
+    await processRow(r3.id, allowed);
+    const res3 = JSON.parse((await prisma.enrichmentRow.findUnique({ where: { id: r3.id } }))!.resultJson!);
+    expect(res3.work_email.value).toBe("john@acmeroofing.com");
+    expect(res3.work_email.personal).toBeUndefined();
+  });
+
+  it("automatic lookup: only paying workspaces, one job per search, no customer charge", async () => {
+    const prev = process.env.HUNTER_API_KEY;
+    process.env.HUNTER_API_KEY = "k-hunter";
+    try {
+      const lead = { id: "lead-auto-1", businessName: "Acme Roofing", website: "acmeroofing.com", ownerName: "John Smith" };
+      const free = await user();
+      expect(isPayingWorkspace({ id: free.id, subscriptionStatus: "trialing" })).toBe(false);
+      expect(await scheduleAutoEnrichment({ id: free.id, subscriptionStatus: "trialing" }, "s-free", [lead])).toBeNull();
+
+      const paid = await user(50);
+      const who = { id: paid.id, subscriptionStatus: "active" };
+      expect(await scheduleAutoEnrichment(who, "s-paid", [])).toBeNull();
+      const jobId = await scheduleAutoEnrichment(who, "s-paid", [lead]);
+      expect(jobId).toBeTruthy();
+      expect(await scheduleAutoEnrichment(who, "s-paid", [lead])).toBe(jobId);
+
+      const job = await prisma.enrichmentJob.findUnique({ where: { id: jobId! } });
+      expect(job).toMatchObject({ feePerRow: 0, budgetCredits: 0, source: "leads", totalRows: 1 });
+      expect(JSON.parse(job!.targetsJson)).toContain("work_email");
+
+      const [row] = await rowsOf(jobId!);
+      const v = vendors((url) => (url.includes("hunter.io") ? { status: 200, body: { data: { email: "john@acmeroofing.com", score: 95, verification: { status: "valid" } } } } : null));
+      expect((await processRow(row.id, deps(v.impl, { work_email: ["hunter"], owner: [], mobile: [] }))).status).not.toBe("budget_exceeded");
+      const res = JSON.parse((await prisma.enrichmentRow.findUnique({ where: { id: row.id } }))!.resultJson!);
+      expect(res.work_email.value).toBe("john@acmeroofing.com");
+      expect((await prisma.user.findUnique({ where: { id: paid.id } }))!.creditsRemaining).toBe(50);
+      expect(await prisma.enrichmentCharge.count({ where: { jobId: jobId! } })).toBe(0);
+    } finally {
+      if (prev === undefined) delete process.env.HUNTER_API_KEY;
+      else process.env.HUNTER_API_KEY = prev;
+    }
   });
 });

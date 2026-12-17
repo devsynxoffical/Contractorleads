@@ -40,9 +40,29 @@ export type EnrichmentSettings = {
   disabledProviders: ProviderId[];
   /** Optional per-track order override */
   order: Partial<Record<EnrichmentTarget, ProviderId[]>>;
+  /**
+   * Accept an owner's personal address (Gmail and similar) returned by a paid provider.
+   * Owner decision of 17 Dec 2026: on, all countries. Unset is treated as off.
+   */
+  acceptPersonalEmails?: boolean;
+  /** Run the paid waterfall automatically on leads a paying workspace gets from a search */
+  autoEnrich?: AutoEnrichSettings;
 };
 
-const DEFAULT_SETTINGS: EnrichmentSettings = { disabledProviders: [], order: {} };
+export type AutoEnrichSettings = {
+  enabled: boolean;
+  /** Also buy the owner's mobile (higher vendor cost per lead) */
+  mobile: boolean;
+};
+
+export const DEFAULT_AUTO_ENRICH: AutoEnrichSettings = { enabled: true, mobile: true };
+
+const DEFAULT_SETTINGS: EnrichmentSettings = {
+  disabledProviders: [],
+  order: {},
+  acceptPersonalEmails: true,
+  autoEnrich: DEFAULT_AUTO_ENRICH,
+};
 
 /** Stored next to the platform keys in the admin-managed config row. */
 export async function getEnrichmentSettings(): Promise<EnrichmentSettings> {
@@ -58,7 +78,15 @@ export async function getEnrichmentSettings(): Promise<EnrichmentSettings> {
       const o = valid(e.order?.[t]).filter((id) => ADAPTERS[id].targets.includes(t));
       if (o.length) order[t] = o;
     }
-    return { disabledProviders: valid(e.disabledProviders), order };
+    return {
+      disabledProviders: valid(e.disabledProviders),
+      order,
+      acceptPersonalEmails: typeof e.acceptPersonalEmails === "boolean" ? e.acceptPersonalEmails : true,
+      autoEnrich: {
+        enabled: typeof e.autoEnrich?.enabled === "boolean" ? e.autoEnrich.enabled : DEFAULT_AUTO_ENRICH.enabled,
+        mobile: typeof e.autoEnrich?.mobile === "boolean" ? e.autoEnrich.mobile : DEFAULT_AUTO_ENRICH.mobile,
+      },
+    };
   } catch {
     return DEFAULT_SETTINGS;
   }

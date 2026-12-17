@@ -611,3 +611,13 @@ Changed:
 Not done, for later runs: body copy on the homepage and the other alternatives pages (PhantomBuster, UpLead, Prospeo)
 still mentions outreach; /sms-marketing-for-contractors and /contractor-crm describe retired tools and need an owner
 decision (rewrite or redirect); /locations state descriptions still say "verified emails".
+
+## 17 Dec 2026 - Full SEO investigation with live data
+- Pulled live GSC (28d): ~3,200 impressions, 2 clicks, homepage absorbs 3,137 at avg position 89.9. All demand queries (contractor lead generation 420 imp, contractor leads 245, lead generation for contractors 234) sit at position 77-99, zero clicks. Striking-distance band (pos 5-20) is empty.
+- Live index inspection: /contractor-list indexed; /pricing, /contractor-lead-generation-software, /apollo-alternative, /email-lists/roofing, /locations/texas/houston = Discovered-not-indexed; /contractor-email-finder = unknown to Google; /industries/roofing/texas = Crawled-not-indexed (last crawl 2 Aug).
+- GA4: 0 key events in 28 days across all channels (no conversion tracking).
+- Sitemap: 187 URLs across 8 children. Not bloated; no pruning needed.
+- Verified on-page/technical/schema/internal-linking/sitemap are already complete and correct. Homepage links to all money pages (30-link cluster); /pricing linked from 39 files yet not indexed -> proves internal linking is not the blocker.
+- Conclusion: bottleneck is domain authority (near-zero backlinks) + Google rationing index budget. Fixed by links + time + Request Indexing, not code.
+- Actions taken: submitted 10 money-page URLs to IndexNow (Bing/Yandex). Wrote SEO-OVERHAUL-REPORT-2026-12-17.md (full deliverable: data, keyword->URL map, competitor framing, backlink plan ref, 90-day roadmap, KPIs, owner action list).
+- No code change this session (none would move rankings; on-page already done). CLS fix shipped prior day remains live.
