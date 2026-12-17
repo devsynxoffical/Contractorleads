@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { overlayWorkspaceContacts } from "@/lib/enrichment/workspace-contacts";
 import { leadsToCsv, leadsToExcel, type ExportLead } from "@/lib/services/export";
 import { logActivity } from "@/lib/credits";
 import {
@@ -38,7 +39,7 @@ function filterLeadsByEmailOption<
   });
 }
 
-async function loadUserLeads(userId: string, scope: Scope) {
+async function loadUserLeadsRaw(userId: string, scope: Scope) {
   if (scope === "saved") {
     const saved = await prisma.savedLead.findMany({
       where: { userId },
@@ -65,6 +66,11 @@ async function loadUserLeads(userId: string, scope: Scope) {
     orderBy: { createdAt: "desc" },
     take: 5000,
   });
+}
+
+/** Leads with the contacts this workspace's paid lookups found laid over the shared record. */
+async function loadUserLeads(userId: string, scope: Scope) {
+  return overlayWorkspaceContacts(userId, await loadUserLeadsRaw(userId, scope));
 }
 
 function exportResponse(

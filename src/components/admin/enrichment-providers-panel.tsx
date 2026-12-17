@@ -18,7 +18,12 @@ type Provider = {
   version: string;
 };
 
-type Settings = { disabledProviders: string[]; order: Partial<Record<Target, string[]>> };
+type Settings = {
+  disabledProviders: string[];
+  order: Partial<Record<Target, string[]>>;
+  acceptPersonalEmails?: boolean;
+  autoEnrich?: { enabled: boolean; mobile: boolean };
+};
 
 const TARGETS: Array<{ id: Target; label: string }> = [
   { id: "owner", label: "Owner / decision-maker" },
@@ -101,6 +106,9 @@ export function EnrichmentProvidersPanel() {
     }
   }
 
+  const auto = settings.autoEnrich ?? { enabled: true, mobile: true };
+  const personal = settings.acceptPersonalEmails ?? true;
+
   function resetOrder() {
     setSettings((s) => ({ ...s, order: {} }));
   }
@@ -166,6 +174,56 @@ export function EnrichmentProvidersPanel() {
             })}
           </tbody>
         </table>
+      </div>
+
+      <div className="mt-5 rounded-xl border border-border/70 p-3">
+        <p className="text-[12px] font-semibold text-ink">Automatic lookup and personal data</p>
+        <div className="mt-2 space-y-2 text-[13px] text-ink">
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-[var(--brand-600,#4f46e5)]"
+              checked={auto.enabled}
+              onChange={() => setSettings((s) => ({ ...s, autoEnrich: { ...auto, enabled: !auto.enabled } }))}
+            />
+            <span>
+              Run the paid waterfall automatically after each search for workspaces with an active subscription.
+              <span className="block text-[12px] text-ink-muted">
+                No extra customer credits are charged. Every lookup spends your vendor credits.
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-[var(--brand-600,#4f46e5)]"
+              checked={auto.mobile}
+              disabled={!auto.enabled}
+              onChange={() => setSettings((s) => ({ ...s, autoEnrich: { ...auto, mobile: !auto.mobile } }))}
+            />
+            <span>
+              Include the owner mobile in the automatic lookup.
+              <span className="block text-[12px] text-ink-muted">
+                Mobile reveals cost more vendor credits per lead than emails. Switch this off to control spend.
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-[var(--brand-600,#4f46e5)]"
+              checked={personal}
+              onChange={() => setSettings((s) => ({ ...s, acceptPersonalEmails: !personal }))}
+            />
+            <span>
+              Accept owner personal emails (Gmail and similar) from paid providers, all countries.
+              <span className="block text-[12px] text-ink-muted">
+                A personal address is only kept when it passes verification. Rules on contacting personal
+                addresses are stricter in the UK, Canada, Australia and New Zealand.
+              </span>
+            </span>
+          </label>
+        </div>
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">

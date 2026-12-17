@@ -60,6 +60,8 @@ export type FoundEmail = {
   /** True when the provider reports the domain accepts all addresses */
   catchAll: boolean;
   sourceUrl: string | null;
+  /** True when the provider returned this as the person's personal address, not a work address */
+  personal?: boolean;
 };
 
 export type FoundPhone = {
@@ -129,6 +131,8 @@ export type AdapterContext = {
   apiKey: string;
   /** Opt-in controls: only reveal paid extras when the job asked for them */
   revealMobile: boolean;
+  /** Ask providers that support it for the owner's personal email (admin setting) */
+  revealPersonalEmail?: boolean;
   fetchImpl?: typeof fetch;
 };
 
@@ -168,6 +172,8 @@ export type AcceptedField = {
   verifiedBy?: string | null;
   sourceUrl?: string | null;
   evidence?: string | null;
+  /** Emails only: a personal address (free-mail or the provider's personal-email field) */
+  personal?: boolean;
   /** true when this value already existed on the input (not newly found) */
   preExisting: boolean;
 };

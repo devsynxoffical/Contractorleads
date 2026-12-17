@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { resolvePlatformKey } from "@/lib/platform-keys";
 import { plausiblePersonName } from "@/lib/services/owner-discovery";
 import { cleanDomain, splitFullName } from "@/lib/services/sme-intelligence";
-import { evaluateEmail, normalizePhone } from "./acceptance";
+import { evaluateEmail, isPersonalAddress, normalizePhone } from "./acceptance";
 import { ADAPTERS, getEnrichmentSettings, orderFor, type EnrichmentSettings } from "./registry";
 import type {
   AcceptedField,
@@ -267,6 +267,7 @@ export async function processRow(rowId: string, deps: ProcessDeps = {}): Promise
   const targets = JSON.parse(job.targetsJson) as EnrichmentTarget[];
   const preset = JSON.parse(job.presetJson) as JobPreset;
   const settings = deps.settings ?? (await getEnrichmentSettings());
+  const allowPersonal = settings.acceptPersonalEmails === true;
 
   const persist = async (patch: Partial<{ status: string; nextRunAt: Date; lastError: string | null; charged: number }> = {}) => {
     await prisma.enrichmentRow.update({
@@ -374,7 +375,12 @@ export async function processRow(rowId: string, deps: ProcessDeps = {}): Promise
       // Reuse an existing attempt (retry, restart or re-claimed row) instead of paying again.
       const prior = await prisma.providerAttempt.findUnique({ where: { attemptKey } });
       let outcome: AdapterOutcome | null = null;
-      const ctx = { apiKey, revealMobile: preset.revealMobile, fetchImpl: deps.fetchImpl };
+      const ctx = {
+        apiKey,
+        revealMobile: preset.revealMobile,
+        revealPersonalEmail: allowPersonal,
+        fetchImpl: deps.fetchImpl,
+      };
 
       if (prior && ATTEMPT_TERMINAL.has(prior.status)) {
         outcome = prior.resultJson ? (JSON.parse(prior.resultJson) as StoredOutcome) : null;
@@ -454,13 +460,13 @@ export async function processRow(rowId: string, deps: ProcessDeps = {}): Promise
       if (!prior || !ATTEMPT_TERMINAL.has(prior.status)) await recordAttempt(base, outcome, "succeeded");
       const fields = outcome.fields;
       harvestExtras(result, fields);
-      await applyFound(target, providerId, fields, { input, result, userId, deps, evidence: fields.matchEvidence ?? null });
+      await applyFound(target, providerId, fields, { input, result, userId, deps, allowPersonal, evidence: fields.matchEvidence ?? null });
       if (target === "owner" && result.owner?.value) {
         input = withOwner(input, result.owner.value, result.ownerTitle);
       }
       // An owner lookup can return the email in the same response: use it, no new call.
       if (target === "owner" && fields.email && targets.includes("work_email") && !result.work_email) {
-        await applyFound("work_email", providerId, { email: fields.email }, { input, result, userId, deps, evidence: fields.matchEvidence ?? null });
+        await applyFound("work_email", providerId, { email: fields.email }, { input, result, userId, deps, allowPersonal, evidence: fields.matchEvidence ?? null });
       }
       await persist();
     }
@@ -489,7 +495,7 @@ async function applyFound(
   target: EnrichmentTarget,
   providerId: ProviderId,
   fields: FoundFields,
-  c: { input: NormalizedInput; result: RowResult; userId: string; deps: ProcessDeps; evidence: string | null },
+  c: { input: NormalizedInput; result: RowResult; userId: string; deps: ProcessDeps; allowPersonal: boolean; evidence: string | null },
 ) {
   const { input, result } = c;
   if (target === "owner" && fields.ownerName && !result.owner) {
@@ -502,10 +508,13 @@ async function applyFound(
     const d = await evaluateEmail(fields.email, input, {
       userId: c.userId,
       fromBusinessWebsite: providerId === "website",
+      allowPersonal: c.allowPersonal,
       verify: c.deps.verify as never,
     });
+    const personal = providerId !== "website" && isPersonalAddress(fields.email) ? { personal: true } : {};
     if (d.decision === "accept") {
       result.work_email = accepted(d.value, providerId, {
+        ...personal,
         status: d.status,
         verifiedBy: d.verifiedBy,
         sourceUrl: fields.email.sourceUrl,
@@ -513,6 +522,7 @@ async function applyFound(
       });
     } else if (d.decision === "review" && !result.emailForReview) {
       result.emailForReview = accepted(d.value, providerId, {
+        ...personal,
         status: d.status,
         verifiedBy: d.verifiedBy,
         sourceUrl: fields.email.sourceUrl,

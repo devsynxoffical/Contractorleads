@@ -14,6 +14,7 @@ import {
 import { CREDIT_COSTS } from "@/lib/constants";
 import { freeLeadIds } from "@/lib/lead-quality";
 import { schedulePostSearchEnrichment } from "@/lib/services/post-search-verify";
+import { scheduleAutoEnrichment } from "@/lib/enrichment/auto";
 
 /** Large volume searches can run several minutes. */
 export const maxDuration = 300;
@@ -215,6 +216,12 @@ export async function POST(request: Request) {
 
           // Free owner search and mailbox checks run after the response; they never delay it.
           void schedulePostSearchEnrichment(result.leads);
+          // Paying workspaces: paid owner, email and mobile lookup on the leads they were billed for.
+          void scheduleAutoEnrichment(
+            user,
+            result.search.id,
+            result.leads.filter((l) => unlockedIds.has(l.id)),
+          );
 
           const freshCapacity = await getLeadGenerationCapacity(user.id);
           const redacted = result.leads.map((lead) => ({
@@ -396,6 +403,12 @@ export async function POST(request: Request) {
 
     // Free owner search and mailbox checks run after the response; they never delay it.
     void schedulePostSearchEnrichment(result.leads);
+    // Paying workspaces: paid owner, email and mobile lookup on the leads they were billed for.
+    void scheduleAutoEnrichment(
+      user,
+      result.search.id,
+      result.leads.filter((l) => unlockedIds.has(l.id)),
+    );
 
     const freshCapacity = await getLeadGenerationCapacity(user.id);
 

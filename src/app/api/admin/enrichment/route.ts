@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requirePermission } from "@/lib/auth";
 import {
   ADAPTERS,
+  DEFAULT_AUTO_ENRICH,
   DEFAULT_ORDER,
   getEnrichmentSettings,
   providerStatuses,
@@ -28,6 +29,11 @@ export async function PUT(request: Request) {
   const next: EnrichmentSettings = {
     disabledProviders: Array.isArray(body.disabledProviders) ? Array.from(new Set(body.disabledProviders.filter(isId))) : [],
     order: {},
+    acceptPersonalEmails: typeof body.acceptPersonalEmails === "boolean" ? body.acceptPersonalEmails : true,
+    autoEnrich: {
+      enabled: typeof body.autoEnrich?.enabled === "boolean" ? body.autoEnrich.enabled : DEFAULT_AUTO_ENRICH.enabled,
+      mobile: typeof body.autoEnrich?.mobile === "boolean" ? body.autoEnrich.mobile : DEFAULT_AUTO_ENRICH.mobile,
+    },
   };
   for (const t of ENRICHMENT_TARGETS) {
     const ids = body.order?.[t];

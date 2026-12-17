@@ -5,7 +5,9 @@ import type { EmailStatus, FoundEmail, NormalizedInput } from "./types";
 /**
  * Acceptance policy for candidate emails (blueprint p.5):
  * - The address must belong to the company (same registrable domain), except a free-mail
- *   address the business itself publishes on its website.
+ *   address the business itself publishes on its website, or, when the admin setting
+ *   "accept personal emails" is on, the owner's personal address from a paid provider that
+ *   matched the person. A personal address still has to pass verification.
  * - Role addresses (info@, office@ ...) stay separate from direct owner contacts.
  * - Valid = accept. Catch-all / unknown = keep for review and keep looking. Invalid = reject.
  * - A provider's own documented "verified" status is reused; otherwise the platform
@@ -91,7 +93,7 @@ async function verifyCached(userId: string, email: string): Promise<{ status: Em
 export async function evaluateEmail(
   candidate: FoundEmail,
   input: NormalizedInput,
-  opts: { userId: string; fromBusinessWebsite: boolean; verify?: typeof verifyCached },
+  opts: { userId: string; fromBusinessWebsite: boolean; allowPersonal?: boolean; verify?: typeof verifyCached },
 ): Promise<EmailDecision> {
   const value = candidate.value.trim().toLowerCase();
   const reject = (reason: string, status: EmailStatus = "invalid"): EmailDecision => ({
@@ -106,8 +108,11 @@ export async function evaluateEmail(
   const emailDomain = value.split("@")[1];
 
   // Identity: the address must belong to this company.
+  const personalOk = Boolean(opts.allowPersonal);
   if (FREE_EMAIL_PROVIDERS.has(emailDomain)) {
-    if (!opts.fromBusinessWebsite) return reject("personal free-mail address from a finder, not a work email");
+    if (!opts.fromBusinessWebsite && !personalOk) return reject("personal free-mail address from a finder, not a work email");
+  } else if (candidate.personal && personalOk) {
+    // The provider matched the person and labelled this as their personal address.
   } else if (input.domain && !sameCompanyDomain(emailDomain, input.domain)) {
     return reject(`address is at ${emailDomain}, not the company domain ${input.domain}`);
   }
@@ -128,6 +133,12 @@ export async function evaluateEmail(
   }
   if (status === "role") return { decision: "reject", status, verifiedBy: v.source, reason: "role address", value };
   return { decision: "reject", status: "invalid", verifiedBy: v.source, reason: "verifier says invalid", value };
+}
+
+/** True for an address that is personal rather than on the company's own domain. */
+export function isPersonalAddress(candidate: FoundEmail): boolean {
+  const domain = candidate.value.trim().toLowerCase().split("@")[1] ?? "";
+  return Boolean(candidate.personal) || FREE_EMAIL_PROVIDERS.has(domain);
 }
 
 /**

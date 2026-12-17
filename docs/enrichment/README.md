@@ -16,10 +16,27 @@ Phase 0 findings are in `PHASE-0-INVENTORY.md`.
    and evidence. Paid person data (owner, email, mobile) is also saved to `WorkspaceLeadContact` for the
    workspace that paid, never onto the shared `Lead` record.
 
+## Automatic lookup after a search (`src/lib/enrichment/auto.ts`)
+
+- Owner decision, 17 Dec 2026. After a Lead Finder search, the leads a workspace was billed for are queued
+  as one background job (owner, work email and, if switched on, owner mobile) on this same engine.
+- Only workspaces with an active subscription (and staff accounts). Free and trial workspaces keep the
+  free sources.
+- The job has no customer fee and no customer budget: nothing extra is charged to the workspace. Vendor
+  credits are spent on every paid call.
+- Nothing is queued when the admin switch is off or when no paid provider has a key.
+- One job per search (idempotency key `auto:<searchId>`).
+- Switches: admin enrichment panel, "Automatic lookup and personal data".
+
 ## Acceptance (`src/lib/enrichment/acceptance.ts`)
 
-- The address must be on the company's domain. A free-mail address counts only when the business itself
+- The address must be on the company's domain. A free-mail address counts when the business itself
   publishes it on its website.
+- Personal emails (owner decision, 17 Dec 2026): when "Accept owner personal emails" is on in the admin
+  enrichment panel (default on, all countries), a personal address from a paid provider that matched the
+  person is also accepted, but only after it passes verification. It is stored with `personal: true`.
+  Apollo is then called with `reveal_personal_emails`; a work email always wins over a personal one.
+  Apollo does not reveal personal emails for people in GDPR regions.
 - Role addresses (info@, office@ ...) are never accepted as the owner's email.
 - Valid means accepted. Catch-all and unknown are kept as "email to review" and the track keeps looking.
   Invalid is rejected.
