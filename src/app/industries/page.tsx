@@ -15,6 +15,7 @@ import { JsonLd, breadcrumbJsonLd, collectionPageJsonLd } from "@/components/seo
 import { TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { SEO_REGIONS, TRADE_PAGES, buildMetadata } from "@/lib/seo";
 import { getTradeHubContent } from "@/lib/trade-hub-content";
+import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contractor Leads by Trade: Roofing, HVAC, Plumbing, Solar",
@@ -47,6 +48,7 @@ const compareRows = TRADE_PAGES.flatMap((t) => {
 });
 
 export default function TradesIndexPage() {
+  const tradeLists = EMAIL_LIST_TRADES.map((t) => ({ href: `/email-lists/${t.slug}`, label: `${t.name} email list` }));
   return (
     <MarketingSiteShell>
       <JsonLd
@@ -165,6 +167,21 @@ export default function TradesIndexPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </SubpageSection>
+
+      <SubpageSection tone="tint" eyebrow="By trade" title="Contractor email lists by trade">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {tradeLists.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className="group flex items-center justify-between rounded-2xl border border-violet-100 bg-white px-4 py-3.5 text-[14.5px] font-semibold text-slate-800 shadow-sm transition hover:border-fuchsia-300 hover:shadow-md"
+            >
+              {p.label}
+              <HiOutlineArrowRight className="h-4 w-4 text-fuchsia-600 transition group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          ))}
         </div>
       </SubpageSection>
 
