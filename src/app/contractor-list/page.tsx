@@ -22,13 +22,14 @@ import {
 import { PRIORITY_TRADE_SLUGS, SEO_REGIONS, TRADE_PAGES, buildMetadata } from "@/lib/seo";
 import { topCitiesForState } from "@/lib/state-profiles";
 import { pageUpdated } from "@/lib/page-dates";
+import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 
 const PATH = "/contractor-list";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contractor Directory and List: Free List of Contractors",
   description:
-    "Contractor directory for any US city. Search by trade, get phone, address, website status and verified emails. Your first contractor list is free.",
+    "Contractor directory for any US city. Search by trade, get phone, address, website status and checked emails. Your first contractor list is free.",
   path: PATH,
   keywords: [
     "contractor list",
@@ -99,6 +100,7 @@ export default function ContractorListPage() {
     code: r.code,
     cities: topCitiesForState(r.code).slice(0, 4),
   }));
+  const tradeLists = EMAIL_LIST_TRADES.map((t) => ({ href: `/email-lists/${t.slug}`, label: `${t.name} email list` }));
   const popular = (["texas", "florida", "california", "ohio", "georgia", "north-carolina"] as const).flatMap((s) =>
     PRIORITY_TRADE_SLUGS.slice(0, 3).map((t) => {
       const trade = TRADE_PAGES.find((x) => x.slug === t);
@@ -117,7 +119,7 @@ export default function ContractorListPage() {
           ]),
           webPageJsonLd({
             name: "Contractor directory and list builder",
-            description: "Build a list of contractors by trade and city with owner names, verified emails and AI lead scores.",
+            description: "Build a list of contractors by trade and city with owner names, checked emails and AI lead scores.",
             path: PATH,
             dateModified: pageUpdated(PATH),
             speakable: true,
@@ -130,7 +132,7 @@ export default function ContractorListPage() {
         eyebrow="Contractor directory and database"
         title="Contractor List and Directory for Any US City"
         updated={pageUpdated(PATH)}
-        description="Build a list of contractors: roofers, HVAC companies, plumbers and 15 more trades, with owner names, verified emails and a score for every marketing gap. Pick your market below; your first 10 leads are free."
+        description="Build a list of contractors: roofers, HVAC companies, plumbers and 15 more trades, with owner names, checked emails and a score for every marketing gap. Pick your market below; your first 10 leads are free."
       >
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-white/80">
           {["18 trades", "All 50 states", "Live Google data", "No credit card"].map((t) => (
@@ -244,6 +246,21 @@ export default function ContractorListPage() {
         </p>
       </SubpageSection>
 
+      <SubpageSection tone="light" eyebrow="By trade" title="Contractor email lists by trade">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {tradeLists.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className="group flex items-center justify-between rounded-2xl border border-violet-100 bg-white px-4 py-3.5 text-[14.5px] font-semibold text-slate-800 shadow-sm transition hover:border-fuchsia-300 hover:shadow-md"
+            >
+              {p.label}
+              <HiOutlineArrowRight className="h-4 w-4 text-fuchsia-600 transition group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          ))}
+        </div>
+      </SubpageSection>
+
       <SubpageSection tone="light" eyebrow="FAQ" title="Contractor lists: common questions">
         <dl className="mx-auto max-w-3xl divide-y divide-slate-100 rounded-3xl border border-slate-200 bg-white px-6">
           {FAQS.map((f) => (
@@ -257,7 +274,7 @@ export default function ContractorListPage() {
 
       <SubpageCtaBand
         title="Your first contractor list is free"
-        description="Pick a trade and a city, get owner names, verified emails and AI scores, and export in minutes."
+        description="Pick a trade and a city, get owner names, checked emails and AI scores, and export in minutes."
         primaryLabel="Build my free list"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

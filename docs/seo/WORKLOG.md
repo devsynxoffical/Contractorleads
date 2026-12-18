@@ -657,3 +657,15 @@ Not done, for later runs:
 - Footer, registered office block: added a visible link "Vaishali Media Productions LLC on Google" so the schema matches visible content.
 - The parent block lives in one constant (`PARENT_COMPANY` in the SEO module) so it can be copied to the owner's other sites.
 - Open point for the owner: the site shows the registered office in Sheridan, WY, while the profile is in Rajouri Garden, New Delhi. Both are shown as they are; nothing was changed.
+
+## 18 Dec 2026
+
+Pages: /contractor-list, /industries
+
+- Why: both hubs are indexed and rank well (contractor-list avg position 2.7, industries 5.8) but linked none of the per-trade email list pages. Several of those pages are still unknown to Google.
+- Change: added a "Contractor email lists by trade" section to both hubs linking all 13 trade email list pages.
+- Change: contractor-list copy now says "checked emails" in the meta description, schema description, hero and CTA.
+- Checks: one H1, titles 55 and 57 chars, descriptions 145 and 142 chars, self canonical, no overflow at 390px.
+- Owner decision: keep both addresses (Sheridan WY registered office, New Delhi parent). No change made.
+- GSC 28 days (18 Nov to 15 Dec): about 3,300 impressions, 3 clicks, homepage avg position about 90. Previous run: about 3,200 impressions, 2 clicks.
+- Not indexed yet: /pricing, /contractor-email-finder, /contractor-lead-generation-software (discovered, not indexed); /apollo-alternative, /email-lists/roofing (unknown to Google).
