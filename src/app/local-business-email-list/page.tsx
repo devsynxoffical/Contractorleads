@@ -22,13 +22,14 @@ import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/compon
 import { SEO_REGIONS, TRADE_PAGES, buildMetadata } from "@/lib/seo";
 import { topCitiesForState } from "@/lib/state-profiles";
 import { pageUpdated } from "@/lib/page-dates";
+import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 
 const PATH = "/local-business-email-list";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Local Business Email List: Verified B2B Emails by City",
+  title: "Local Business Email List: Checked B2B Emails by City",
   description:
-    "Build a local business email list by city and business type: home-service companies, agencies and e-commerce brands, with verified emails. 10 free.",
+    "Build a local business email list by city and business type: home-service companies, agencies and e-commerce brands, with checked emails. 10 free.",
   path: PATH,
   keywords: [
     "local business email list",
@@ -48,7 +49,7 @@ const STEPS = [
   },
   {
     icon: HiOutlineCheckBadge,
-    title: "Get owners and verified emails",
+    title: "Get owners and checked emails",
     text: "Each business gets its phone, website, Google rating, the owner where it can be matched, and an email labelled safe, catch-all, role-based or invalid.",
   },
   {
@@ -130,7 +131,7 @@ const FAQS = [
     a: "Yes. Besides the 18 home-service trades, Contractor Leads has search presets for marketing agencies (digital, SEO, advertising and web design agencies) and e-commerce brands (online stores and direct-to-consumer brands).",
   },
   {
-    q: "Are the emails verified?",
+    q: "Are the emails checked?",
     a: "Every email is labelled safe, catch-all, role-based or invalid before export. Safe addresses are the ones to send to first.",
   },
   {
@@ -151,6 +152,7 @@ export default function LocalBusinessEmailListPage() {
     code: r.code,
     cities: topCitiesForState(r.code).slice(0, 4),
   }));
+  const emailListLinks = EMAIL_LIST_TRADES.map((t) => ({ href: `/email-lists/${t.slug}`, label: `${t.name} email list` }));
   const tradeLinks = TRADE_PAGES.map((t) => ({ href: `/industries/${t.slug}`, label: t.name }));
 
   return (
@@ -163,7 +165,7 @@ export default function LocalBusinessEmailListPage() {
           ]),
           webPageJsonLd({
             name: "Local business email list builder",
-            description: "Build a local business email list by city and business type, with owner names and verified emails.",
+            description: "Build a local business email list by city and business type, with owner names and checked emails.",
             path: PATH,
             dateModified: pageUpdated(PATH),
             speakable: true,
@@ -176,9 +178,9 @@ export default function LocalBusinessEmailListPage() {
         eyebrow="Local business email list"
         title="A local business email list for any city"
         updated={pageUpdated(PATH)}
-        description="Home-service companies, marketing agencies and e-commerce brands, pulled live from Google with owner names and verified emails. Built for agencies doing B2B outreach."
+        description="Home-service companies, marketing agencies and e-commerce brands, pulled live from Google with owner names and checked emails. Built for agencies doing B2B outreach."
       >
-        <HeroChecks items={["20 business types", "US, CA, UK, AU, NZ", "Verified emails", "10 free leads"]} />
+        <HeroChecks items={["20 business types", "US, CA, UK, AU, NZ", "Checked emails", "10 free leads"]} />
       </MarketingSubpageHero>
 
       <section className="relative bg-gradient-to-b from-violet-50/70 via-white to-white py-12 sm:py-16">
@@ -235,13 +237,17 @@ export default function LocalBusinessEmailListPage() {
         </p>
       </SubpageSection>
 
+      <SubpageSection tone="tint" eyebrow="Email lists" title="Contractor email lists by trade">
+        <SubpageLinkGrid items={emailListLinks} columns={4} />
+      </SubpageSection>
+
       <SubpageSection tone="soft" eyebrow="FAQ" title="Local business email list: common questions">
         <FaqList faqs={FAQS} />
       </SubpageSection>
 
       <SubpageCtaBand
         title="Build your local business email list free"
-        description="Pick a business type and a city, get owners and verified emails, and export. Your first 10 leads are free."
+        description="Pick a business type and a city, get owners and checked emails, and export. Your first 10 leads are free."
         primaryLabel="Build my list free"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

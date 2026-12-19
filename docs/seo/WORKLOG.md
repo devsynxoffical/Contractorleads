@@ -669,3 +669,17 @@ Pages: /contractor-list, /industries
 - Owner decision: keep both addresses (Sheridan WY registered office, New Delhi parent). No change made.
 - GSC 28 days (18 Nov to 15 Dec): about 3,300 impressions, 3 clicks, homepage avg position about 90. Previous run: about 3,200 impressions, 2 clicks.
 - Not indexed yet: /pricing, /contractor-email-finder, /contractor-lead-generation-software (discovered, not indexed); /apollo-alternative, /email-lists/roofing (unknown to Google).
+
+## 19 Dec 2026
+
+Pages: /local-business-email-list, /features
+
+- Why: both pages are indexed (local-business-email-list avg position 46.5 for "email listings for businesses", features avg position 26) but linked none of the trade email list pages. Google still has /email-lists/roofing, /hvac and /plumbing as "Discovered, currently not indexed".
+- Change: /local-business-email-list gets a "Contractor email lists by trade" section linking all 13 trade email lists. /features gets an "Email lists by trade" row under the trades list.
+- Title, before and after: "Local Business Email List: Verified B2B Emails by City" to "Local Business Email List: Checked B2B Emails by City" (53).
+- Description, before and after: "...e-commerce brands, with verified emails. 10 free." to "...e-commerce brands, with checked emails. 10 free." (146).
+- Same wording fix in the hero, step card, FAQ question, schema description and CTA. "Verified" stays where it refers to owner names matched to a business.
+- Checks: one H1, titles 53 and 58, descriptions 146 and 155, self canonical, no overflow at 390px and 1280px.
+- Index status: /industries/roofing recrawled 18 Dec; /industries/hvac "Crawled, currently not indexed" (last crawl 2 Aug); /pricing and /alternatives/apollo-alternative "unknown to Google".
+- GSC 28 days (19 Nov to 16 Dec): about 3,300 impressions, 3 clicks, homepage avg position 90.2. Previous run: about 3,300, 3 clicks, about 90.
+- Noted, not acted on: /industries/roofing gets "commercial roofing leads" impressions at position 77. Those are contractors looking for jobs, not the buyer, so no change.
