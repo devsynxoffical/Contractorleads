@@ -38,6 +38,7 @@ import {
 } from "@/components/seo/json-ld";
 import { INDUSTRIES, TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { TRADE_PAGES, buildMetadata } from "@/lib/seo";
+import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contractor Leads Features: Lead Finder, Owner Data, Export",
@@ -532,6 +533,19 @@ export default function FeaturesPage() {
                   className="inline-flex rounded-full border border-violet-100 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-700 transition hover:border-fuchsia-300 hover:text-fuchsia-700"
                 >
                   {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[13.5px] font-semibold text-slate-700">Email lists by trade</p>
+          <ul className="mt-3 flex flex-wrap justify-center gap-2">
+            {EMAIL_LIST_TRADES.map((t) => (
+              <li key={t.slug}>
+                <Link
+                  href={`/email-lists/${t.slug}`}
+                  className="inline-flex rounded-full border border-violet-100 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-700 transition hover:border-fuchsia-300 hover:text-fuchsia-700"
+                >
+                  {t.name} email list
                 </Link>
               </li>
             ))}
