@@ -493,7 +493,7 @@ export default async function TradePage({ params }: Params) {
 
       <SubpageCtaBand
         title={`Start prospecting ${lower} contractors`}
-        description={`Pull a live, AI-scored ${lower} list with owner contacts and outreach scripts, in any market you sell into.`}
+        description={`Pull a live, AI-scored ${lower} list with owner contacts and checked emails, in any market you sell into.`}
         primaryLabel="Start free trial"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

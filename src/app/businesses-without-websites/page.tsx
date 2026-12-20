@@ -28,7 +28,7 @@ const PATH = "/businesses-without-websites";
 export const metadata: Metadata = buildMetadata({
   title: "Find Businesses Without Websites: Local Leads for Web Design",
   description:
-    "Find businesses without websites in any US city. Search by trade, see contact details and pitch web design in minutes. Your first list is free.",
+    "Find businesses without websites in any US city by trade, with owner names, phones and checked emails, then pitch web design. Your first list is free.",
   path: PATH,
   keywords: [
     "businesses without websites",
@@ -54,7 +54,7 @@ const STEPS = [
   {
     icon: HiOutlineChatBubbleLeftRight,
     title: "Export or save, then pitch",
-    text: "Export to CSV or save the leads to your pipeline, then send the owner a short pitch with a free homepage mockup. Use the owner's name, phone and verified email where available.",
+    text: "Export to CSV or save the leads in your workspace, then send the owner a short pitch with a free homepage mockup. Use the owner's name, phone and checked email where available.",
   },
 ];
 
@@ -111,7 +111,7 @@ const COMPARE = {
     ["Time for 100 businesses", "Hours of clicking", "Minutes"],
     ["No website flag", "You check each listing", "Marked on every lead"],
     ["Owner name", false, "Where it can be verified"],
-    ["Verified email", false, true],
+    ["Checked email", false, true],
     ["Score for weak websites", false, true],
     ["Export to CSV or CRM", false, true],
   ] as Array<[string, ...Array<boolean | string>]>,
@@ -121,6 +121,10 @@ const FAQS = [
   {
     q: "How do I find businesses without websites near me?",
     a: "Search your city and a trade in Contractor Leads, then look for the No website label on each result. You get a ready list of local prospects with phone numbers and addresses.",
+  },
+  {
+    q: "How do I find companies that need websites?",
+    a: "Start with businesses that have customers but no site: search a trade and city, keep the listings marked No website that have recent reviews, then add the ones with a low website score. Those are the companies most likely to pay for a new site.",
   },
   {
     q: "Is there a businesses without websites finder?",
@@ -164,7 +168,7 @@ export default function BusinessesWithoutWebsitesPage() {
           ]),
           webPageJsonLd({
             name: "Find businesses without websites",
-            description: "Find local businesses without a website by trade and city, with owner names and verified emails.",
+            description: "Find local businesses without a website by trade and city, with owner names and checked emails.",
             path: PATH,
             dateModified: pageUpdated(PATH),
             speakable: true,
@@ -185,7 +189,7 @@ export default function BusinessesWithoutWebsitesPage() {
         updated={pageUpdated(PATH)}
         description="Search a trade and a city, and every business comes back marked No website or Website found, with the owner's name and contact details. Built for agencies that sell websites, SEO and ads."
       >
-        <HeroChecks items={["No website flag on every lead", "Owner names", "Verified emails", "10 free leads"]} />
+        <HeroChecks items={["No website flag on every lead", "Owner names", "Checked emails", "10 free leads"]} />
       </MarketingSubpageHero>
 
       <section className="relative bg-gradient-to-b from-violet-50/70 via-white to-white py-12 sm:py-16">

@@ -116,7 +116,7 @@ export default async function PricingPage() {
           <p className={`${SPEAKABLE_CLASS} mt-3 text-[15px] leading-relaxed text-slate-700`}>
             Contractor Leads costs from $19.99 a month for 750 lead credits, and every new account
             gets 10 free leads with no credit card. One credit is one lead, and each lead includes
-            live Google data, an owner name where available, AI scores and outreach scripts. Larger
+            live Google data, an owner name where available and AI scores. Larger
             plans lower the cost per lead to under 2 cents.
           </p>
           <KeyFacts className="mt-3" />

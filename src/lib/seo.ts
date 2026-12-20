@@ -192,7 +192,7 @@ const TRADE_COPY: Record<
   landscaping: {
     headline: "Landscaping contractor leads for agencies",
     description:
-      "Prospect landscaping and lawn-care businesses with verified local data and outreach scripts.",
+      "Prospect landscaping and lawn-care businesses with live local data, owner names and marketing scores.",
     angle:
       "Recurring seasonal contracts and design-build projects give agencies clear packaging angles.",
   },
