@@ -204,7 +204,7 @@ export default async function TradeRegionPage({ params }: Params) {
             ? `Find construction and general contractor leads in ${region.name}`
             : `Find ${lowerTradeLabel(tradeFindLabel(trade))} in ${region.name}`
         }
-        description={`Build a fresh list of ${lowerTradeLabel(tradeCompaniesLabel(trade.slug, trade.name))} in ${region.name} (${region.code}) for agency outreach: live Google data, owner names, verified emails, AI opportunity scores and outreach scripts.`}
+        description={`Build a fresh list of ${lowerTradeLabel(tradeCompaniesLabel(trade.slug, trade.name))} in ${region.name} (${region.code}) for agency outreach: live Google data, owner names, checked emails and AI opportunity scores.`}
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link

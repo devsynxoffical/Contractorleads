@@ -683,3 +683,15 @@ Pages: /local-business-email-list, /features
 - Index status: /industries/roofing recrawled 18 Dec; /industries/hvac "Crawled, currently not indexed" (last crawl 2 Aug); /pricing and /alternatives/apollo-alternative "unknown to Google".
 - GSC 28 days (19 Nov to 16 Dec): about 3,300 impressions, 3 clicks, homepage avg position 90.2. Previous run: about 3,300, 3 clicks, about 90.
 - Noted, not acted on: /industries/roofing gets "commercial roofing leads" impressions at position 77. Those are contractors looking for jobs, not the buyer, so no change.
+
+## 20 Dec 2026
+
+Pages: /businesses-without-websites (main), plus a retired-feature fix on /pricing, the trade hubs, the trade + state pages and the landscaping trade card.
+
+- Why: /businesses-without-websites is the only buyer page with a click in 28 days (avg position 48). Its queries: "companies without websites", "how to find companies that need websites", "businesses with no website". It still told users to save leads "to your pipeline" (the pipeline CRM is retired) and said "verified emails".
+- Description, before and after: "Find businesses without websites in any US city. Search by trade, see contact details and pitch web design in minutes. Your first list is free." (143) to "Find businesses without websites in any US city by trade, with owner names, phones and checked emails, then pitch web design. Your first list is free." (150). Title unchanged (60).
+- Body: "save the leads to your pipeline" to "save the leads in your workspace"; "verified email" to "checked email" in the step, comparison table, hero and schema description. New FAQ (also in FAQ schema): "How do I find companies that need websites?"
+- Defect, retired feature: "outreach scripts" removed from the landscaping trade card text (shown on blog and hub cards), the trade hub CTA, the trade + state hero text, and one sentence on /pricing about what a lead includes. Prices and offers unchanged.
+- Checks: one H1, titles 51 to 60, descriptions 144 to 150, self canonical, no overflow at 390px and 1280px on /businesses-without-websites, /pricing, /industries/landscaping, /industries/roofing/texas, /blog/how-to-find-businesses-without-websites.
+- GSC 28 days (20 Nov to 17 Dec): about 3,250 impressions, 3 clicks, homepage avg position 90.3. Previous run: about 3,300, 3 clicks, 90.2.
+- Not touched (7-day rule): the trade email list template and trade hub copy beyond the defect fix.
