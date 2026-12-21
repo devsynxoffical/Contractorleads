@@ -695,3 +695,17 @@ Pages: /businesses-without-websites (main), plus a retired-feature fix on /prici
 - Checks: one H1, titles 51 to 60, descriptions 144 to 150, self canonical, no overflow at 390px and 1280px on /businesses-without-websites, /pricing, /industries/landscaping, /industries/roofing/texas, /blog/how-to-find-businesses-without-websites.
 - GSC 28 days (20 Nov to 17 Dec): about 3,250 impressions, 3 clicks, homepage avg position 90.3. Previous run: about 3,300, 3 clicks, 90.2.
 - Not touched (7-day rule): the trade email list template and trade hub copy beyond the defect fix.
+
+## 21 Dec 2026
+
+Pages: /apollo-alternative, /google-maps-scraper, /contractor-lead-generation-software, plus a redirect from /alternatives/apollo-alternative.
+
+- Why: all three are buyer pages Google has not indexed (/apollo-alternative and /google-maps-scraper "Discovered, currently not indexed"; /contractor-lead-generation-software "unknown to Google"). They are already linked from the homepage, hubs and blog, so links are not the gap. Their bodies still sold retired features: Outreach Studio, AI email, SMS and call scripts, a built-in pipeline CRM, sending from Gmail, Outlook or SMTP, and SMS through the Messaging add-on. A buyer who signs up for those finds them gone.
+- Redirect: /alternatives/apollo-alternative returned 404. The 19 and 20 Dec reports listed that URL by mistake. It now 308-redirects to /apollo-alternative.
+- /apollo-alternative: removed the "Outreach Studio per Lead" table row. Cards "Outreach that names the gap" and "Built-in pipeline CRM" became "Emails checked before export" and "Saved leads and segments". FAQ no longer says it "drafts the outreach" or has a pipeline CRM.
+- /google-maps-scraper: removed the "Outreach Studio Scripts" table row; Growth plan card text "Full CRM webhook push, GoHighLevel & Outreach Studio." to "Full CRM webhook push and GoHighLevel." Prices unchanged.
+- /contractor-lead-generation-software: feature cards, role bullets, comparison table, steps 3 and 4, hero, short answer, schema description and two FAQs rewritten to the product as it is. "Can I send outreach from the software?" now answers no. "Verified" to "checked" for emails.
+- Titles and descriptions unchanged (51/148, 54/150, 55/145).
+- Kept as is pending the owner: "Meta Ads Intel" / ad status mentions.
+- Checks: one H1, self canonical, no overflow at 390px and 1280px, no retired-feature text on the three pages, redirect returns 308.
+- GSC 28 days: about 3,250 impressions, 3 clicks, homepage avg position about 90 (flat). /contractor-list was recrawled 21 Dec; the homepage was last crawled 5 Dec.

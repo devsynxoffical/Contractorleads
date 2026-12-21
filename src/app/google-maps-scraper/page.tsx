@@ -398,13 +398,6 @@ export default function GoogleMapsScraperPage() {
                 <td className="py-3.5 px-4 text-slate-600">Manual tab check</td>
               </tr>
               <tr>
-                <td className="py-3.5 px-4 font-semibold text-slate-900">Outreach Studio Scripts</td>
-                <td className="py-3.5 px-4 text-emerald-600 font-semibold">Built-in AI generator</td>
-                <td className="py-3.5 px-4 text-slate-400">No</td>
-                <td className="py-3.5 px-4 text-slate-400">No</td>
-                <td className="py-3.5 px-4 text-slate-400">No</td>
-              </tr>
-              <tr>
                 <td className="py-3.5 px-4 font-semibold text-slate-900">CRM Push (GHL / HubSpot)</td>
                 <td className="py-3.5 px-4 text-emerald-600 font-semibold">Direct 1-click sync</td>
                 <td className="py-3.5 px-4 text-slate-400">No</td>
@@ -492,7 +485,7 @@ export default function GoogleMapsScraperPage() {
               $49<span className="text-[14px] font-normal text-slate-500">/mo</span>
             </p>
             <p className="mt-2 text-[13px] text-slate-600">2,500 credits/mo ($0.02/lead)</p>
-            <p className="mt-4 text-[13px] text-slate-600">Full CRM webhook push, GoHighLevel & Outreach Studio.</p>
+            <p className="mt-4 text-[13px] text-slate-600">Full CRM webhook push and GoHighLevel.</p>
             <Link
               href="/pricing"
               className="mt-6 block rounded-full bg-gradient-to-r from-pink-600 via-fuchsia-600 to-violet-600 py-2 text-center text-[13px] font-semibold text-white hover:opacity-95"

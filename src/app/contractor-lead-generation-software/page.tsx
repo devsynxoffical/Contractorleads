@@ -97,13 +97,13 @@ const MUST_HAVES: Capability[] = [
     icon: HiOutlineMegaphone,
   },
   {
-    title: "Outreach written from the audit",
-    body: "Cold email, SMS and call scripts generated from that specific lead's scores convert better than one template you rewrite forty times a day.",
+    title: "Emails checked before export",
+    body: "Each email is labelled safe, catch-all, role-based or invalid, so bounces stay low and your sending tool gets a clean file.",
     icon: HiOutlineChatBubbleLeftRight,
   },
   {
-    title: "A pipeline and your CRM, both fed",
-    body: "Saved leads, stages and notes belong in the tool, and every change should mirror into GoHighLevel, HubSpot, Zapier, Make or a webhook so your CRM of record stays current.",
+    title: "Saved leads that feed your CRM",
+    body: "Save leads into segments in the tool, export to CSV or Excel, and push them to GoHighLevel, HubSpot, Zapier, Make or a webhook so your CRM of record stays current.",
     icon: HiOutlineRectangleStack,
   },
 ];
@@ -111,11 +111,11 @@ const MUST_HAVES: Capability[] = [
 const ROLES = [
   {
     title: "Marketing agencies",
-    body: "Build a daily list of contractors with a visible marketing gap, pitch the specific service that fixes it, and track replies through to a signed retainer.",
+    body: "Build a daily list of contractors with a visible marketing gap, and pitch the specific service that fixes it.",
     bullets: [
       "Filter by trade, city, rating and website quality",
       "Lead with the lowest score: web, SEO or paid",
-      "Send from your own Gmail, Outlook or SMTP",
+      "Export to CSV, Excel or your CRM",
     ],
   },
   {
@@ -132,7 +132,7 @@ const ROLES = [
     body: "Replace the morning research block with a ranked queue. Reps open the app, call the Hot tier, and log outcomes without touching a spreadsheet.",
     bullets: [
       "Morning Digest of the leads worth calling now",
-      "Call scripts per lead in Outreach Studio",
+      "Owner names and checked emails per lead",
       "Team seats and shared credit pool on Agency",
     ],
   },
@@ -164,12 +164,6 @@ const COMPARE: Array<{ point: string; us: string; list: string; scraper: string 
     scraper: "Manual Ads Library check",
   },
   {
-    point: "Outreach",
-    us: "Per-lead email, SMS and call scripts",
-    list: "Write your own",
-    scraper: "Write your own",
-  },
-  {
     point: "CRM hand-off",
     us: "Webhooks to GoHighLevel, HubSpot, Zapier, Make, Slack",
     list: "CSV import",
@@ -190,20 +184,20 @@ const STEPS = [
   },
   {
     step: "03",
-    title: "Generate the first touch",
-    body: "Open Outreach Studio for a cold email, SMS or call script written from that contractor's own audit.",
+    title: "Check the emails",
+    body: "Each email is labelled safe, catch-all, role-based or invalid before you export, so you send to the safe ones first.",
   },
   {
     step: "04",
-    title: "Work the pipeline",
-    body: "Save, stage and follow up in the built-in CRM while webhooks mirror every change into the tools you already pay for.",
+    title: "Export or push to your CRM",
+    body: "Save leads into segments, export to CSV or Excel, or push them to GoHighLevel, HubSpot, Zapier, Make or a webhook on Growth and above.",
   },
 ];
 
 const FAQS = [
   {
     q: "What is contractor lead generation software?",
-    a: "Contractor lead generation software finds home-service businesses such as roofers, HVAC companies and plumbers, adds contact and marketing data to each record, and helps you reach out. Contractor Leads is built for agencies and sales teams that sell to contractors. It is not a service for homeowners looking to hire one, and it does not sell homeowner leads.",
+    a: "Contractor lead generation software finds home-service businesses such as roofers, HVAC companies and plumbers, adds contact and marketing data to each record, and shows you who to contact first. Contractor Leads is built for agencies and sales teams that sell to contractors. It is not a service for homeowners looking to hire one, and it does not sell homeowner leads.",
   },
   {
     q: "How is this different from buying a contractor lead list?",
@@ -219,11 +213,11 @@ const FAQS = [
   },
   {
     q: "Does it replace my CRM?",
-    a: "It includes a pipeline CRM for saved leads, stages and notes, but it is designed to feed your CRM of record. Leads and status changes push to GoHighLevel, HubSpot, Zapier, Make, Slack or any webhook on Growth and above. CSV or Excel export is available on every plan, so you can also work from a spreadsheet.",
+    a: "No. It keeps saved leads and segments, but it is designed to feed your CRM of record. Leads and status changes push to GoHighLevel, HubSpot, Zapier, Make, Slack or any webhook on Growth and above. CSV or Excel export is available on every plan, so you can also work from a spreadsheet.",
   },
   {
     q: "Can I send outreach from the software?",
-    a: "Yes. Connect your own Gmail, Outlook or SMTP mailbox so emails come from your domain and replies land where you already work. Campaigns vary wording with spintax, send follow-ups in the same thread and stop when a lead replies or unsubscribes. SMS follow-up is available through Twilio with the Messaging add-on.",
+    a: "No. Contractor Leads finds and checks contacts but does not send email or SMS. Export the list to CSV or Excel, or push it to your CRM or sending tool, and send from your own mailbox.",
   },
   {
     q: "Does Contractor Leads sell homeowner leads to contractors?",
@@ -269,7 +263,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
           serviceJsonLd({
             name: "Contractor lead generation software for agencies",
             description:
-              "Find home-service contractors from live Google data with owner names, verified emails, AI marketing-gap scores and outreach.",
+              "Find home-service contractors from live Google data with owner names, checked emails and AI marketing-gap scores.",
             path: PATH,
             serviceType: "Contractor lead generation software",
           }),
@@ -298,7 +292,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
           <p className={`${SPEAKABLE_CLASS} mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-white/75`}>
             Contractor lead generation software helps agencies and sales teams find contractors to sell to.
             Contractor Leads searches live Google data by trade and city, adds the owner&apos;s name and a
-            verified email, scores each business on website, SEO and ad gaps, and drafts the first email.
+            checked email, and scores each business on website, SEO and ad gaps.
             Plans start at $19.99 a month, and your first {STARTER_FREE_LEADS} leads are free.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -338,7 +332,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
             What is contractor lead generation software?
           </h2>
           <p className={`${SPEAKABLE_CLASS} mt-3 text-[15.5px] leading-relaxed text-slate-700`}>
-            Contractor lead generation software finds home-service businesses for agencies and sales teams to pitch. Contractor Leads searches live Google data by trade and city, adds owner names and verified emails, scores each business on website, SEO and ad gaps, and writes outreach, so you contact the contractors most likely to buy first.
+            Contractor lead generation software finds home-service businesses for agencies and sales teams to pitch. Contractor Leads searches live Google data by trade and city, adds owner names and checked emails, and scores each business on website, SEO and ad gaps, so you contact the contractors most likely to buy first.
           </p>
         </div>
       </section>
@@ -408,7 +402,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
           <Link href="/contractor-email-list" className="font-semibold text-fuchsia-300 hover:underline">
             contractor email list
           </Link>{" "}
-          with verified addresses, or find{" "}
+          with checked addresses, or find{" "}
           <Link href="/businesses-without-websites" className="font-semibold text-fuchsia-300 hover:underline">
             businesses without websites
           </Link>{" "}
@@ -587,7 +581,7 @@ export default function ContractorLeadGenerationSoftwarePage() {
         align="center"
         eyebrow="By trade"
         title="Lead generation for every home-service vertical"
-        description="Scoring weights and outreach angles adapt to the trade. Start with the seven highest-volume verticals or browse all of them."
+        description="Scoring weights and pitch angles adapt to the trade. Start with the seven highest-volume verticals or browse all of them."
       >
         <Reveal>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
