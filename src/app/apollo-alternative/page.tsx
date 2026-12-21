@@ -66,11 +66,11 @@ const APOLLO_FAQS = [
   },
   {
     q: "Can Contractor Leads replace Apollo.io?",
-    a: "For prospecting home-service contractors, yes. It finds the business, the owner and the marketing gaps, and it drafts the outreach. For B2B prospecting into companies with sales teams, HR departments and job titles on LinkedIn, keep a B2B database. Many agencies use both: Apollo for corporate accounts and Contractor Leads for local trades.",
+    a: "For prospecting home-service contractors, yes. It finds the business, the owner and the marketing gaps, and it checks each email before you export. For B2B prospecting into companies with sales teams, HR departments and job titles on LinkedIn, keep a B2B database. Many agencies use both: Apollo for corporate accounts and Contractor Leads for local trades.",
   },
   {
     q: "Does Contractor Leads integrate with my CRM like Apollo.io does?",
-    a: "Yes. On the Growth plan and above it pushes new leads and status changes to GoHighLevel, HubSpot, Zapier, Make, Slack or any custom webhook. CSV and Excel export work on every plan, including the free leads. The built-in pipeline CRM also tracks saved leads, stages and notes if you do not use another CRM.",
+    a: "Yes. On the Growth plan and above it pushes new leads and status changes to GoHighLevel, HubSpot, Zapier, Make, Slack or any custom webhook. CSV and Excel export work on every plan, including the free leads. If you do not use another CRM, saved leads and segments stay in your workspace.",
   },
   {
     q: "Which trades and areas does this Apollo alternative cover?",
@@ -265,11 +265,6 @@ export default function ApolloAlternativePage() {
                 <td className="py-3.5 px-4 text-slate-400">No</td>
               </tr>
               <tr>
-                <td className="py-3.5 px-4 font-semibold text-slate-900">Outreach Studio per Lead</td>
-                <td className="py-3.5 px-4 text-emerald-600 font-semibold">AI email, SMS & call scripts</td>
-                <td className="py-3.5 px-4 text-slate-600">B2B template builder</td>
-              </tr>
-              <tr>
                 <td className="py-3.5 px-4 font-semibold text-slate-900">GoHighLevel Integration</td>
                 <td className="py-3.5 px-4 text-emerald-600 font-semibold">Webhook push on Growth and above</td>
                 <td className="py-3.5 px-4 text-slate-600">Check Apollo&apos;s integrations list</td>
@@ -321,21 +316,21 @@ export default function ApolloAlternativePage() {
 
           <div className="rounded-2xl border border-violet-100 bg-white p-6 shadow-sm">
             <h3 className="font-[family-name:var(--font-display)] text-[16px] font-bold text-slate-900">
-              Outreach that names the gap
+              Emails checked before export
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
-              Outreach Studio automatically generates the first sentence based on the business&apos;s
-              specific scores and ad activity.
+              Every email is labelled safe, catch-all, role-based or invalid, so you know which
+              addresses to send to first.
             </p>
           </div>
 
           <div className="rounded-2xl border border-violet-100 bg-white p-6 shadow-sm">
             <h3 className="font-[family-name:var(--font-display)] text-[16px] font-bold text-slate-900">
-              Built-in pipeline CRM
+              Saved leads and segments
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
-              Track leads through New, Contacted, Qualified and Closed, or push them to GoHighLevel
-              on Growth and above.
+              Save leads into segments in your workspace, export to CSV or Excel, or push them to
+              GoHighLevel on Growth and above.
             </p>
           </div>
         </div>
@@ -375,7 +370,7 @@ export default function ApolloAlternativePage() {
             </span>
             <h3 className="mt-3 font-semibold text-slate-900 text-[15px]">Compare intelligence</h3>
             <p className="mt-1 text-[13px] text-slate-600">
-              Count how many records feature verified owner names, marketing opportunity scores, and ad status.
+              Count how many records have owner names, marketing opportunity scores and ad status.
             </p>
           </div>
 

@@ -68,6 +68,8 @@ const nextConfig: NextConfig = {
       { source: "/service-packages", destination: "/pricing", permanent: true },
       // 20 Nov 2026 keyword plan: hub moved to the page that targets "contractor email list".
       { source: "/email-lists", destination: "/contractor-email-list", permanent: true },
+      // The Apollo comparison lives at the root; send the /alternatives path there.
+      { source: "/alternatives/apollo-alternative", destination: "/apollo-alternative", permanent: true },
       // Homeowner-lead (wrong intent) guides retired; send any links to the list builder.
       { source: "/exclusive-contractor-leads", destination: "/contractor-list", permanent: true },
       { source: "/homeowner-leads", destination: "/contractor-list", permanent: true },
