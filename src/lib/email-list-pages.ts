@@ -820,9 +820,9 @@ const TRADES: TradeListInput[] = [
 
 export const EMAIL_LIST_TRADES = TRADES.map((t) => ({ slug: t.slug, name: t.name }));
 
-/** Each page links to the next three trades in the list (wrapping), so every page gets three sibling links in. */
+/** Each page links to every other trade list (in list order, starting after itself), so every list gets a link from all the others. */
 function siblingsOf(i: number): TradeListInput[] {
-  return [1, 2, 3].map((d) => TRADES[(i + d) % TRADES.length]);
+  return TRADES.slice(1).map((_, d) => TRADES[(i + d + 1) % TRADES.length]);
 }
 
 export const EMAIL_LIST_PAGES: LandingPage[] = TRADES.map((t, i) => tradePage(t, siblingsOf(i)));

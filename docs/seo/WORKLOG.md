@@ -709,3 +709,13 @@ Pages: /apollo-alternative, /google-maps-scraper, /contractor-lead-generation-so
 - Kept as is pending the owner: "Meta Ads Intel" / ad status mentions.
 - Checks: one H1, self canonical, no overflow at 390px and 1280px, no retired-feature text on the three pages, redirect returns 308.
 - GSC 28 days: about 3,250 impressions, 3 clicks, homepage avg position about 90 (flat). /contractor-list was recrawled 21 Dec; the homepage was last crawled 5 Dec.
+
+## 22 Dec 2026
+
+Pages: the 13 trade email list pages (/email-lists/{trade}, one shared template). Titles and descriptions unchanged.
+
+- Why: /email-lists/roofing, /hvac, /plumbing and /electrical are still "Discovered, currently not indexed". Each list page linked only the next three trades, so most lists got three links from their siblings. /email-lists/concrete is indexed and is a good source of links. The 7-day wait after the 15 Dec template edit ended today.
+- Change: the related links on every trade list now include all 12 other trade lists (was 3).
+- Checks: one H1, titles 44 to 54, descriptions 148 to 155, self canonical, no self-link, no overflow at 390px and 1280px (roofing, HVAC, plumbing, electrical, concrete).
+- GSC 28 days (22 Nov to 19 Dec): about 3,120 impressions, 3 clicks, homepage avg position 90.3. Previous run: about 3,250, 3 clicks, about 90. /businesses-without-websites moved from position 48 to 32.
+- Noted for later: /help/email-smtp-inbox-sequences gets impressions but documents email sending, which is retired.
