@@ -369,6 +369,7 @@ export function MarketingHeroSyntra() {
             >
               Contractor and local business lead lists for agencies: live Google data, owner names,
               checked emails and AI scores for roofers, HVAC, plumbers and {INDUSTRIES.length - 3} more trades.
+              We do not sell homeowner leads.
             </p>
             <motion.div
               initial={{ opacity: 0, y: 14 }}

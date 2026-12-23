@@ -31,10 +31,10 @@ export const CONTENT_LAST_UPDATED = "2026-11-20";
 
 export const SEO = {
   siteName: "Contractor Leads",
-  defaultTitle: "Contractor Leads Database: Find Local Business Leads",
+  defaultTitle: "Contractor Leads Database for Marketing Agencies",
   titleTemplate: "%s | Contractor Leads",
   defaultDescription:
-    "Contractor leads database for agencies: find local business leads by trade and city, with owner names and checked emails. First 10 leads free.",
+    "Contractor leads database for marketing agencies: find roofers, HVAC, plumbers and 15 more trades by city, with owner names and checked emails.",
   keywords: [
     "lead generation for marketing agencies",
     "local business leads",
@@ -107,11 +107,15 @@ export const MARKETING_FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What is the best lead generation tool for agencies that sell to contractors?",
-    a: "Look for fresh data, verified emails, website and review signals, and a fair price per lead. Contractor Leads combines all of these, and your first list (10 leads) is free.",
+    a: "Look for fresh data, checked emails, website and review signals, and a fair price per lead. Contractor Leads combines all of these, and your first list (10 leads) is free.",
   },
   {
     q: "Is Contractor Leads a contractor lead generation company?",
     a: "No. We do not sell homeowner leads to contractors. We help agencies and B2B sellers find contractors and local businesses to sell to.",
+  },
+  {
+    q: "Can I buy contractor leads here?",
+    a: "Yes, if you want contractors as your customers. Each contractor lead costs one credit and comes with owner details where they can be found. Your first list (10 leads) is free. We do not sell homeowner leads to contractors.",
   },
   {
     q: "How much does Contractor Leads cost?",
@@ -123,11 +127,11 @@ export const MARKETING_FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What do you get with each contractor lead?",
-    a: "Each contractor lead includes the business name, trade, address and phone from Google, its website or a No website flag, the Google rating and review count, the owner's name and a verified email where they can be found, Meta ad status, and scores from 0 to 100 for website, SEO and ads, ranked Hot, Warm or Nurture.",
+    a: "Each contractor lead includes the business name, trade, address and phone from Google, its website or a No website flag, the Google rating and review count, the owner's name and a checked email where one can be found, Meta ad status, and scores from 0 to 100 for website, SEO and ads, ranked Hot, Warm or Nurture.",
   },
   {
     q: "How does lead generation for marketing agencies work?",
-    a: "It works in four steps: pick a niche and a city, build a list of the businesses there, rank them by a visible gap such as no website or no ads, and send each owner a short message about that gap. Contractor Leads does the first three steps and drafts the first message for each lead.",
+    a: "It works in four steps: pick a niche and a city, build a list of the businesses there, rank them by a visible gap such as no website or no ads, and send each owner a short message about that gap. Contractor Leads does the first three steps, and you send the message from your own email or phone.",
   },
 ];
 
