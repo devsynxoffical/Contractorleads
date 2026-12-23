@@ -10,8 +10,8 @@
  */
 export const SITE_CONTACT = {
   email: "hello@contractorleads.us",
-  phone: "",
-  whatsapp: "",
+  phone: "13312843670",
+  whatsapp: "13312843670",
 } as const;
 
 /** wa.me link for a digits-only international number. */
