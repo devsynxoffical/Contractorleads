@@ -31,7 +31,7 @@ export const metadata: Metadata = buildMetadata({
 const HUB_FAQS = [
   {
     q: "Which type of tool is best for finding contractor leads?",
-    a: "It depends on the job. Scrapers export raw listings, B2B databases cover companies with employees online, and Contractor Leads is built for one buyer: agencies and sales teams whose customers are home-service contractors. It finds the business, the owner and the marketing gap, then writes the outreach.",
+    a: "It depends on the job. Scrapers export raw listings, B2B databases cover companies with employees online, and Contractor Leads is built for one buyer: agencies and sales teams whose customers are home-service contractors. It finds the business, the owner and the marketing gap.",
   },
   {
     q: "Can Contractor Leads replace a B2B database like ZoomInfo or Apollo?",

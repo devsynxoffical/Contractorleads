@@ -158,7 +158,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
       {
         heading: "For agencies: find the contractors missing a channel",
         level: 2,
-        body: "The pitch writes itself when you can see the gap. Contractor Leads searches live Google Places data for any trade and market, scores every business on website, SEO, PPC and overall marketing opportunity, checks Meta Ads Library status, finds the owner's name from the business website and drafts the first email. Start with 10 free leads and sort by the channel you sell.",
+        body: "The pitch writes itself when you can see the gap. Contractor Leads searches live Google Places data for any trade and market, scores every business on website, SEO, PPC and overall marketing opportunity, checks Meta Ads Library status, and finds the owner's name from the business website. Start with 10 free leads and sort by the channel you sell.",
         callout: {
           title: "Opening line formula",
           text: "[Owner first name], [Business] has [strong signal: 4.8 stars / 160 reviews] but [gap: no website / no Local Services Ads / no Meta ads] in [City]. [Competitor] is picking up those calls. Worth a 10-minute look at what that is costing you?",
@@ -303,7 +303,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
       {
         heading: "How do you find plumbing contractor leads in your city?",
         level: 2,
-        body: "Five steps take you from an empty search to the first email.\n\n1. Open Contractor Leads, choose Plumbing, and pick a country and a city or radius.\n2. Run the search. Results come from live Google data on the day you search.\n3. Sort by PPC score to find shops with no paid presence, or by website score to find strong reviewers with weak sites.\n4. Open any lead for the full audit and confirm the owner name.\n5. Generate the first email in Outreach Studio and push the Hot tier to your CRM.\n\nYour first 10 leads are free, and plans start at $19.99 a month for 750 leads.",
+        body: "Five steps take you from an empty search to the first email.\n\n1. Open Contractor Leads, choose Plumbing, and pick a country and a city or radius.\n2. Run the search. Results come from live Google data on the day you search.\n3. Sort by PPC score to find shops with no paid presence, or by website score to find strong reviewers with weak sites.\n4. Open any lead for the full audit and confirm the owner name.\n5. Write the first email around the lead's biggest gap and push the Hot tier to your CRM.\n\nYour first 10 leads are free, and plans start at $19.99 a month for 750 leads.",
       },
     ],
   },
@@ -441,7 +441,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
     author: AUTHOR,
     relatedIndustries: ["roofing", "hvac", "plumbing", "general-contractors"],
     directAnswer:
-      "Apollo.io is a B2B contact database built for companies with employees on LinkedIn, so it is thin on owner-run contractors. A Google Maps scraper copies public listing fields such as name, phone, website and rating, but gives you no owner name, no scoring and no outreach, and automated scraping can conflict with Google's terms. Contractor Leads sits between them: it queries live Google Places data inside the platform, adds owner enrichment from the business website, scores each lead on marketing gaps, checks Meta ad status and writes the outreach. Use Apollo for corporate B2B, a scraper for raw one-off lists, and Contractor Leads for selling to home-service contractors.",
+      "Apollo.io is a B2B contact database built for companies with employees on LinkedIn, so it is thin on owner-run contractors. A Google Maps scraper copies public listing fields such as name, phone, website and rating, but gives you no owner name, no scoring and no outreach, and automated scraping can conflict with Google's terms. Contractor Leads sits between them: it queries live Google Places data inside the platform, adds owner enrichment from the business website, scores each lead on marketing gaps, and checks Meta ad status. Use Apollo for corporate B2B, a scraper for raw one-off lists, and Contractor Leads for selling to home-service contractors.",
     summary:
       "A straight comparison of the three ways agencies build contractor lists, with a decision table, cost comparison and the legal considerations most scraper guides skip.",
     faqs: [
@@ -500,7 +500,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
       {
         heading: "Where Contractor Leads wins",
         level: 2,
-        body: "Contractor Leads is built for one buyer: agencies and sales teams whose customers are contractors. It does what you would otherwise do by hand after a scrape. Each lead arrives with four scores and a tier, the owner's name when the business website names one, Meta ad status, reputation signals and a generated first touch. Credits are charged per lead returned, re-exports are free and the pipeline CRM feeds your CRM of record.",
+        body: "Contractor Leads is built for one buyer: agencies and sales teams whose customers are contractors. It does what you would otherwise do by hand after a scrape. Each lead arrives with four scores and a tier, the owner's name when the business website names one, Meta ad status, reputation signals and a checked email where one can be found. Credits are charged per lead returned, re-exports are free and leads push to your CRM of record through the integrations.",
         bullets: [
           "Agency selling websites: sort by website score ascending",
           "PPC shop: sort by PPC score ascending, filter to businesses not running Meta ads",
@@ -646,7 +646,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
       {
         heading: "Build the prospect list",
         level: 2,
-        body: "Run a Contractor Leads search for the trade and metro you want, sort by SEO score ascending and filter to 4.5 stars and above. Open the top results, confirm the owner name, generate the first email from the audit in Outreach Studio and save the Hot tier to your pipeline. Pair this guide with our roofing SEO post for a worked example of the deliverables.",
+        body: "Run a Contractor Leads search for the trade and metro you want, sort by SEO score ascending and filter to 4.5 stars and above. Open the top results, confirm the owner name, write the first email from the audit and save the Hot tier as a segment. Pair this guide with our roofing SEO post for a worked example of the deliverables.",
       },
     ],
   },
@@ -771,7 +771,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
       {
         heading: "The three-week cadence",
         level: 2,
-        body: "Pair calls with email and SMS so no touch is truly cold. Day 1 email, day 2 call and voicemail, day 3 SMS referencing the voicemail, day 6 email with the screenshot, day 8 call, day 12 SMS, day 15 call, day 20 break-up email. Generate each email and SMS from the lead's audit in Outreach Studio so every touch references the same gap, then log outcomes in the pipeline so the next rep does not start from zero.",
+        body: "Pair calls with email and SMS so no touch is truly cold. Day 1 email, day 2 call and voicemail, day 3 SMS referencing the voicemail, day 6 email with the screenshot, day 8 call, day 12 SMS, day 15 call, day 20 break-up email. Write each email and text from the lead's audit so every touch references the same gap, then log outcomes in your CRM so the next rep does not start from zero.",
       },
     ],
   },

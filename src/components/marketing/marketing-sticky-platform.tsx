@@ -22,7 +22,7 @@ const STEPS = [
   {
     id: "dashboard",
     title: "Dashboard built for daily pipeline",
-    body: "Credits, searches, hot leads, and geography in one view. Jump straight into Lead Finder, the Lead Map, or your Pipeline CRM without hunting for the right tab.",
+    body: "Credits, searches, hot leads, and geography in one view. Jump straight into Lead Finder, the Lead Map, or your saved leads without hunting for the right tab.",
     module: "dashboard" as const,
   },
   {
