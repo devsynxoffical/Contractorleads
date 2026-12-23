@@ -265,7 +265,7 @@ export default function GoogleMapsScraperPage() {
               <HiOutlineSparkles className="h-5 w-5" />
             </div>
             <h3 className="mt-4 font-[family-name:var(--font-display)] text-[17px] font-bold text-slate-900">
-              Every result is AI scored (0–100)
+              Every result is AI scored (0 to 100)
             </h3>
             <p className="mt-2 text-[14px] leading-relaxed text-slate-600">
               Instantly see Website, PPC, SEO, and Marketing Opportunity scores. Leads are sorted into
@@ -385,7 +385,7 @@ export default function GoogleMapsScraperPage() {
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-slate-900">AI Opportunity Scoring</td>
-                <td className="py-3.5 px-4 text-emerald-600 font-semibold">Hot, Warm, Nurture (0–100)</td>
+                <td className="py-3.5 px-4 text-emerald-600 font-semibold">Hot, Warm, Nurture (0 to 100)</td>
                 <td className="py-3.5 px-4 text-slate-400">No</td>
                 <td className="py-3.5 px-4 text-slate-400">No</td>
                 <td className="py-3.5 px-4 text-slate-400">No</td>
@@ -414,7 +414,7 @@ export default function GoogleMapsScraperPage() {
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-slate-900">Entry Pricing</td>
                 <td className="py-3.5 px-4 font-semibold text-slate-900">Free 10 leads, then $19.99/mo</td>
-                <td className="py-3.5 px-4 text-slate-600">$15–$50/mo</td>
+                <td className="py-3.5 px-4 text-slate-600">$15 to $50/mo</td>
                 <td className="py-3.5 px-4 text-slate-600">Usage credits + compute</td>
                 <td className="py-3.5 px-4 text-slate-600">Labor costs</td>
               </tr>

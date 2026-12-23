@@ -180,8 +180,8 @@ export default async function TradeRegionPage({ params }: Params) {
       icon: HiOutlineUserCircle,
     },
     {
-      title: "4. Launch Outreach",
-      body: "Generate personalized cold email, SMS, or call scripts directly in Outreach Studio.",
+      title: "4. Export or Push to Your CRM",
+      body: "Download CSV or Excel, or push the Hot tier to GoHighLevel, HubSpot or Zapier.",
       icon: HiOutlineMegaphone,
     },
   ];

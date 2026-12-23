@@ -202,7 +202,7 @@ export default async function PricingPage() {
 
       <SubpageCtaBand
         title="Start free, upgrade when you're closing"
-        description="Every plan includes AI scoring, owner enrichment, and Outreach Studio. Begin on Starter with 10 free leads and no card."
+        description="Every plan includes AI scoring and owner enrichment. Begin on Starter with 10 free leads and no card."
         primaryLabel="Create your account"
         secondaryHref="/features"
         secondaryLabel="See all features"

@@ -160,7 +160,7 @@ export function MarketingSiteFooter() {
             <sup className="ml-1 align-top text-[0.18em] font-semibold text-fuchsia-600">®</sup>
           </p>
           <p className="mt-4 text-right font-[family-name:var(--font-display)] text-[clamp(1.1rem,1.9vw,1.6rem)] font-medium leading-tight tracking-tight text-slate-500 lg:mt-2">
-            Lead intelligence for agencies —
+            Lead intelligence for agencies
           </p>
         </div>
         <div className="lg:min-w-[300px]">

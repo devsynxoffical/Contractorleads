@@ -143,7 +143,7 @@ const FEATURES = [
   {
     icon: SiGoogleanalytics,
     title: "Opportunity Scores",
-    copy: "Website, PPC, SEO, and marketing upside scored 0–100 on every lead.",
+    copy: "Website, PPC, SEO, and marketing upside scored 0 to 100 on every lead.",
     color: "#E37400",
     bg: "#fef0e0",
   },

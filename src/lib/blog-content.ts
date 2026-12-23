@@ -137,7 +137,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Verification: licenses, insurance, and background checks",
         level: 3,
-        body: "Before an LSA campaign can launch, every contractor must pass Google's verification process. Requirements vary by trade and jurisdiction: trade licenses (e.g. Master Plumber or Electrical Contractor license), minimum $250k–$1M general liability insurance certificates, and third-party background checks for field technicians (administered by Evident or Pinkerton in North America).",
+        body: "Before an LSA campaign can launch, every contractor must pass Google's verification process. Requirements vary by trade and jurisdiction: trade licenses (e.g. Master Plumber or Electrical Contractor license), minimum $250k to $1M general liability insurance certificates, and third-party background checks for field technicians (administered by Evident or Pinkerton in North America).",
       },
       {
         heading: "Google Guaranteed vs Google Screened",
@@ -165,11 +165,11 @@ const CORE_POSTS: BlogPost[] = [
         table: {
           headers: ["Trade Vertical", "Typical Cost Per Lead Range", "Typical Job Value", "Estimated Agency ROI"],
           rows: [
-            ["Roofing Replacement", "$75 – $180 / lead", "$8,500 – $18,000", "12x – 25x"],
-            ["HVAC Replacement & Repair", "$45 – $120 / lead", "$4,500 – $12,000", "8x – 18x"],
-            ["Plumbing (Emergency / Drain)", "$35 – $85 / lead", "$350 – $3,500", "6x – 14x"],
-            ["Electrical Panel Upgrades", "$40 – $95 / lead", "$1,800 – $5,000", "7x – 15x"],
-            ["Solar Installation", "$110 – $240 / lead", "$18,000 – $35,000", "15x – 30x"],
+            ["Roofing Replacement", "$75 to $180 / lead", "$8,500 to $18,000", "12x to 25x"],
+            ["HVAC Replacement & Repair", "$45 to $120 / lead", "$4,500 to $12,000", "8x to 18x"],
+            ["Plumbing (Emergency / Drain)", "$35 to $85 / lead", "$350 to $3,500", "6x to 14x"],
+            ["Electrical Panel Upgrades", "$40 to $95 / lead", "$1,800 to $5,000", "7x to 15x"],
+            ["Solar Installation", "$110 to $240 / lead", "$18,000 to $35,000", "15x to 30x"],
           ],
         },
       },
@@ -218,12 +218,12 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "How agencies price LSA management",
         level: 2,
-        body: "Marketing agencies typically utilize one of three pricing structures when managing LSAs: 1) Flat Monthly Retainer ($750 – $1,500/month for setup, dispute hygiene, and review management); 2) Hybrid Setup + Spend Percentage ($500 setup + 15–20% of ad spend); or 3) Pay Per Booked Appointment ($100–$250 fee per verified estimate).",
+        body: "Marketing agencies typically utilize one of three pricing structures when managing LSAs: 1) Flat Monthly Retainer ($750 to $1,500/month for setup, dispute hygiene, and review management); 2) Hybrid Setup + Spend Percentage ($500 setup + 15 to 20% of ad spend); or 3) Pay Per Booked Appointment ($100 to $250 fee per verified estimate).",
       },
       {
         heading: "How to find contractors to pitch Local Service Ads to",
         level: 2,
-        body: "Use Contractor Leads to identify ideal LSA candidates in your target metro. Filter for contractors with strong Google ratings (4.5+ stars) and at least 30 reviews, but low PPC and Website opportunity scores. Check our built-in Meta Ads Intel to see who is already spending on customer acquisition. Open Outreach Studio to generate a customized audit pitch pointing out that competitors are capturing guaranteed calls right above them.",
+        body: "Use Contractor Leads to identify ideal LSA candidates in your target metro. Filter for contractors with strong Google ratings (4.5+ stars) and at least 30 reviews, but low PPC and Website opportunity scores. Check our built-in Meta Ads Intel to see who is already spending on customer acquisition. Then pitch the gap in your own words: competitors are capturing guaranteed calls right above them.",
       },
     ],
     faqs: [
@@ -303,7 +303,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Campaign structure and creative setup",
         level: 2,
-        body: "Use Meta's Leads objective with Instant Forms. Target a 15–25 mile radius around the contractor's dispatch location with open demographic targeting. Real photos of crews, branded trucks, and before-and-after project shots outperform stock photography by 300%. Add two qualifying questions to your lead form (e.g. 'Are you the homeowner?' and 'When do you need this completed?') to eliminate tire-kickers.",
+        body: "Use Meta's Leads objective with Instant Forms. Target a 15 to 25 mile radius around the contractor's dispatch location with open demographic targeting. Real photos of crews, branded trucks, and before-and-after project shots tend to outperform stock photography. Add two qualifying questions to your lead form (e.g. 'Are you the homeowner?' and 'When do you need this completed?') to eliminate tire-kickers.",
       },
       {
         heading: "Check a contractor's Facebook ads before pitching",
@@ -374,15 +374,15 @@ const CORE_POSTS: BlogPost[] = [
         table: {
           headers: ["Method", "Cost Per Job", "Speed", "Lead Exclusivity", "Best Suited For"],
           rows: [
-            ["1. Google Business Profile & Reviews", "Very Low", "2–4 Weeks", "100% Exclusive", "Inbound calls from high-intent homeowners"],
-            ["2. Google Local Service Ads (LSA)", "Moderate ($80–$160/lead)", "1–3 Days", "100% Exclusive", "Immediate emergency repairs & reroofs"],
+            ["1. Google Business Profile & Reviews", "Very Low", "2 to 4 Weeks", "100% Exclusive", "Inbound calls from high-intent homeowners"],
+            ["2. Google Local Service Ads (LSA)", "Moderate ($80 to $160/lead)", "1 to 3 Days", "100% Exclusive", "Immediate emergency repairs & reroofs"],
             ["3. Customer Referral Engines", "Lowest ($250 reward)", "Ongoing", "100% Exclusive", "Highest closing rate (60%+ close)"],
-            ["4. Facebook Lead Ads", "Moderate ($45–$95/lead)", "24–48 Hours", "100% Exclusive", "Free roof inspections & hail awareness"],
-            ["5. Storm Response & Hail Maps", "Low–Moderate", "Hours after event", "High", "Rapid response in wind/hail ZIP codes"],
-            ["6. Local SEO & City Landing Pages", "Low long-term", "3–6 Months", "100% Exclusive", "Dominating organic search across adjacent suburbs"],
-            ["7. Realtor & Insurance Agent Partnerships", "Low", "1–2 Months", "100% Exclusive", "Home sale contingency repairs & claims"],
-            ["8. Nextdoor & Local Community Boards", "Low", "1–2 Weeks", "High", "Neighborhood word-of-mouth recommendations"],
-            ["9. Shared Lead Marketplaces (Angi/Thumbtack)", "High per signed job", "Instant", "Shared (3–5 roofers)", "Filling slow crew gaps only"],
+            ["4. Facebook Lead Ads", "Moderate ($45 to $95/lead)", "24 to 48 Hours", "100% Exclusive", "Free roof inspections & hail awareness"],
+            ["5. Storm Response & Hail Maps", "Low to moderate", "Hours after event", "High", "Rapid response in wind/hail ZIP codes"],
+            ["6. Local SEO & City Landing Pages", "Low long-term", "3 to 6 Months", "100% Exclusive", "Dominating organic search across adjacent suburbs"],
+            ["7. Realtor & Insurance Agent Partnerships", "Low", "1 to 2 Months", "100% Exclusive", "Home sale contingency repairs & claims"],
+            ["8. Nextdoor & Local Community Boards", "Low", "1 to 2 Weeks", "High", "Neighborhood word-of-mouth recommendations"],
+            ["9. Shared Lead Marketplaces (Angi/Thumbtack)", "High per signed job", "Instant", "Shared (3 to 5 roofers)", "Filling slow crew gaps only"],
           ],
         },
       },
@@ -456,7 +456,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Infrastructure: domains, mailboxes, and deliverability",
         level: 2,
-        body: "Never send cold outbound from your primary agency domain. Register 2–3 secondary domains (e.g. get[agency].com), configure SPF, DKIM, and DMARC records, warm them up for 14–21 days, and limit sends to 30–40 emails per inbox per day.",
+        body: "Never send cold outbound from your primary agency domain. Register 2 to 3 secondary domains (e.g. get[agency].com), configure SPF, DKIM, and DMARC records, warm them up for 14 to 21 days, and limit sends to 30 to 40 emails per inbox per day.",
       },
       {
         heading: "6 Cold email templates that book contractor meetings",
@@ -532,7 +532,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Step 1: Pick a home-service niche with proven economics",
         level: 2,
-        body: "Home services are an exceptional agency niche because job values are high ($5k–$15k for roofs, $8k for HVAC replacements), owners make purchasing decisions directly, and digital gaps (slow sites, zero Meta ads, no LSA badge) are plainly visible from public data.",
+        body: "Home services are an exceptional agency niche because job values are high ($5k to $15k for roofs, $8k for HVAC replacements), owners make purchasing decisions directly, and digital gaps (slow sites, zero Meta ads, no LSA badge) are plainly visible from public data.",
       },
       {
         heading: "Step 2: Build your prospect list from live Google data",
@@ -542,7 +542,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Step 3: Score and prioritize with the Hot/Warm/Nurture framework",
         level: 2,
-        body: "Never dial a list alphabetically. Sort by AI Opportunity Score (0–100). Focus your outbound capacity on 'Hot' tier leads: businesses with solid review ratings but broken websites, missing LSAs, or inactive social presence.",
+        body: "Never dial a list alphabetically. Sort by AI Opportunity Score (0 to 100). Focus your outbound capacity on 'Hot' tier leads: businesses with solid review ratings but broken websites, missing LSAs, or inactive social presence.",
       },
       {
         heading: "Step 4: The 5-minute audit video that closes retainers",
@@ -700,17 +700,17 @@ const CORE_POSTS: BlogPost[] = [
         table: {
           headers: ["Season / Months", "Core HVAC Offer", "Primary Channels"],
           rows: [
-            ["Spring (March – May)", "$49 Pre-Summer AC Precision Tune-Up", "Facebook Lead Ads, Past Customer SMS"],
-            ["Summer Peak (June – August)", "24/7 Emergency AC Repair & Fast Dispatch", "Google Local Service Ads (LSA), PPC"],
-            ["Fall (September – November)", "Furnace Safety Inspection & Heat Pump Financing", "Direct Mail, Email Sequences, Meta Ads"],
-            ["Winter Peak (December – February)", "Emergency Heating Repair & Frozen Pipe Assistance", "Google Search Ads, GBP Emergency Posts"],
+            ["Spring (March to May)", "$49 Pre-Summer AC Precision Tune-Up", "Facebook Lead Ads, Past Customer SMS"],
+            ["Summer Peak (June to August)", "24/7 Emergency AC Repair & Fast Dispatch", "Google Local Service Ads (LSA), PPC"],
+            ["Fall (September to November)", "Furnace Safety Inspection & Heat Pump Financing", "Direct Mail, Email Sequences, Meta Ads"],
+            ["Winter Peak (December to February)", "Emergency Heating Repair & Frozen Pipe Assistance", "Google Search Ads, GBP Emergency Posts"],
           ],
         },
       },
       {
         heading: "How to pitch an HVAC company using Contractor Leads",
         level: 2,
-        body: "Open Contractor Leads and search HVAC in your target city. Look at their Meta Ads Intel and PPC opportunity scores. If an HVAC shop has 100+ reviews but no active ads in March, they are facing a severe shoulder-month dip. Open Outreach Studio to pitch an automated spring tune-up reactivation sprint that generates 20 appointments in 7 days.",
+        body: "Open Contractor Leads and search HVAC in your target city. Look at their Meta Ads Intel and PPC opportunity scores. If an HVAC shop has 100+ reviews but no active ads in March, they are facing a severe shoulder-month dip. Then pitch a spring tune-up reactivation campaign to their past customers, built around the gap you found.",
       },
     ],
     faqs: [

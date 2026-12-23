@@ -184,7 +184,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       },
       {
         q: "What should an agency use to find contractor clients?",
-        a: "A tool that finds contractors from live business data and tells you who to call first. Contractor Leads does that for 18 home-service trades with owner names, verified emails, marketing-gap scores, Meta ad status and outreach drafts. Plans start at $19.99 a month for 750 leads, and your first 10 leads are free with no credit card.",
+        a: "A tool that finds contractors from live business data and tells you who to call first. Contractor Leads does that for 18 home-service trades with owner names, checked emails, marketing-gap scores and Meta ad status. Plans start at $19.99 a month for 750 leads, and your first 10 leads are free with no credit card.",
       },
       {
         q: "What is a pay-per-call lead vendor?",
@@ -232,7 +232,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       {
         heading: "What should agencies use to find contractors to pitch?",
         level: 2,
-        body: "Agencies and sales teams have the opposite problem: finding contractors worth pitching. Options fall into three groups. Google Maps scrapers such as Outscraper or Apify export raw listings. B2B databases such as Apollo, ZoomInfo and UpLead cover companies with employees online and miss most owner-run shops. Purpose-built software such as Contractor Leads finds contractors from live Google data, scores the marketing gap, supplies the owner's name and writes the outreach.",
+        body: "Agencies and sales teams have the opposite problem: finding contractors worth pitching. Options fall into three groups. Google Maps scrapers such as Outscraper or Apify export raw listings. B2B databases such as Apollo, ZoomInfo and UpLead cover companies with employees online and miss most owner-run shops. Purpose-built software such as Contractor Leads finds contractors from live Google data, scores the marketing gap and supplies the owner's name.",
         table: {
           headers: ["Group", "Examples", "Best for", "Limit for contractor prospecting"],
           rows: [
@@ -289,7 +289,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       {
         heading: "Where does Contractor Leads fit, and where does it not?",
         level: 2,
-        body: "Contractor Leads is built for one buyer: agencies, media buyers and sales teams selling to home-service contractors across 18 trades in five countries. It does not sell homeowner leads, it does not cover restaurants or dentists, and it is not a replacement for a B2B database if your customers are corporations. For its intended buyer it compresses the research morning into a scored list with the owner's name and the first email drafted. Ten leads are free to test.",
+        body: "Contractor Leads is built for one buyer: agencies, media buyers and sales teams selling to home-service contractors across 18 trades in five countries. It does not sell homeowner leads, it does not cover restaurants or dentists, and it is not a replacement for a B2B database if your customers are corporations. For its intended buyer it compresses the research morning into a scored list with the owner's name and a checked email. Ten leads are free to test.",
       },
       {
         heading: "Which contractor lead generation option should you start with?",
@@ -418,7 +418,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       {
         heading: "Find contractors whose profiles need work",
         level: 2,
-        body: "Run a trade and metro in Contractor Leads, sort by SEO score ascending and look at rating, review count and website score together. A contractor with 4.8 stars, 30 reviews and no website is the ideal first GBP client. Open the lead, confirm the owner's name and generate the first email from Outreach Studio.",
+        body: "Run a trade and metro in Contractor Leads, sort by SEO score ascending and look at rating, review count and website score together. A contractor with 4.8 stars, 30 reviews and no website is the ideal first GBP client. Open the lead, confirm the owner's name and write a first email that names the profile gap you found.",
       },
     ],
   },
@@ -518,7 +518,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       {
         heading: "Method 9: automate it, with a blank-beats-wrong rule",
         level: 2,
-        body: "Doing the above for 200 contractors a week is a full-time job. Contractor Leads runs owner enrichment on every lead by reading the business website and cross-checking the result. When a name is verified it appears on the lead card with the scores and ad status; when it is not, the field stays blank and Outreach Studio writes to the business instead. Your first 10 leads are free.",
+        body: "Doing the above for 200 contractors a week is a full-time job. Contractor Leads runs owner enrichment on every lead by reading the business website and cross-checking the result. When a name is verified it appears on the lead card with the scores and ad status; when it is not, the field stays blank and you address the business instead. Your first 10 leads are free.",
         callout: {
           title: "Verification habit",
           text: "Use a name only when two sources agree, or one source is the business's own website. Otherwise address the business. A blank beats a wrong name every time.",
@@ -622,7 +622,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       {
         heading: "Build the list",
         level: 2,
-        body: "Run Electrical for the metro in Contractor Leads, sort by SEO score ascending, filter to 4.5 stars and above, and open the top results. Owner enrichment reads the business site; the state licence board confirms the qualifier. Generate the first email in Outreach Studio and save the Hot tier to your pipeline. Pair with the Solar playbook for electricians adding panels and batteries.",
+        body: "Run Electrical for the metro in Contractor Leads, sort by SEO score ascending, filter to 4.5 stars and above, and open the top results. Owner enrichment reads the business site; the state licence board confirms the qualifier. Write the first email around the lead's biggest gap and save the Hot tier as a segment. Pair with the Solar playbook for electricians adding panels and batteries.",
       },
     ],
   },
@@ -791,7 +791,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       {
         heading: "Pair the line with the right first sentence",
         level: 2,
-        body: "The subject earns the open; the first line must deliver what it promised, in one sentence, about their business. Outreach Studio in Contractor Leads drafts the subject and first line from the lead's own audit, so 'your Facebook ads' is followed by what their ads actually land on and 'the review gap in [City]' by the competitor's count. See our cold email guide for full templates and the sequence around them.",
+        body: "The subject earns the open; the first line must deliver what it promised, in one sentence, about their business. Contractor Leads shows each lead's own audit, so you can follow 'your Facebook ads' with what their ads actually land on and 'the review gap in [City]' with the competitor's count. See our cold email guide for full templates and the sequence around them.",
       },
     ],
   },

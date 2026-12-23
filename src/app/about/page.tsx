@@ -56,7 +56,7 @@ export default function AboutPage() {
       <MarketingSubpageHero
         eyebrow="Company & Mission"
         title="About Contractor Leads"
-        description="Contractor Leads is prospecting software for marketing agencies, media buyers and sales teams that sell to home-service contractors: it finds businesses from live Google data, scores them Hot, Warm or Nurture, adds owner names and Meta ad status, and writes the outreach."
+        description="Contractor Leads is prospecting software for marketing agencies, media buyers and sales teams that sell to home-service contractors: it finds businesses from live Google data, scores them Hot, Warm or Nurture, and adds owner names and Meta ad status."
       >
         <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur">
           <HiOutlineShieldCheck className="h-4 w-4 text-fuchsia-300" />
@@ -125,7 +125,7 @@ export default function AboutPage() {
           <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-xs">
             <h3 className="font-semibold text-slate-900 text-[15px]">AI Lead Scoring</h3>
             <p className="mt-1 text-[13px] text-slate-600">
-              0–100 Website, PPC, and SEO opportunity scores categorized into Hot, Warm, and Nurture tiers.
+              0 to 100 Website, PPC, and SEO opportunity scores categorized into Hot, Warm, and Nurture tiers.
             </p>
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-xs">
@@ -141,15 +141,15 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-xs">
-            <h3 className="font-semibold text-slate-900 text-[15px]">Outreach Studio</h3>
+            <h3 className="font-semibold text-slate-900 text-[15px]">Email Checks</h3>
             <p className="mt-1 text-[13px] text-slate-600">
-              Cold email, SMS, and telephone opening scripts tailored to each lead&apos;s specific scores.
+              Emails are checked before export, so your list holds addresses that can receive mail.
             </p>
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-xs">
-            <h3 className="font-semibold text-slate-900 text-[15px]">Pipeline CRM</h3>
+            <h3 className="font-semibold text-slate-900 text-[15px]">Saved Leads and Segments</h3>
             <p className="mt-1 text-[13px] text-slate-600">
-              Visual pipeline tracking from New to Contacted, Meeting Booked, and Retainer Closed.
+              Save leads into segments by trade, city or tier, then export them or push them to your CRM.
             </p>
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-5 shadow-xs">

@@ -57,7 +57,7 @@ const STEPS = [
   {
     icon: HiOutlineArrowDownTray,
     title: "Export or start outreach",
-    text: "Download CSV or Excel, send to GoHighLevel, HubSpot or Zapier, or write a cold email from each lead's own audit in Outreach Studio.",
+    text: "Download CSV or Excel, send to GoHighLevel, HubSpot or Zapier, or write a cold email from each lead's own audit.",
   },
 ];
 
