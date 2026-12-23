@@ -44,6 +44,7 @@ import { buildStateInsight, getStateProfile, topCitiesForState } from "@/lib/sta
 import { StateInsights } from "@/components/marketing/state-insights";
 import { EMAIL_LIST_TRADES } from "@/lib/email-list-pages";
 import { buildStatePitch } from "@/lib/state-pitch";
+import { getStateLocalNote } from "@/lib/state-local-notes";
 
 type Params = { params: Promise<{ slug: string; region: string }> };
 
@@ -97,17 +98,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const descOptions = [
     ...(isGc
       ? [
-          `Find construction and general contractor leads in ${region.name}: residential and commercial GCs with owner names, verified emails and AI scores. 10 free leads.`,
-          `Find construction and general contractor leads in ${region.name}: GCs with owner names, verified emails and AI scores. 10 free leads.`,
+          `Find construction and general contractor leads in ${region.name}: residential and commercial GCs with owner names, checked emails and AI scores. 10 free leads.`,
+          `Find construction and general contractor leads in ${region.name}: GCs with owner names, checked emails and AI scores. 10 free leads.`,
         ]
       : []),
-    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${joinList(metaCities.slice(0, 3))} with owner names, verified emails and AI marketing scores. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${joinList(metaCities.slice(0, 3))} with owner names, verified emails and AI scores. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${joinList(metaCities.slice(0, 2))} with owner names, verified emails and AI scores. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${metaCities[0] ?? region.name} and statewide, with owner names, verified emails and AI scores.`,
-    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} with owner names, verified emails and AI scores, from live Google data. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} with owner names, verified emails and AI scores. 10 free leads.`,
-    `${companies} in ${region.name} with owner names, verified emails and AI scores. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${joinList(metaCities.slice(0, 3))} with owner names, checked emails and AI marketing scores. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${joinList(metaCities.slice(0, 3))} with owner names, checked emails and AI scores. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${joinList(metaCities.slice(0, 2))} with owner names, checked emails and AI scores. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} in ${metaCities[0] ?? region.name} and statewide, with owner names, checked emails and AI scores.`,
+    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} with owner names, checked emails and AI scores, from live Google data. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} in ${region.name}: ${lower} with owner names, checked emails and AI scores. 10 free leads.`,
+    `${companies} in ${region.name} with owner names, checked emails and AI scores. 10 free leads.`,
   ];
   const description = pickMetaText(descOptions, 140, 155);
 
@@ -150,7 +151,10 @@ export default async function TradeRegionPage({ params }: Params) {
   const profile = getStateProfile(region.code);
   if (!profile) notFound();
   const topCities = topCitiesForState(region.code);
-  const insight = buildStateInsight(trade.slug, trade.name, region.name, profile, topCities);
+  const baseInsight = buildStateInsight(trade.slug, trade.name, region.name, profile, topCities);
+  // Hand-written, sourced local notes for the few state pages with search demand.
+  const localNote = getStateLocalNote(trade.slug, region.slug);
+  const insight = localNote ? { ...baseInsight, faqs: [...baseInsight.faqs, ...localNote.faqs] } : baseInsight;
   const pitch = buildStatePitch(trade.slug, region.name, profile, topCities);
   // The four neighbouring (or nearest) states, per the internal linking plan.
   const neighbourRegions = profile.neighbours
@@ -246,6 +250,25 @@ export default async function TradeRegionPage({ params }: Params) {
           topCities={topCities}
           finderHref={finderHref}
         />
+        {localNote ? (
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="font-[family-name:var(--font-display)] text-[22px] font-bold text-slate-900">
+              {localNote.heading}
+            </h2>
+            <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-700">{localNote.intro}</p>
+            <ul className="mt-5 space-y-3">
+              {localNote.facts.map((f) => (
+                <li key={f.text} className="flex gap-3 text-[15px] leading-relaxed text-slate-700">
+                  <HiOutlineCheck className="mt-1 h-4 w-4 shrink-0 text-fuchsia-600" aria-hidden />
+                  <span>
+                    {f.text} <span className="text-[13px] text-slate-500">Source: {f.source}.</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-slate-700">{localNote.takeaway}</p>
+          </div>
+        ) : null}
         <p className="mt-6 text-center text-[14.5px] text-slate-700">
           Prospecting other trades too?{" "}
           <Link href={`/locations/${region.slug}`} className="font-semibold text-fuchsia-700 underline decoration-fuchsia-200 underline-offset-2 hover:decoration-fuchsia-500">
@@ -259,7 +282,7 @@ export default async function TradeRegionPage({ params }: Params) {
             <Link href={`/email-lists/${trade.slug}`} className="font-semibold text-fuchsia-700 underline decoration-fuchsia-200 underline-offset-2 hover:decoration-fuchsia-500">
               Build a {lower} email list for {region.name}
             </Link>{" "}
-            with owner names and verified emails.
+            with owner names and checked emails.
           </p>
         ) : null}
 
