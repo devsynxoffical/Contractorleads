@@ -62,3 +62,22 @@ On 23 Dec its title, description and intro were aimed at agencies, and a "Can I 
 ## 4. New buyer pages
 
 5 trade buyer pages are planned in seo-ops/keywords.csv. Status: PROPOSED, not published.
+
+## 5. Help articles about retired features (added 24 Dec, PROPOSED)
+
+The help center (/help/...) still has articles that teach retired features. They are indexable and in the sitemap:
+
+- /help/hot-leads-saved-leads-pipeline (Pipeline CRM)
+- /help/pipeline-playbook-closing-contractors (Pipeline CRM)
+- /help/email-smtp-inbox-sequences (email sending and Day 1 to 3 sequences; already waiting for a decision since 15 Dec)
+- /help/gmail-app-password-setup (connecting Gmail for sending)
+- /help/ask-expert-vs-support and /help/ask-expert-playbook (AI assistant)
+
+Smaller mentions (Academy, Ask Expert, AI assistant credits) also sit in /help, /help/welcome-to-contractor-leads, /help/how-to-use-lead-finder, /help/plans-credits-billing and /help/troubleshooting-common-errors.
+
+Options for the owner:
+E1. Rewrite the 6 articles around the features that exist (saved leads and segments, exports, CRM push). URLs stay.
+E2. 301 redirect the 6 articles to /help and remove them from the sitemap.
+E3. Keep them but noindex them.
+In all three, the smaller mentions get cleaned up in the same run.
+Nothing changes until the owner picks one.

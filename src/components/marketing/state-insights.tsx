@@ -47,7 +47,7 @@ export function StateInsights({
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
           Search live Google data for {lowerTradeLabel(companiesLabel)} in {stateName}, starting with{" "}
-          {topCities.slice(0, 3).join(", ")}. Contractor Leads adds owner names, verified emails and
+          {topCities.slice(0, 3).join(", ")}. Contractor Leads adds owner names, checked emails and
           an AI score for website, SEO and ad gaps, so your list shows which businesses need marketing
           most. Export it to CSV or Excel; your first 10 leads are free, with no credit card.
         </p>

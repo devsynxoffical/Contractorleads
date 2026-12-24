@@ -217,7 +217,7 @@ const TRADE_COPY: Record<
   "home-improvement": {
     headline: "Home improvement contractor leads for agencies",
     description:
-      "Find home improvement companies with owner names, verified emails, ratings and AI marketing-gap scores.",
+      "Find home improvement companies with owner names, checked emails, ratings and AI marketing-gap scores.",
     angle:
       "Broad home improvement firms sell many services, so they need clear positioning and steady lead flow.",
   },
@@ -246,7 +246,7 @@ const TRADE_COPY: Record<
   fencing: {
     headline: "Fencing contractor leads for agencies",
     description:
-      "Find fence installers and fencing companies with owner names, verified emails and AI opportunity scores.",
+      "Find fence installers and fencing companies with owner names, checked emails and AI opportunity scores.",
     angle:
       "Seasonal demand and quote-driven sales make fence companies a good fit for ads and fast follow-up systems.",
   },
@@ -277,7 +277,7 @@ const TRADE_COPY: Record<
     titleName: "Pool Service",
     headline: "Pool service company leads for agencies",
     description:
-      "Reach pool builders and service companies with live enrichment and outreach studio scripts.",
+      "Reach pool builders and service companies with live Google data, owner names and marketing scores.",
     angle:
       "High LTV customers and regional seasonality make pool trades agency-friendly.",
   },

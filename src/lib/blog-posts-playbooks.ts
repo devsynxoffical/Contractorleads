@@ -226,7 +226,7 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
       {
         heading: "Who is this guide for?",
         level: 2,
-        body: "This playbook is for marketing agencies, media buyers and B2B sellers whose customers are plumbing companies. It is not about getting homeowner jobs for a plumber. For that, read [how much contractor leads cost](/blog/how-much-do-contractor-leads-cost). If you only need contacts, build a [plumbing contractor email list](/email-lists/plumbing) with owner names and verified emails, then use the steps below to decide who to call first.",
+        body: "This playbook is for marketing agencies, media buyers and B2B sellers whose customers are plumbing companies. It is not about getting homeowner jobs for a plumber. For that, read [how much contractor leads cost](/blog/how-much-do-contractor-leads-cost). If you only need contacts, build a [plumbing contractor email list](/email-lists/plumbing) with owner names and checked emails, then use the steps below to decide who to call first.",
       },
       {
         heading: "Why is plumbing a good trade to prospect?",

@@ -94,7 +94,7 @@ export default async function ToolPage({ params }: Params) {
         <section className="mt-10 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
           <p className="text-[15px] leading-relaxed text-slate-700">
             Need contractors to email? Contractor Leads finds roofers, HVAC companies, plumbers and 15 more trades with owner
-            names and verified emails.{" "}
+            names and checked emails.{" "}
             <Link href="/register" className="font-semibold text-fuchsia-700 underline decoration-fuchsia-200 underline-offset-2">
               Start with 10 free leads
             </Link>
@@ -128,8 +128,8 @@ export default async function ToolPage({ params }: Params) {
       </SubpageSection>
 
       <SubpageCtaBand
-        title="Find contractor leads with verified emails"
-        description="Search 18 trades by city or state, add owner names and verified emails, and send from warmed-up mailboxes."
+        title="Find contractor leads with checked emails"
+        description="Search 18 trades by city or state, add owner names and checked emails, and send from warmed-up mailboxes."
         primaryLabel="Start free"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

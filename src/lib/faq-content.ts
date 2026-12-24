@@ -76,7 +76,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "How do credits work in Contractor Leads?",
-        a: "One credit equals one lead returned by a search. If a search asks for 50 leads and returns 48, the account is charged 48 credits. Re-exporting leads already found is free. The AI assistant and outreach generation use a small number of credits per request, listed on the pricing page.",
+        a: "One credit equals one lead returned by a search. If a search asks for 50 leads and returns 48, the account is charged 48 credits. Re-exporting leads already found is free.",
       },
       {
         q: "Can I cancel Contractor Leads at any time?",

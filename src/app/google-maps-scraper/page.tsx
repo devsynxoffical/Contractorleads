@@ -160,7 +160,7 @@ export default function GoogleMapsScraperPage() {
             What is a Google Maps scraper for leads?
           </h2>
           <p className={`${SPEAKABLE_CLASS} mt-3 text-[15.5px] leading-relaxed text-slate-700`}>
-            A Google Maps scraper collects business listings, such as name, phone, website, rating and reviews, from Google Maps for a category and area. Contractor Leads does this for home-service contractors with live Google data, then adds owner names, verified emails, Meta ad status and AI scores, and exports to CSV or Excel.
+            A Google Maps scraper collects business listings, such as name, phone, website, rating and reviews, from Google Maps for a category and area. Contractor Leads does this for home-service contractors with live Google data, then adds owner names, checked emails, Meta ad status and AI scores, and exports to CSV or Excel.
           </p>
           <KeyFacts className="mt-3" />
         </div>

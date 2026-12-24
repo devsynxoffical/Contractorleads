@@ -53,7 +53,7 @@ const STEPS = [
   },
   {
     icon: HiOutlineShieldCheck,
-    title: "Owners and verified emails",
+    title: "Owners and checked emails",
     text: "Each company gets the owner or decision-maker where it can be matched, and every email is labelled safe, catch-all, role-based or invalid.",
   },
   {
@@ -180,7 +180,7 @@ export default function ContractorEmailListPage() {
           ]),
           webPageJsonLd({
             name: "Contractors email list builder",
-            description: "Build a contractor or construction company email list by trade and area, with owner names and verified emails.",
+            description: "Build a contractor or construction company email list by trade and area, with owner names and checked emails.",
             path: PATH,
             dateModified: pageUpdated(PATH),
             speakable: true,
@@ -196,7 +196,7 @@ export default function ContractorEmailListPage() {
         updated={pageUpdated(PATH)}
         description="Roofers, HVAC companies, plumbers, general contractors and 14 more trades. Owner names where they can be confirmed, and every email checked before it reaches your campaign."
       >
-        <HeroChecks items={["18 trades", "Any US city or state", "Verified emails", "10 free leads"]} />
+        <HeroChecks items={["18 trades", "Any US city or state", "Checked emails", "10 free leads"]} />
       </MarketingSubpageHero>
 
       <section className="relative bg-gradient-to-b from-violet-50/70 via-white to-white py-12 sm:py-16">
@@ -220,7 +220,7 @@ export default function ContractorEmailListPage() {
         <KeyFacts className="mx-auto mt-4 max-w-3xl text-center" />
       </SubpageSection>
 
-      <SubpageSection tone="light" eyebrow="How it works" title="From trade to verified email list in three steps">
+      <SubpageSection tone="light" eyebrow="How it works" title="From trade to checked email list in three steps">
         <StepCards steps={STEPS} />
       </SubpageSection>
 
@@ -369,7 +369,7 @@ export default function ContractorEmailListPage() {
 
       <SubpageCtaBand
         title="Build your contractors email list free"
-        description="Pick a trade and an area, get owners and verified emails, and export. Your first 10 leads are free."
+        description="Pick a trade and an area, get owners and checked emails, and export. Your first 10 leads are free."
         primaryLabel="Build my email list"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

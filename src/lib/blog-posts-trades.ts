@@ -47,7 +47,7 @@ export const TRADE_GUIDE_POSTS: BlogPost[] = [
     faqs: [
       {
         q: "Where can I find general contractor leads?",
-        a: "Google Maps is the richest free source because almost every GC keeps a Business Profile with reviews, a phone number and often a website. Lead tools such as Contractor Leads pull those profiles in bulk by city or state and add owner names, verified emails and opportunity scores. State contractor licence boards and local builders' associations are useful second sources for verifying that a company is active.",
+        a: "Google Maps is the richest free source because almost every GC keeps a Business Profile with reviews, a phone number and often a website. Lead tools such as Contractor Leads pull those profiles in bulk by city or state and add owner names, checked emails and opportunity scores. State contractor licence boards and local builders' associations are useful second sources for verifying that a company is active.",
       },
       {
         q: "Are residential or commercial general contractors better clients for an agency?",
@@ -77,12 +77,12 @@ export const TRADE_GUIDE_POSTS: BlogPost[] = [
       {
         heading: "Where general contractor leads come from",
         level: 2,
-        body: "Start with Google Maps, because a GC without a Business Profile is rarely worth pitching. Search by city and category, or use the [Google Maps scraper](/google-maps-scraper) to export every profile with reviews, phone, website and address in one pass. Then enrich the list with owner names and verified emails; our guide to [finding a business owner's name](/blog/how-to-find-business-owner-name) covers the manual methods if you are working by hand.",
+        body: "Start with Google Maps, because a GC without a Business Profile is rarely worth pitching. Search by city and category, or use the [Google Maps scraper](/google-maps-scraper) to export every profile with reviews, phone, website and address in one pass. Then enrich the list with owner names and checked emails; our guide to [finding a business owner's name](/blog/how-to-find-business-owner-name) covers the manual methods if you are working by hand.",
         table: {
           headers: ["Source", "What you get", "Best used for"],
           rows: [
             ["Google Maps / Business Profiles", "Name, phone, site, reviews, category", "Building the base list by city"],
-            ["Lead tool with enrichment", "Owner name, verified email, gap scores", "Prioritising and outreach"],
+            ["Lead tool with enrichment", "Owner name, checked email, gap scores", "Prioritising and outreach"],
             ["State licence board", "Licence status and classification", "Confirming the company is active"],
             ["Local builders' association", "Member directory", "Finding established, reputable firms"],
             ["Building permit data", "Recent permitted projects", "Spotting firms that are actively growing"],
@@ -207,7 +207,7 @@ export const TRADE_GUIDE_POSTS: BlogPost[] = [
       {
         heading: "Where remodeling leads come from",
         level: 2,
-        body: "Most remodelers keep a Google Business Profile, so Maps is the base list. Add Houzz and similar portfolio sites, which show who invests in their image, and permit data for kitchens and additions, which shows who is busy. Enrich the list with owner names and verified emails before you reach out.",
+        body: "Most remodelers keep a Google Business Profile, so Maps is the base list. Add Houzz and similar portfolio sites, which show who invests in their image, and permit data for kitchens and additions, which shows who is busy. Enrich the list with owner names and checked emails before you reach out.",
         table: {
           headers: ["Source", "Signal it gives you"],
           rows: [
@@ -408,7 +408,7 @@ export const TRADE_GUIDE_POSTS: BlogPost[] = [
       },
       {
         q: "How do I find the owner of a concrete company?",
-        a: "Check the Business Profile, the website's about page, the state business registry and LinkedIn. Contractor Leads adds owner names and verified emails automatically for most companies.",
+        a: "Check the Business Profile, the website's about page, the state business registry and LinkedIn. Contractor Leads adds owner names and checked emails automatically for most companies.",
       },
     ],
     sections: [

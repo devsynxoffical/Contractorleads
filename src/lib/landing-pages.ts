@@ -555,13 +555,13 @@ export const LANDING_PAGES: LandingPage[] = [
     metaDescription: "Find owner emails with a contractor email finder: checked emails for roofers, HVAC, plumbers and 15 more trades, for agencies. 10 free leads.",
     breadcrumb: "Contractor email finder",
     eyebrow: "Contractor email finder",
-    h1: "Contractor email finder: owner names and verified emails",
+    h1: "Contractor email finder: owner names and checked emails",
     heroDescription: "Find the people who decide at roofing, HVAC, plumbing and other contracting businesses, with emails verified before you send.",
     quickAnswer: {
       q: "How do I find a contractor's email address?",
       a: "Search the business by trade and city in Contractor Leads, or upload a list of companies. It reads the business website and other sources to find the owner's name and email, then verifies each address as safe, catch-all, role-based or invalid, so you only send to emails that are likely to arrive.",
     },
-    intro: "The Contractor Leads contractor email finder gives agencies and sales teams the owner's name and a verified email for home-service businesses, not just a generic info@ address. Search 18 trades by city or state with live Google data, or upload your own list, and send outreach to people who can actually say yes.",
+    intro: "The Contractor Leads contractor email finder gives agencies and sales teams the owner's name and a checked email for home-service businesses, not just a generic info@ address. Search 18 trades by city or state with live Google data, or upload your own list, and send outreach to people who can actually say yes.",
     sections: [
       {
         heading: "How the contractor email finder works",
@@ -611,7 +611,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         q: "Can I upload my own list of contractors?",
-        a: "Yes. The bulk email finder accepts a list of businesses and returns owner names and verified emails where they can be found, so you can enrich a list you already have instead of starting from a search. Upload a CSV or Excel file with business names and websites, and the results can be exported back to CSV or Excel.",
+        a: "Yes. The bulk email finder accepts a list of businesses and returns owner names and checked emails where they can be found, so you can enrich a list you already have instead of starting from a search. Upload a CSV or Excel file with business names and websites, and the results can be exported back to CSV or Excel.",
       },
       {
         q: "Which trades does the contractor email finder cover?",
@@ -636,7 +636,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     cta: { href: "/register", label: "Find contractor emails free" },
     ctaBand: {
-      title: "Find contractor owners and verified emails",
+      title: "Find contractor owners and checked emails",
       description: "Search 18 trades by city or upload a list. Your first 10 leads are free, no card needed.",
     },
   },
@@ -989,7 +989,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         q: "Does Contractor Leads provide permit or new construction leads?",
-        a: "No. Contractor Leads helps marketing agencies and sales teams find contractors as clients. Contractors seeking new construction work should use permit data, builder relationships and bid platforms covered in this guide. Agencies that sell services to builders and general contractors can use it to find those companies, with owner names, verified emails and AI scores.",
+        a: "No. Contractor Leads helps marketing agencies and sales teams find contractors as clients. Contractors seeking new construction work should use permit data, builder relationships and bid platforms covered in this guide. Agencies that sell services to builders and general contractors can use it to find those companies, with owner names, checked emails and AI scores.",
       },
     ],
     related: [

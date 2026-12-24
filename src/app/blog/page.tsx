@@ -125,7 +125,7 @@ export default function BlogIndexPage() {
           <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-700">
             Agencies find contractor leads by searching Google Maps data for a trade and area, keeping the
             businesses with clear marketing gaps (no website, few reviews, no ads), then adding the owner&apos;s
-            name and a verified email before reaching out. These guides cover each step, from building the list
+            name and a checked email before reaching out. These guides cover each step, from building the list
             to the first email.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">

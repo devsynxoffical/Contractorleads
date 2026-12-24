@@ -76,16 +76,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = pickMetaText(titleOptions, 30, 60);
   const descOptions = [
     ...(trade.slug === "hvac"
-      ? ["Find HVAC companies to pitch in any US state. Phone, website status, reviews and verified emails where available. Built for agencies. First list free."]
+      ? ["Find HVAC companies to pitch in any US state. Phone, website status, reviews and checked emails where available. Built for agencies. First list free."]
       : []),
     ...(isGc
-      ? ["Find construction and general contractor leads for your agency: residential and commercial GCs with owner names, verified emails and AI scores."]
+      ? ["Find construction and general contractor leads for your agency: residential and commercial GCs with owner names, checked emails and AI scores."]
       : []),
-    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, verified emails and AI marketing scores in any US city or state. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, verified emails and AI scores in any US city or state. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, verified emails and AI scores by city or state. 10 free leads included.`,
-    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, verified emails and AI scores by city or state. 10 free leads.`,
-    `Find ${lowerTradeLabel(find)}: ${lowerTradeLabel(companies)} with owner names, verified emails and AI scores. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, checked emails and AI marketing scores in any US city or state. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, checked emails and AI scores in any US city or state. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, checked emails and AI scores by city or state. 10 free leads included.`,
+    `Find ${lowerTradeLabel(find)} for your agency: ${lowerTradeLabel(companies)} with owner names, checked emails and AI scores by city or state. 10 free leads.`,
+    `Find ${lowerTradeLabel(find)}: ${lowerTradeLabel(companies)} with owner names, checked emails and AI scores. 10 free leads.`,
   ];
   return buildMetadata({
     title,

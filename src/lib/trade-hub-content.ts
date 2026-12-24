@@ -28,7 +28,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   roofing: {
     quickAnswer: {
       q: "How do agencies find roofing contractor leads?",
-      a: "Agencies find roofing contractor leads by searching live Google data for roofers by city or state, then prioritising companies with strong reviews but weak websites, no Local Services Ads or no storm-repair pages. Contractor Leads adds owner names, verified emails and AI scores, so you pitch the roofers most likely to buy first.",
+      a: "Agencies find roofing contractor leads by searching live Google data for roofers by city or state, then prioritising companies with strong reviews but weak websites, no Local Services Ads or no storm-repair pages. Contractor Leads adds owner names, checked emails and AI scores, so you pitch the roofers most likely to buy first.",
     },
     buys: [
       "Local Services Ads and Google Ads for storm, repair and replacement searches",
@@ -70,7 +70,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   hvac: {
     quickAnswer: {
       q: "How do agencies find HVAC contractor leads?",
-      a: "Search HVAC in your target city or state, check the website status and reviews on each lead, and start with businesses that clearly need help: no website, few reviews or no online booking. Contractor Leads adds owner names, verified emails where available and AI scores, so you can rank who to pitch first.",
+      a: "Search HVAC in your target city or state, check the website status and reviews on each lead, and start with businesses that clearly need help: no website, few reviews or no online booking. Contractor Leads adds owner names, checked emails where available and AI scores, so you can rank who to pitch first.",
     },
     h1: "Find HVAC Leads for Your Agency",
     whyPitch:
@@ -80,7 +80,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
       { href: "/businesses-without-websites", label: "list of businesses without websites" },
     ],
     leadDataIntro:
-      "Every HVAC lead comes with the company name, phone and address, website status and review count, a verified email where available, and a lead score.",
+      "Every HVAC lead comes with the company name, phone and address, website status and review count, a checked email where available, and a lead score.",
     aeo: true,
     buys: [
       "Google Ads and Local Services Ads for AC repair, furnace repair and replacement",
@@ -118,7 +118,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   plumbing: {
     quickAnswer: {
       q: "How do agencies find plumbing contractor leads?",
-      a: "Agencies find plumbing contractor leads by searching live Google data for plumbers by city or state, then targeting owner-run companies with strong reviews but slow call handling, weak websites or no Local Services Ads. Contractor Leads adds owner names, verified emails and AI scores so you pitch the plumbers with the biggest visible gaps first.",
+      a: "Agencies find plumbing contractor leads by searching live Google data for plumbers by city or state, then targeting owner-run companies with strong reviews but slow call handling, weak websites or no Local Services Ads. Contractor Leads adds owner names, checked emails and AI scores so you pitch the plumbers with the biggest visible gaps first.",
     },
     buys: [
       "Local Services Ads and emergency-search Google Ads",
@@ -160,7 +160,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   electrical: {
     quickAnswer: {
       q: "How do agencies find electrical contractor leads?",
-      a: "Agencies find electrical contractor leads by searching live Google data for electricians by city or state, then targeting owner-run companies with good reviews but no pages for high-ticket work such as panel upgrades, generators and EV chargers. Contractor Leads adds owner names, verified emails and AI scores so you can prioritise the best prospects.",
+      a: "Agencies find electrical contractor leads by searching live Google data for electricians by city or state, then targeting owner-run companies with good reviews but no pages for high-ticket work such as panel upgrades, generators and EV chargers. Contractor Leads adds owner names, checked emails and AI scores so you can prioritise the best prospects.",
     },
     buys: [
       "Landing pages and search ads for panel upgrades, generators and EV chargers",
@@ -202,7 +202,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   solar: {
     quickAnswer: {
       q: "How do agencies find solar contractor leads?",
-      a: "Agencies find solar contractor leads by searching live Google data for solar installers by city or state, then focusing on independent installers with strong reviews but weak websites, unclear financing pages or no ads. Contractor Leads adds owner names, verified emails and AI scores, so you can reach the installers most likely to need marketing help.",
+      a: "Agencies find solar contractor leads by searching live Google data for solar installers by city or state, then focusing on independent installers with strong reviews but weak websites, unclear financing pages or no ads. Contractor Leads adds owner names, checked emails and AI scores, so you can reach the installers most likely to need marketing help.",
     },
     buys: [
       "Meta and Google ads with clear savings, financing and battery-backup messaging",
@@ -244,7 +244,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "general-contractors": {
     quickAnswer: {
       q: "How do agencies find general contractor leads?",
-      a: "Agencies find general contractor leads by searching live Google data for general contractors and builders by city or state, then targeting residential and remodel-focused firms with strong reviews but thin project galleries and no search ads. Contractor Leads adds owner names, verified emails and AI scores, so you can pitch the right GCs first.",
+      a: "Agencies find general contractor leads by searching live Google data for general contractors and builders by city or state, then targeting residential and remodel-focused firms with strong reviews but thin project galleries and no search ads. Contractor Leads adds owner names, checked emails and AI scores, so you can pitch the right GCs first.",
     },
     buys: [
       "Project-gallery websites with pages for additions, kitchens and custom homes",
@@ -286,7 +286,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   remodeling: {
     quickAnswer: {
       q: "How do agencies find remodeling contractor leads?",
-      a: "Agencies find remodeling contractor leads by searching live Google data for kitchen, bath and whole-home remodelers by city or state, then targeting owner-run firms with strong reviews but few project photos, no room-specific pages and no search ads. Contractor Leads adds owner names, verified emails and AI scores so you can prioritise who to pitch.",
+      a: "Agencies find remodeling contractor leads by searching live Google data for kitchen, bath and whole-home remodelers by city or state, then targeting owner-run firms with strong reviews but few project photos, no room-specific pages and no search ads. Contractor Leads adds owner names, checked emails and AI scores so you can prioritise who to pitch.",
     },
     buys: [
       "Portfolio websites organised by room, with before-and-after photos",
@@ -328,7 +328,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "home-improvement": {
     quickAnswer: {
       q: "How do agencies find home improvement company leads?",
-      a: "Search live Google data for home improvement and handyman companies by city, then keep the ones that offer several services but show only one generic page, few recent reviews or no booking option. Contractor Leads adds owner names, verified emails and scores so you call the companies with the clearest gap first.",
+      a: "Search live Google data for home improvement and handyman companies by city, then keep the ones that offer several services but show only one generic page, few recent reviews or no booking option. Contractor Leads adds owner names, checked emails and scores so you call the companies with the clearest gap first.",
     },
     buys: [
       "A website with a separate page for each service they offer (decks, bathrooms, repairs, painting)",
@@ -362,7 +362,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   flooring: {
     quickAnswer: {
       q: "How do agencies find flooring company leads?",
-      a: "Search live Google data for flooring installers and flooring stores by city, then separate install-only contractors from showrooms, because they buy different marketing. Keep companies with few photos, no product pages or weak reviews. Contractor Leads adds owner names, verified emails and an opportunity score to each.",
+      a: "Search live Google data for flooring installers and flooring stores by city, then separate install-only contractors from showrooms, because they buy different marketing. Keep companies with few photos, no product pages or weak reviews. Contractor Leads adds owner names, checked emails and an opportunity score to each.",
     },
     buys: [
       "Project photo galleries by floor type (hardwood, LVP, tile, carpet)",
@@ -396,7 +396,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   landscaping: {
     quickAnswer: {
       q: "How do agencies find landscaping company leads?",
-      a: "Search live Google data for landscapers and lawn care companies by city, then split design-build landscapers from maintenance crews, because they sell different services. Many have no website or a thin one, which makes them easy to qualify. Contractor Leads adds owner names, verified emails and a website score.",
+      a: "Search live Google data for landscapers and lawn care companies by city, then split design-build landscapers from maintenance crews, because they sell different services. Many have no website or a thin one, which makes them easy to qualify. Contractor Leads adds owner names, checked emails and a website score.",
     },
     buys: [
       "A first website or a rebuild with a project gallery",
@@ -430,7 +430,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   painting: {
     quickAnswer: {
       q: "How do agencies find painting company leads?",
-      a: "Search live Google data for painting contractors by city, then separate residential repaint companies from commercial painters. Keep companies with few photos, few recent reviews or no estimate form. Contractor Leads adds owner names, verified emails and an opportunity score so you start with the clearest gaps.",
+      a: "Search live Google data for painting contractors by city, then separate residential repaint companies from commercial painters. Keep companies with few photos, few recent reviews or no estimate form. Contractor Leads adds owner names, checked emails and an opportunity score so you start with the clearest gaps.",
     },
     buys: [
       "Before-and-after galleries for interior and exterior work",
@@ -464,7 +464,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   concrete: {
     quickAnswer: {
       q: "How do agencies find concrete contractor leads?",
-      a: "Search live Google data for concrete contractors by city and separate residential flatwork (driveways, patios) from commercial and decorative concrete. Keep companies with no project photos, no service pages or few reviews. Contractor Leads adds owner names, verified emails and a website score.",
+      a: "Search live Google data for concrete contractors by city and separate residential flatwork (driveways, patios) from commercial and decorative concrete. Keep companies with no project photos, no service pages or few reviews. Contractor Leads adds owner names, checked emails and a website score.",
     },
     buys: [
       "A website with pages for driveways, patios, foundations and decorative concrete",
@@ -498,7 +498,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "windows-and-doors": {
     quickAnswer: {
       q: "How do agencies find window and door company leads?",
-      a: "Search live Google data for window and door installers and replacement companies by city, then separate dealers of a single brand from independent installers. Keep companies with weak product pages, few reviews or no financing information. Contractor Leads adds owner names, verified emails and an opportunity score.",
+      a: "Search live Google data for window and door installers and replacement companies by city, then separate dealers of a single brand from independent installers. Keep companies with weak product pages, few reviews or no financing information. Contractor Leads adds owner names, checked emails and an opportunity score.",
     },
     buys: [
       "Pages for window replacement, door installation and each product line",
@@ -532,7 +532,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   fencing: {
     quickAnswer: {
       q: "How do agencies find fencing contractor leads?",
-      a: "Search live Google data for fence companies by city and note which materials they install (wood, vinyl, chain link, aluminum) and whether they do residential or commercial work. Keep companies with one generic page, few photos or few reviews. Contractor Leads adds owner names, verified emails and a website score.",
+      a: "Search live Google data for fence companies by city and note which materials they install (wood, vinyl, chain link, aluminum) and whether they do residential or commercial work. Keep companies with one generic page, few photos or few reviews. Contractor Leads adds owner names, checked emails and a website score.",
     },
     buys: [
       "Pages for each fence type and service area",
@@ -566,7 +566,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "garage-doors": {
     quickAnswer: {
       q: "How do agencies find garage door company leads?",
-      a: "Search live Google data for garage door repair and installation companies by city. Repair calls are urgent, so check answer speed, click-to-call and reviews first, then whether they have pages for repair, springs, openers and new doors. Contractor Leads adds owner names, verified emails and an opportunity score.",
+      a: "Search live Google data for garage door repair and installation companies by city. Repair calls are urgent, so check answer speed, click-to-call and reviews first, then whether they have pages for repair, springs, openers and new doors. Contractor Leads adds owner names, checked emails and an opportunity score.",
     },
     buys: [
       "Pages for repair, broken springs, openers and new door installation",
@@ -600,7 +600,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "pest-control": {
     quickAnswer: {
       q: "How do agencies find pest control company leads?",
-      a: "Search live Google data for pest control companies and exterminators by city, then check which pests and services they cover and whether they sell recurring service plans. Keep independent operators with thin pages or few reviews. Contractor Leads adds owner names, verified emails and an opportunity score.",
+      a: "Search live Google data for pest control companies and exterminators by city, then check which pests and services they cover and whether they sell recurring service plans. Keep independent operators with thin pages or few reviews. Contractor Leads adds owner names, checked emails and an opportunity score.",
     },
     buys: [
       "Pages for each pest (termites, rodents, bed bugs, mosquitoes) and service area",
@@ -634,7 +634,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "cleaning-services": {
     quickAnswer: {
       q: "How do agencies find cleaning company leads?",
-      a: "Search live Google data for house cleaning, maid services and commercial cleaning companies by city, then split residential from commercial cleaners, because they buy different marketing. Keep companies with no booking option, few reviews or a thin site. Contractor Leads adds owner names, verified emails and a website score.",
+      a: "Search live Google data for house cleaning, maid services and commercial cleaning companies by city, then split residential from commercial cleaners, because they buy different marketing. Keep companies with no booking option, few reviews or a thin site. Contractor Leads adds owner names, checked emails and a website score.",
     },
     buys: [
       "Online booking and instant quotes",
@@ -668,7 +668,7 @@ export const TRADE_HUB_CONTENT: Record<string, TradeHubContent> = {
   "pool-services": {
     quickAnswer: {
       q: "How do agencies find pool service company leads?",
-      a: "Search live Google data for pool cleaning, repair and pool builders by city, then separate weekly service companies from builders, because one sells recurring maintenance and the other sells large projects. Keep companies with thin pages or few reviews. Contractor Leads adds owner names, verified emails and an opportunity score.",
+      a: "Search live Google data for pool cleaning, repair and pool builders by city, then separate weekly service companies from builders, because one sells recurring maintenance and the other sells large projects. Keep companies with thin pages or few reviews. Contractor Leads adds owner names, checked emails and an opportunity score.",
     },
     buys: [
       "Recurring weekly service sign-ups",

@@ -155,7 +155,7 @@ export const LIST_POSTS: BlogPost[] = [
       { label: "FTC: CAN-SPAM Act, a compliance guide for business", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
     ],
     directAnswer:
-      "Buying a contractor email list is quick, but the data is a snapshot that starts ageing the day it is compiled, owner names are often missing, and old addresses raise your bounce rate. Building a list from live data for your exact trade and area costs a little more effort but gives fresher contacts, owner names and verified emails. Buy only for one-off, broad uses such as market sizing or direct mail; build for cold email.",
+      "Buying a contractor email list is quick, but the data is a snapshot that starts ageing the day it is compiled, owner names are often missing, and old addresses raise your bounce rate. Building a list from live data for your exact trade and area costs a little more effort but gives fresher contacts, owner names and checked emails. Buy only for one-off, broad uses such as market sizing or direct mail; build for cold email.",
     summary:
       "A side-by-side comparison of bought and built contractor email lists, the hidden costs of stale data, and a checklist for judging any list vendor.",
     faqs: [
@@ -195,7 +195,7 @@ export const LIST_POSTS: BlogPost[] = [
             ["Targeting", "Seller's categories and regions", "Your exact trade, city, county or radius"],
             ["Owner names", "Often missing or generic", "Added where they can be confirmed"],
             ["Email verification", "Varies; often not re-checked", "Checked before export"],
-            ["Bounce risk", "Higher, rises as the list ages", "Lower when you send to verified emails"],
+            ["Bounce risk", "Higher, rises as the list ages", "Lower when you send to checked emails"],
             ["Speed to first send", "Immediate", "Minutes per city-sized list"],
             ["Exclusivity", "Sold to many buyers", "Built for you"],
           ],
@@ -315,7 +315,7 @@ export const LIST_POSTS: BlogPost[] = [
             ["Opt-outs within 10 business days", "CAN-SPAM (law)", "Suppress opt-outs automatically, across all mailboxes"],
             ["SPF, DKIM and DMARC", "Mailbox providers", "Set up DNS records before sending"],
             ["Spam complaints below 0.3%", "Google sender guidelines", "Send relevant emails in small batches"],
-            ["Low bounce rate", "Mailbox providers", "Send only to verified emails"],
+            ["Low bounce rate", "Mailbox providers", "Send only to checked emails"],
           ],
         },
       },
@@ -340,7 +340,7 @@ export const LIST_POSTS: BlogPost[] = [
           "Postal address in the footer",
           "Clear opt-out link or instruction, working for at least 30 days",
           "Opt-out list synced across every mailbox and tool",
-          "Only verified emails in the list (see [contractor email lists](/contractor-email-list))",
+          "Only checked emails in the list (see [contractor email lists](/contractor-email-list))",
           "SPF, DKIM and DMARC records in place for the sending domain",
           "Recipients outside the US checked against CASL, PECR or GDPR",
         ],

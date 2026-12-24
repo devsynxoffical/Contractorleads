@@ -66,7 +66,7 @@ const COMPARE = {
   rows: [
     ["Fresh when you pull it", false, true, true],
     ["Owner name", "Sometimes", false, true],
-    ["Verified emails", "Varies", false, true],
+    ["Checked emails", "Varies", false, true],
     ["Marketing-gap scores", false, false, true],
     ["Meta ad status", false, false, true],
     ["Outreach written per lead", false, false, true],
@@ -170,7 +170,7 @@ export default function ContractorListPage() {
       <SubpageSection tone="soft" eyebrow="Quick answer" title="What makes a contractor list worth using?">
         <div className="mx-auto max-w-3xl rounded-3xl border border-fuchsia-200 bg-gradient-to-br from-fuchsia-50 to-violet-50 p-6 sm:p-8">
           <p className={`${SPEAKABLE_CLASS} text-[16px] leading-relaxed text-slate-700`}>
-            Fresh data, a working phone number, a verified email and signals you can pitch on, such as no website or
+            Fresh data, a working phone number, a checked email and signals you can pitch on, such as no website or
             few reviews. Old purchased lists miss all of that. Contractor Leads builds each list at the time you
             search and scores every company&apos;s website, SEO and ads, so you start with the contractors most likely
             to need your service.

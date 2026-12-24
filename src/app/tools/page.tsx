@@ -78,8 +78,8 @@ export default function ToolsHub() {
         </div>
       </SubpageSection>
       <SubpageCtaBand
-        title="Find contractor leads with verified emails"
-        description="Search 18 trades by city or state, add owner names and verified emails, and export. Your first 10 leads are free."
+        title="Find contractor leads with checked emails"
+        description="Search 18 trades by city or state, add owner names and checked emails, and export. Your first 10 leads are free."
         primaryLabel="Start free"
         secondaryHref="/pricing"
         secondaryLabel="View plans"
