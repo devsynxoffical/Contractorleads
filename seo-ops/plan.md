@@ -84,3 +84,8 @@ Nothing changes until the owner picks one.
 
 ## Owner decisions log
 - 24 Dec 2026: Meta ad status stays on the site and may be promoted (owner: "Keep Meta ad status").
+
+## 6. Claims vs the app (added 24 Dec pm, PROPOSED)
+The app hides the Meta ad check, website score and PPC/SEO opportunity scores (one switch, off for all accounts). About 100 marketing spots still promise them.
+F1. Turn them back on in the app; copy stays.
+F2. Keep them off; rewrite copy to the lead score, SME score, owner names and checked emails.
