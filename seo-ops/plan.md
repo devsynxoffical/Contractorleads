@@ -63,7 +63,7 @@ On 23 Dec its title, description and intro were aimed at agencies, and a "Can I 
 
 5 trade buyer pages are planned in seo-ops/keywords.csv. Status: PROPOSED, not published.
 
-## 5. Help articles about retired features (added 24 Dec, PROPOSED)
+## 5. Help articles about retired features (added 24 Dec; owner chose E1 on 24 Dec, DONE)
 
 The help center (/help/...) still has articles that teach retired features. They are indexable and in the sitemap:
 

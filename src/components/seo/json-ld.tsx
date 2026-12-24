@@ -1,5 +1,6 @@
 import { absoluteUrl, MARKETING_FAQ, PARENT_COMPANY, SEO, seoBaseUrl, seoSameAs } from "@/lib/seo";
 import { EMAIL_BRAND } from "@/lib/email-brand";
+import { SITE_PHONE_E164 } from "@/lib/site-contact";
 
 /**
  * Structured data (schema.org JSON-LD) for rich results.
@@ -94,6 +95,7 @@ export function organizationJsonLd() {
     logo: logoObject(),
     image: { "@id": SCHEMA_IDS.logo() },
     email: EMAIL_BRAND.contactEmail,
+    telephone: SITE_PHONE_E164,
     description: COMPANY_DESCRIPTION,
     sameAs: seoSameAs(),
     address: ADDRESS,
@@ -103,6 +105,7 @@ export function organizationJsonLd() {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: EMAIL_BRAND.contactEmail,
+        telephone: SITE_PHONE_E164,
         url: absoluteUrl("/help"),
         availableLanguage: ["English"],
       },
@@ -110,6 +113,7 @@ export function organizationJsonLd() {
         "@type": "ContactPoint",
         contactType: "sales",
         email: EMAIL_BRAND.contactEmail,
+        telephone: SITE_PHONE_E164,
         url: absoluteUrl("/enterprise/book"),
         availableLanguage: ["English"],
       },

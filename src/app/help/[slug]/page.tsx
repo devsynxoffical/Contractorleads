@@ -32,16 +32,16 @@ export function generateStaticParams() {
 }
 
 /** Search titles for the public help pages (keyword first, brand last, under 60 characters).
- *  The in-app Academy keeps the original article titles. */
+ *  Articles without an entry use their own title. */
 const HELP_SEO_TITLES: Record<string, string> = {
   "welcome-to-contractor-leads": "Getting Started with Contractor Leads: Quick Start Guide",
-  "setup-hub-complete-walkthrough": "Setup Hub Walkthrough: Email, API and CRM | Contractor Leads",
+  "setup-hub-complete-walkthrough": "Setup Hub Walkthrough: Profile, API and CRM Webhooks",
   "how-to-use-lead-finder": "How to Use Lead Finder: Step by Step | Contractor Leads",
   "reading-lead-scores-and-enrichment": "Lead Scores Explained: Hot, Warm, Nurture | Contractor Leads",
   "lead-map-and-exports": "Lead Map and CSV or Excel Exports | Contractor Leads Help",
-  "hot-leads-saved-leads-pipeline": "Hot Leads, Saved Leads and Pipeline CRM | Contractor Leads",
-  "pipeline-playbook-closing-contractors": "Closing Contractor Deals: Pipeline Playbook for Agencies",
-  "email-smtp-inbox-sequences": "Email Setup: SMTP, Inbox and Sequences | Contractor Leads",
+  "hot-leads-saved-leads-pipeline": "Hot Leads, Saved Leads and Segments | Contractor Leads",
+  "pipeline-playbook-closing-contractors": "Closing Contractor Deals: A Sales Playbook for Agencies",
+  "email-smtp-inbox-sequences": "Contractor Emails: Finding, Checking and Sending Safely",
   "gmail-app-password-setup": "Gmail App Password Setup for SMTP (Step by Step)",
   "plans-credits-billing": "Plans, Credits and Billing Explained | Contractor Leads",
   "troubleshooting-common-errors": "Troubleshooting Common Errors and Fixes | Contractor Leads",
