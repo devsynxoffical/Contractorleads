@@ -43,7 +43,7 @@ export const PLAN_MATRIX_GROUPS: PlanMatrixGroup[] = [
   },
   {
     id: "core",
-    label: "Core pipeline",
+    label: "Core features",
     rows: [
       {
         feature: "AI scoring + owner enrichment",
@@ -53,7 +53,7 @@ export const PLAN_MATRIX_GROUPS: PlanMatrixGroup[] = [
         enterprise: "✓",
       },
       {
-        feature: "Pipeline CRM, saved leads & notes",
+        feature: "Saved leads, segments & notes",
         starter: "✓",
         growth: "✓",
         agency: "✓",
@@ -62,26 +62,6 @@ export const PLAN_MATRIX_GROUPS: PlanMatrixGroup[] = [
       {
         feature: "CSV & Excel export",
         starter: "✓",
-        growth: "✓",
-        agency: "✓",
-        enterprise: "✓",
-      },
-    ],
-  },
-  {
-    id: "ai",
-    label: "AI & outreach",
-    rows: [
-      {
-        feature: "Ask Contractor Leads + Outreach Studio",
-        starter: "✓",
-        growth: "✓",
-        agency: "Priority",
-        enterprise: "Priority",
-      },
-      {
-        feature: "Email automation (your SMTP)",
-        starter: "1 sequence",
         growth: "✓",
         agency: "✓",
         enterprise: "✓",
@@ -100,7 +80,14 @@ export const PLAN_MATRIX_GROUPS: PlanMatrixGroup[] = [
         enterprise: "Advanced",
       },
       {
-        feature: "Lead Map, social filters & Meta intel",
+        feature: "Lead Map",
+        starter: "✓",
+        growth: "✓",
+        agency: "✓",
+        enterprise: "✓",
+      },
+      {
+        feature: "Social filters & Meta intel",
         starter: "-",
         growth: "✓",
         agency: "✓",
@@ -120,11 +107,11 @@ export const PLAN_MATRIX_GROUPS: PlanMatrixGroup[] = [
     label: "Teams & enterprise",
     rows: [
       {
-        feature: "Client reports & workspaces",
+        feature: "Multi-client workspaces",
         starter: "-",
         growth: "-",
         agency: "✓",
-        enterprise: "White-label",
+        enterprise: "✓",
       },
       {
         feature: "Team seats & priority support",
@@ -228,21 +215,20 @@ export const MARKETING_PLANS: MarketingPlanCard[] = [
       `${STARTER_FREE_LEADS} free leads on signup to try`,
       "Lead Finder + live search",
       "AI scoring + owner enrichment",
-      "Pipeline CRM + saved leads",
-      "Outreach Studio + scripts",
+      "Saved leads, segments + notes",
+      "Lead Map",
       "CSV & Excel export",
-      "1 email nurture sequence",
     ],
   },
   {
     id: "growth",
     name: "Growth",
-    blurb: "Essential maps, Meta intel, and webhooks for agencies closing every week.",
+    blurb: "Meta intel, CRM webhooks, and API access for agencies closing every week.",
     priceMonthly: 49,
     priceAnnualMonthly: 39,
     leadsIncluded: PLAN_MONTHLY_CREDITS.growth,
     creditsLabel: `${PLAN_MONTHLY_CREDITS.growth.toLocaleString()} credits / mo (${PLAN_MONTHLY_CREDITS.growth.toLocaleString()} leads)`,
-    creditsDetail: `${CREDIT_COSTS.lead} credit per lead · best for daily outreach`,
+    creditsDetail: `${CREDIT_COSTS.lead} credit per lead · best for daily prospecting`,
     ctaLabel: "Buy now",
     ctaHref: "/register",
     secondaryCtaLabel: "Get started free",
@@ -250,10 +236,9 @@ export const MARKETING_PLANS: MarketingPlanCard[] = [
     popular: true,
     features: [
       "Everything in Starter",
-      "Lead Map + social filters",
+      "Social filters",
       "Meta Ads intel",
       "Dashboard & analytics",
-      "Full email automation",
       "CRM webhooks (Zapier, HubSpot)",
       "API + MCP access",
     ],
@@ -261,7 +246,7 @@ export const MARKETING_PLANS: MarketingPlanCard[] = [
   {
     id: "agency",
     name: "Agency",
-    blurb: "For teams running multiple clients who need seats, reports, and priority support.",
+    blurb: "For teams running multiple clients who need seats, workspaces, and priority support.",
     priceMonthly: 99,
     priceAnnualMonthly: 79,
     leadsIncluded: PLAN_MONTHLY_CREDITS.agency,
@@ -273,10 +258,9 @@ export const MARKETING_PLANS: MarketingPlanCard[] = [
     secondaryCtaHref: "mailto:hello@contractorleads.us",
     features: [
       "Everything in Growth",
-      "Client reports",
       "Multi-tenant workspaces",
       "Team seats",
-      "Priority AI assistant",
+      "Priority support",
       "Custom credit pool options",
       "SSO available",
     ],
@@ -297,7 +281,6 @@ export const MARKETING_PLANS: MarketingPlanCard[] = [
       "Everything in Agency",
       "Unlimited leads",
       "Advanced analytics",
-      "White-label reports",
       "Full API + SSO",
       "Custom integrations",
       "Dedicated customer success",

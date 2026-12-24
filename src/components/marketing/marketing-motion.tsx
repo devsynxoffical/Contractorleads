@@ -119,7 +119,7 @@ export function MarketingStickyCta() {
         />
         <span className="sm:hidden">{loggedIn ? "Dashboard" : "Start free"}</span>
         <span className="hidden sm:inline">
-          {loggedIn ? "Open Dashboard" : "Start free — 10 leads included"}
+          {loggedIn ? "Open Dashboard" : "Start free: 10 leads included"}
         </span>
         <span
           className="rounded-full px-2 py-0.5 text-[11px] text-white"
