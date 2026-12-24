@@ -16,12 +16,12 @@ const STEPS = [
   {
     id: "home",
     title: "Contractor Leads Intelligence Platform",
-    body: "Google Places search, AI scoring, owner and social enrichment, Meta ad intelligence, and outreach generation, one workspace instead of five browser tabs and a spreadsheet.",
+    body: "Google Places search, AI scoring, owner and social enrichment, Meta ad intelligence, and checked emails, one workspace instead of five browser tabs and a spreadsheet.",
     module: "home" as const,
   },
   {
     id: "dashboard",
-    title: "Dashboard built for daily pipeline",
+    title: "Dashboard built for daily prospecting",
     body: "Credits, searches, hot leads, and geography in one view. Jump straight into Lead Finder, the Lead Map, or your saved leads without hunting for the right tab.",
     module: "dashboard" as const,
   },
@@ -70,9 +70,9 @@ function ModuleShell({
 function HomeModule() {
   const [msg, setMsg] = useState(0);
   const lines = [
-    "Find roofing leads in Austin with LinkedIn…",
-    "Score them Hot / Warm and draft outreach.",
-    "Check Meta ads before the first call.",
+    "42 roofers found in Austin, TX",
+    "14 scored Hot, 19 Warm",
+    "Owner emails checked: 23 Safe",
   ];
 
   useEffect(() => {
@@ -83,10 +83,10 @@ function HomeModule() {
   }, [lines.length]);
 
   return (
-    <ModuleShell label="Home · AI Assistant">
+    <ModuleShell label="Home · Lead Finder">
       <div className="grid h-full gap-3 sm:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-2">
-          {["Lead Finder", "Hot Leads", "Lead Map", "Ask Expert"].map(
+          {["Lead Finder", "Hot Leads", "Lead Map", "Saved Leads"].map(
             (item, i) => (
               <motion.div
                 key={item}
@@ -108,11 +108,11 @@ function HomeModule() {
         <div className="relative flex flex-col rounded-2xl border border-white/10 bg-[#1a102c] p-3">
           <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold text-fuchsia-200">
             <HiOutlineSparkles className="h-4 w-4" />
-            Ask Contractor Leads
+            Live search
           </div>
           <div className="flex-1 space-y-2">
             <div className="rounded-2xl rounded-tl-sm bg-white/5 px-3 py-2 text-[12px] text-white/55">
-              Hey, what should I run today?
+              Roofing contractors, Austin, TX
             </div>
             <AnimatePresence mode="wait">
               <motion.div
@@ -143,7 +143,7 @@ function HomeModule() {
 function DashboardModule() {
   const bars = [42, 58, 51, 72, 66, 88, 79];
   return (
-    <ModuleShell label="Dashboard · Pipeline">
+    <ModuleShell label="Dashboard · Overview">
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           { l: "Credits", v: "9,928" },

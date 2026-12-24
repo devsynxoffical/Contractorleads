@@ -36,12 +36,6 @@ const ROWS: Array<{
     us: "check",
   },
   {
-    feature: "Outreach scripts",
-    detail: "Cold email, SMS and call scripts written from each lead's audit.",
-    others: "dash",
-    us: "check",
-  },
-  {
     feature: "CRM and webhooks",
     detail: "GoHighLevel, HubSpot, Zapier, Make, Slack and CSV export.",
     others: "check",
@@ -57,7 +51,7 @@ function Cell({ value, strong }: { value: string | "check" | "dash"; strong?: bo
       </span>
     );
   }
-  if (value === "dash") return <span className="text-white/35">—</span>;
+  if (value === "dash") return <span className="text-white/35">No</span>;
   return <span className={strong ? "font-semibold text-white" : "text-white/55"}>{value}</span>;
 }
 

@@ -57,8 +57,8 @@ const ACTIVITY = [
   { who: "Lead Finder", what: "42 roofers scored in Austin, TX", tag: "Hot: 14", tone: "rose" },
   { who: "Owner enrichment", what: "Owner found for Summit Peak Roofing", tag: "Verified", tone: "violet" },
   { who: "Meta Ads Intel", what: "3 HVAC shops running ads in Tampa", tag: "Active", tone: "sky" },
-  { who: "Outreach Studio", what: "Cold email drafted from site audit", tag: "Ready", tone: "emerald" },
-  { who: "Pipeline", what: "Lone Star Plumbing moved to Meeting", tag: "Stage", tone: "amber" },
+  { who: "Email check", what: "Owner email checked for Summit Peak Roofing", tag: "Safe", tone: "emerald" },
+  { who: "Saved leads", what: "Lone Star Plumbing saved with a note", tag: "Saved", tone: "amber" },
   { who: "Lead Finder", what: "28 plumbers scored in Denver, CO", tag: "Hot: 9", tone: "rose" },
 ];
 

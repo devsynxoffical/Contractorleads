@@ -65,8 +65,8 @@ const GATE: Record<string, GateCopy> = {
   },
   saved: {
     title: "Saved leads",
-    body: "Bookmark high-intent businesses and sync them to your pipeline without re-searching.",
-    bullets: ["Star from search", "Owner + phone enrichment", "Pipeline sync"],
+    body: "Bookmark high-intent businesses and come back to them without searching again.",
+    bullets: ["Star from search", "Owner + phone enrichment", "Notes and favorites"],
   },
   hot: {
     title: "Hot leads",
@@ -75,13 +75,13 @@ const GATE: Record<string, GateCopy> = {
   },
   map: {
     title: "Lead map",
-    body: "See pipeline density by metro on an interactive map to spot underserved ZIPs at a glance.",
+    body: "See lead density by metro on an interactive map to spot underserved ZIPs at a glance.",
     bullets: ["World + US HUD", "Geo filters", "Territory planning"],
   },
   scripts: {
     title: "My scripts",
-    body: "Save outreach templates and reuse them across leads from Outreach Studio.",
-    bullets: ["Email + SMS scripts", "Per-lead personalization", "Version history"],
+    body: "Keep notes on every lead so your team knows what was said and what comes next.",
+    bullets: ["Notes per lead", "Favorites", "Shared with your team"],
   },
   meta: {
     title: "Meta ads intel",
@@ -100,8 +100,8 @@ const GATE: Record<string, GateCopy> = {
   },
   settings: {
     title: "Settings",
-    body: "Company profile, ICP, SMTP, team seats, and notification preferences.",
-    bullets: ["Business context for AI", "Email delivery", "Security"],
+    body: "Company profile, ideal client, team seats, and notification preferences.",
+    bullets: ["Business profile", "Team seats", "Security"],
   },
   reports: {
     title: "Reports",
@@ -131,7 +131,7 @@ const GATE: Record<string, GateCopy> = {
   export: {
     title: "Export leads",
     body: "Download CSV or Excel with full enrichment for your CRM or dialer.",
-    bullets: ["CSV + Excel", "Custom columns", "One-click from pipeline"],
+    bullets: ["CSV + Excel", "Custom columns", "Push to your CRM"],
   },
   "add-deal": {
     title: "Add to pipeline",
@@ -140,13 +140,13 @@ const GATE: Record<string, GateCopy> = {
   },
   "lead-detail": {
     title: "Lead detail & enrichment",
-    body: "Owner name, phone, website scores, PPC/SEO opportunity, and Meta intel on every business.",
-    bullets: ["Decision-maker data", "0–100 opportunity scores", "Outreach in one click"],
+    body: "Owner name, phone, checked email, rating, reviews, and Meta ad status on every business.",
+    bullets: ["Decision-maker data", "Hot, Warm, Nurture scores", "Notes per lead"],
   },
   "save-lead": {
     title: "Save lead",
-    body: "Save to your account to unlock enrichment, outreach, and pipeline moves on real data.",
-    bullets: ["Uses search credits", "Persistent CRM record", "Hot tier tracking"],
+    body: "Save to your account to keep the lead, add notes, and export or push it to your CRM.",
+    bullets: ["Uses search credits", "Saved with your notes", "Hot tier tracking"],
   },
   "ai-send": {
     title: "Unlimited AI assistant",
@@ -164,9 +164,7 @@ const INITIAL_CARDS: DemoCard[] = [
 
 const BOTTOM_TABS: { id: DemoTab; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
-  { id: "pipeline", label: "Pipeline CRM" },
   { id: "search", label: "Lead Finder" },
-  { id: "ai", label: "AI Assistant" },
 ];
 
 type NavEntry =
@@ -183,24 +181,14 @@ const NAV_SECTIONS: { title: string; items: NavEntry[] }[] = [
       { kind: "gate", gate: "all-leads", label: "All Leads", icon: HiOutlineSquares2X2 },
       { kind: "gate", gate: "saved", label: "Saved Leads", icon: HiOutlineStar },
       { kind: "gate", gate: "hot", label: "Hot Leads", icon: HiOutlineFire, badge: true },
-      { kind: "tab", tab: "pipeline", label: "Pipeline CRM", icon: HiOutlineViewColumns },
       { kind: "gate", gate: "map", label: "Lead Map", icon: HiOutlineMap },
-    ],
-  },
-  {
-    title: "AI Assistant",
-    items: [
-      { kind: "tab", tab: "ai", label: "Ask Contractor Leads", icon: HiOutlineChatBubbleLeftRight },
-      { kind: "gate", gate: "scripts", label: "My Scripts", icon: HiOutlineBookOpen },
     ],
   },
   {
     title: "Platform",
     items: [
-      { kind: "gate", gate: "outreach", label: "Outreach Studio", icon: HiOutlineMegaphone },
       { kind: "gate", gate: "meta", label: "Meta Ads Intel", icon: HiOutlineSparkles },
       { kind: "gate", gate: "integrations", label: "Integrations", icon: HiOutlineLink },
-      { kind: "gate", gate: "reports", label: "Reports", icon: HiOutlineDocumentArrowDown },
       { kind: "gate", gate: "settings", label: "Settings", icon: HiOutlineCog6Tooth },
     ],
   },
@@ -224,21 +212,6 @@ const TOUR: TourStep[] = [
     anchor: "header",
   },
   {
-    id: "pipeline",
-    tab: "pipeline",
-    title: "Pipeline CRM",
-    body: "Drag cards across New → Contacted → Qualified → Closed. Click a card to see what full lead detail unlocks after login.",
-    anchor: "pipeline-board",
-  },
-  {
-    id: "drag",
-    tab: "pipeline",
-    title: "Try dragging a lead",
-    body: "Move Summit Roofing Co to Contacted: same motion as your real Kanban board.",
-    anchor: "card-summit",
-    advanceOn: "drag-summit-contacted",
-  },
-  {
     id: "search",
     tab: "search",
     title: "Lead Finder",
@@ -252,13 +225,6 @@ const TOUR: TourStep[] = [
     body: "Click Search to load sample businesses. Then try Save or open a row.",
     anchor: "search-btn",
     advanceOn: "search-run",
-  },
-  {
-    id: "ai",
-    tab: "ai",
-    title: "AI Assistant",
-    body: "Preview a reply below. Send a new message to see how unlimited chat works after sign-up.",
-    anchor: "ai-panel",
   },
   {
     id: "finish",
@@ -702,7 +668,6 @@ export function MarketingInteractiveDemo() {
                           {(
                             [
                               { label: "Lead Finder", tab: "search" },
-                              { label: "Pipeline", tab: "pipeline" },
                               { label: "Lead map", gate: "map" },
                               { label: "Export CSV", gate: "export" },
                             ] as const

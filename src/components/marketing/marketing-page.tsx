@@ -36,7 +36,6 @@ import {
   SiGmail,
   SiYelp,
   SiMeta,
-  SiAnthropic,
   SiHubspot,
   SiInstagram,
 } from "react-icons/si";
@@ -108,14 +107,14 @@ const FEATURES = [
   {
     icon: SiGoogleearth,
     title: "World Map HUD",
-    copy: "See pipeline density by country and metro at a glance, not buried in a spreadsheet.",
+    copy: "See lead density by country and metro at a glance, not buried in a spreadsheet.",
     color: "#34A853",
     bg: "#e6f4ea",
   },
   {
-    icon: SiAnthropic,
-    title: "AI Assistant",
-    copy: "Ask Contractor Leads for hooks, offers, funnels, and cold outreach in multi-turn chats with saved chat history.",
+    icon: HiOutlineDocumentText,
+    title: "Lead Segments",
+    copy: "Group leads into named lists by trade, city or marketing gap, then filter and export them.",
     color: "#D4A27F",
     bg: "#faf4ef",
   },
@@ -135,8 +134,8 @@ const FEATURES = [
   },
   {
     icon: SiGmail,
-    title: "Outreach Studio",
-    copy: "Generate cold email, cold SMS, follow-up, and full sales scripts per lead in one click.",
+    title: "Checked Emails",
+    copy: "Every email is checked before you export it and marked Safe, Catchall, Role or Invalid.",
     color: "#EA4335",
     bg: "#fce8e6",
   },
@@ -150,14 +149,14 @@ const FEATURES = [
   {
     icon: FaSlack,
     title: "Live Activity",
-    copy: "Watch search results and AI replies stream in as they happen, not after a loading spinner.",
+    copy: "Watch search results stream in as they happen, not after a loading spinner.",
     color: "#4A154B",
     bg: "#f4eaf5",
   },
   {
     icon: SiHubspot,
-    title: "Business Context",
-    copy: "The AI already knows your company, ICP, and goal from onboarding, so you're never re-explaining your business.",
+    title: "CRM Push",
+    copy: "Send saved leads to HubSpot, GoHighLevel, Zapier, Make or Slack with CRM webhooks.",
     color: "#FF7A59",
     bg: "#fff0eb",
   },
@@ -1225,7 +1224,6 @@ export function MarketingPage({
       <StickyPlatformScroll />
       <MarketingAutomationShowcase />
       <Integrations />
-      <AiSection />
       <Pricing plans={plans} />
       <AffiliateSection />
       <Faq />

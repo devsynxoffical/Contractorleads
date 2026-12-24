@@ -2,19 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HiOutlineCursorArrowRays, HiOutlineSparkles } from "react-icons/hi2";
+import { HiOutlineCursorArrowRays } from "react-icons/hi2";
 import { Reveal } from "./marketing-ui";
-
-const TYPE_LINES = [
-  "Hey Mike, saw your 4.9★ roofing reviews in Austin…",
-  "Noticed you're not running Meta ads yet. Quick idea?",
-  "Your site loads well; PPC could fill the winter gap.",
-];
 
 const SCORE_STEPS = [
   { label: "Website quality", value: 82 },
   { label: "Marketing opportunity", value: 91 },
-  { label: "Outreach fit", value: 88 },
+  { label: "Lead score", value: 88 },
 ];
 
 function CursorSearchCard() {
@@ -76,70 +70,6 @@ function CursorSearchCard() {
             transition={{ duration: 1.2, repeat: Infinity }}
           />
         </motion.div>
-      </div>
-    </div>
-  );
-}
-
-function TypingOutreachCard() {
-  const [lineIndex, setLineIndex] = useState(0);
-  const [typed, setTyped] = useState("");
-
-  useEffect(() => {
-    const full = TYPE_LINES[lineIndex];
-    setTyped("");
-    let i = 0;
-    const id = window.setInterval(() => {
-      i += 1;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) {
-        window.clearInterval(id);
-        window.setTimeout(() => {
-          setLineIndex((n) => (n + 1) % TYPE_LINES.length);
-        }, 1400);
-      }
-    }, 28);
-    return () => window.clearInterval(id);
-  }, [lineIndex]);
-
-  return (
-    <div className="relative h-full overflow-hidden rounded-[24px] border border-slate-200 bg-[#faf8fc] p-5 shadow-[0_16px_40px_rgba(15,23,42,0.06)]">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-fuchsia-600">
-        Outreach
-      </p>
-      <h3 className="mt-2 font-[family-name:var(--font-display)] text-[18px] font-semibold text-slate-900">
-        Copy writes itself
-      </h3>
-      <p className="mt-1.5 text-[13px] text-slate-500">
-        AI drafts the first line from score, reviews, and ad gaps, ready to send.
-      </p>
-
-      <div className="relative mt-5 h-[188px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-slate-500">
-          <HiOutlineSparkles className="h-4 w-4 text-fuchsia-500" />
-          Generating outreach…
-        </div>
-        <div className="min-h-[88px] rounded-xl border border-fuchsia-100 bg-gradient-to-br from-fuchsia-50/80 to-violet-50/50 p-3">
-          <p className="text-[13px] leading-relaxed text-slate-800">
-            {typed}
-            <motion.span
-              className="ml-0.5 inline-block h-[14px] w-[2px] translate-y-[2px] bg-fuchsia-500"
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
-            />
-          </p>
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={lineIndex}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="mt-3 text-[11px] text-slate-400"
-          >
-            Angle {lineIndex + 1} of {TYPE_LINES.length} · personalization on
-          </motion.p>
-        </AnimatePresence>
       </div>
     </div>
   );
@@ -222,18 +152,15 @@ export function MarketingAutomationShowcase() {
               Watch the desk work itself
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-[14px] leading-relaxed text-slate-500">
-              Search, score, and outreach draft: looping previews of what the platform does before
-              you ever open a spreadsheet.
+              Search and score: looping previews of what the platform does before you ever open a
+              spreadsheet.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
           <Reveal delay={0.04}>
             <CursorSearchCard />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <TypingOutreachCard />
           </Reveal>
           <Reveal delay={0.16}>
             <ScoringCard />

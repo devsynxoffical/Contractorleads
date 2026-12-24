@@ -45,7 +45,7 @@ const PRICING_FAQS = [
   },
   {
     q: "How do credits work?",
-    a: "One credit equals one lead. Starter includes 750 credits a month ($19.99/mo), Growth includes 2,500 credits ($49/mo), and Agency includes 6,000 credits ($99/mo). The AI assistant and outreach generation use credits as listed on the pricing breakdown.",
+    a: "One credit equals one lead. Starter includes 750 credits a month ($19.99/mo), Growth includes 2,500 credits ($49/mo), and Agency includes 6,000 credits ($99/mo).",
   },
   {
     q: "Do you offer an annual billing discount?",
