@@ -8,3 +8,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2026-12-24 am: Site-wide sweep: 'verified emails' to 'checked emails' in marketing copy, pool-services and FAQ retired-feature text removed. Help articles about retired features added to plan item E for the owner.
 - 2026-12-24 am (2): Help center rewritten (owner chose E1): 20 articles and 23 FAQs now describe only live features; 2 wrong plan facts fixed. WhatsApp greeting names the site and page; +1 (331) 284-3670 added to footer, /about, /faq and Organization schema.
 - 2026-12-24 am (3): Owner approved: plan cards, comparison table, homepage demo and AI sections cleaned of retired features; Lead Map listed on every plan; CTA dash removed. Fixed 2 help articles still showing old Ask Expert text.
+- 2026-12-24: Owner confirmed Meta ad status stays and may be promoted. No site change.
