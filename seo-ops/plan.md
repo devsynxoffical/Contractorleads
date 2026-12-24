@@ -81,3 +81,6 @@ E2. 301 redirect the 6 articles to /help and remove them from the sitemap.
 E3. Keep them but noindex them.
 In all three, the smaller mentions get cleaned up in the same run.
 Nothing changes until the owner picks one.
+
+## Owner decisions log
+- 24 Dec 2026: Meta ad status stays on the site and may be promoted (owner: "Keep Meta ad status").
