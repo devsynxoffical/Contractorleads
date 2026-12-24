@@ -10,7 +10,7 @@ import { US_CITIES, usCityPath } from "@/lib/us-cities";
 
 export const metadata: Metadata = buildMetadata({
   title: "Find Contractor Leads by State: All 50 US States",
-  description: "Find contractor leads in every US state: roofers, HVAC, plumbers and 15 more trades with owner names and verified emails. Start with 10 free leads.",
+  description: "Find contractor leads in every US state: roofers, HVAC, plumbers and 15 more trades with owner names and checked emails. Start with 10 free leads.",
   path: "/locations",
   keywords: ["find contractor leads by state", "contractor leads by state", "list of contractors by state"],
 });
@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "Is the price different by state?",
-    a: "No. The first 10 leads are free, then plans start at $19.99 a month for 750 leads in any state, with owner names, verified emails and AI scores included.",
+    a: "No. The first 10 leads are free, then plans start at $19.99 a month for 750 leads in any state, with owner names, checked emails and AI scores included.",
   },
 ];
 
@@ -227,7 +227,7 @@ export default function LocationsHub() {
       </SubpageSection>
       <SubpageCtaBand
         title="Find contractor leads in any state"
-        description="Search any trade and city, add owner names and verified emails, and export. Your first 10 leads are free."
+        description="Search any trade and city, add owner names and checked emails, and export. Your first 10 leads are free."
         primaryLabel="Start free"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

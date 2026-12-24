@@ -20,7 +20,7 @@ import { pageUpdated } from "@/lib/page-dates";
 export const metadata: Metadata = buildMetadata({
   title: "Contractor Leads Pricing: Find Leads From $19.99/mo",
   description:
-    "Find contractor leads from $19.99 a month: 1 credit = 1 lead with owner names, verified emails and AI scores. Start with 10 free leads, no card.",
+    "Find contractor leads from $19.99 a month: 1 credit = 1 lead with owner names, checked emails and AI scores. Start with 10 free leads, no card.",
   path: "/pricing",
   keywords: [
     "contractor leads pricing",

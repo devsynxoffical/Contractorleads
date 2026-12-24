@@ -41,13 +41,13 @@ export const NOVEMBER_POSTS: BlogPost[] = [
     author: AUTHOR,
     relatedIndustries: [],
     directAnswer:
-      "The best Google Maps scraper depends on the job. For agencies prospecting home-service contractors, Contractor Leads returns Google business data with owner names, verified emails, AI marketing-gap scores and outreach in one step. For raw data at scale, Outscraper and Apify are flexible pay-as-you-go options. PhantomBuster suits teams already automating other prospecting. Octoparse is a no-code choice for custom pages, and Bright Data fits enterprise volumes. Whichever you pick, verify emails before sending and keep outreach compliant.",
+      "The best Google Maps scraper depends on the job. For agencies prospecting home-service contractors, Contractor Leads returns Google business data with owner names, checked emails, AI marketing-gap scores and outreach in one step. For raw data at scale, Outscraper and Apify are flexible pay-as-you-go options. PhantomBuster suits teams already automating other prospecting. Octoparse is a no-code choice for custom pages, and Bright Data fits enterprise volumes. Whichever you pick, verify emails before sending and keep outreach compliant.",
     summary:
       "Seven Google Maps scrapers compared on data, contacts, ease of use and pricing model, plus how to turn a raw export into booked calls.",
     faqs: [
       {
         q: "What is the best Google Maps scraper for lead generation?",
-        a: "For finding and pitching local service businesses, a tool that adds owner names, verified emails and scoring saves the most time; Contractor Leads does this for home-service contractors. For general-purpose data extraction at scale, Outscraper and Apify are the most common choices.",
+        a: "For finding and pitching local service businesses, a tool that adds owner names, checked emails and scoring saves the most time; Contractor Leads does this for home-service contractors. For general-purpose data extraction at scale, Outscraper and Apify are the most common choices.",
       },
       {
         q: "Is it legal to scrape Google Maps?",
@@ -75,7 +75,7 @@ export const NOVEMBER_POSTS: BlogPost[] = [
           headers: ["Criterion", "Why it matters", "What good looks like"],
           rows: [
             ["Data fields", "Outreach needs more than a name and phone", "Rating, reviews, website, category, address, hours"],
-            ["Owner contacts", "Generic info@ emails rarely reach the decision maker", "Owner name plus verified email where available"],
+            ["Owner contacts", "Generic info@ emails rarely reach the decision maker", "Owner name plus checked email where available"],
             ["Freshness", "Old exports mean closed businesses and bounces", "Data pulled live at search time"],
             ["Coverage of an area", "One search only shows a slice of results", "Splits cities and ZIP codes automatically"],
             ["Ease of use", "Setup time is a hidden cost", "Search by trade and city without code"],
@@ -91,7 +91,7 @@ export const NOVEMBER_POSTS: BlogPost[] = [
       {
         heading: "1. Contractor Leads: best for prospecting home-service contractors",
         level: 3,
-        body: "Contractor Leads searches live Google data by trade and city, then adds owner names, verified emails, Meta ad status and an AI score for website, SEO and ad gaps, and writes outreach for each business. It is built for agencies, media buyers and sales teams selling to contractors, not for general data extraction. Start with 10 free leads from the [Google Maps scraper](/google-maps-scraper) page. You can preview a list for any trade and city on the [contractor list builder](/contractor-list) page.",
+        body: "Contractor Leads searches live Google data by trade and city, then adds owner names, checked emails, Meta ad status and an AI score for website, SEO and ad gaps, and writes outreach for each business. It is built for agencies, media buyers and sales teams selling to contractors, not for general data extraction. Start with 10 free leads from the [Google Maps scraper](/google-maps-scraper) page. You can preview a list for any trade and city on the [contractor list builder](/contractor-list) page.",
         bullets: [
           "Best for: agencies that want ready-to-pitch contractor leads, not raw rows",
           "Limits: focused on 18 home-service trades rather than every business category",

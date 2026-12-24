@@ -28,7 +28,7 @@ const STEPS = [
   {
     id: "lead",
     title: "Every lead, fully enriched",
-    body: "Business name, trade, address and phone. Website status and review count. Verified email where available. A lead score so you call the best prospects first.",
+    body: "Business name, trade, address and phone. Website status and review count. Checked email where available. A lead score so you call the best prospects first.",
     module: "lead" as const,
   },
 ] as const;

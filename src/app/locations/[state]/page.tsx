@@ -26,12 +26,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   // Name the state's strongest trades and biggest cities so each description is specific.
   const topTrades = loc.trades.slice(0, 2).map((t) => lowerTradeLabel(t.name));
   const descs = [
-    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${joinList(loc.cities.slice(0, 2))}, with owner names and verified emails. 10 free leads.`,
-    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${joinList(loc.cities.slice(0, 3))}, with owner names and verified emails.`,
-    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${joinList(loc.cities.slice(0, 2))}, with owner names and verified emails.`,
-    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${loc.cities[0] ?? loc.name}, with owner names and verified emails.`,
-    `Find contractor leads in ${loc.name}: roofers, HVAC, plumbers and 15 more trades with owner names and verified emails, from live Google data. 10 free leads.`,
-    `Find contractor leads in ${loc.name}: 18 trades with owner names and verified emails, from live Google data. 10 free leads.`,
+    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${joinList(loc.cities.slice(0, 2))}, with owner names and checked emails. 10 free leads.`,
+    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${joinList(loc.cities.slice(0, 3))}, with owner names and checked emails.`,
+    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${joinList(loc.cities.slice(0, 2))}, with owner names and checked emails.`,
+    `Find contractor leads in ${loc.name}: ${topTrades.join(", ")} and 16 more trades in ${loc.cities[0] ?? loc.name}, with owner names and checked emails.`,
+    `Find contractor leads in ${loc.name}: roofers, HVAC, plumbers and 15 more trades with owner names and checked emails, from live Google data. 10 free leads.`,
+    `Find contractor leads in ${loc.name}: 18 trades with owner names and checked emails, from live Google data. 10 free leads.`,
   ];
   return buildMetadata({
     title: pickMetaText(titles, 30, 60),
@@ -95,7 +95,7 @@ export default async function LocationPage({ params }: Params) {
       <MarketingSubpageHero
         eyebrow={`${loc.name} · ${loc.profile.division}`}
         title={`Find contractor leads in ${loc.name}`}
-        description={`Roofers, HVAC companies, plumbers and 15 more trades across ${loc.name}, with owner names, verified emails and AI marketing scores.`}
+        description={`Roofers, HVAC companies, plumbers and 15 more trades across ${loc.name}, with owner names, checked emails and AI marketing scores.`}
       >
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -213,7 +213,7 @@ export default async function LocationPage({ params }: Params) {
               ))}
             </div>
             <p className="mt-4 text-[14.5px] leading-relaxed text-slate-700">
-              Search a trade and city above in Contractor Leads to get the companies with owner names and verified emails;{" "}
+              Search a trade and city above in Contractor Leads to get the companies with owner names and checked emails;{" "}
               <Link href="/pricing" className="font-semibold text-fuchsia-700 underline decoration-fuchsia-200 underline-offset-2">
                 the first 10 leads are free
               </Link>
@@ -260,7 +260,7 @@ export default async function LocationPage({ params }: Params) {
 
       <SubpageCtaBand
         title={`Find contractor leads in ${loc.name}`}
-        description="Search any trade and city, add owner names and verified emails, and export. Your first 10 leads are free."
+        description="Search any trade and city, add owner names and checked emails, and export. Your first 10 leads are free."
         primaryLabel="Start free"
         secondaryHref="/pricing"
         secondaryLabel="View plans"

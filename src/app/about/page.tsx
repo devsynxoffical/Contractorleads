@@ -22,7 +22,7 @@ import { FaFacebookF, FaLinkedinIn } from "react-icons/fa6";
 export const metadata: Metadata = buildMetadata({
   title: "About Contractor Leads: B2B Contractor Lead Finder",
   description:
-    "Contractor Leads is a B2B lead finder: agencies and sales teams find contractor leads with owner names and verified emails. Founded by Vaishali Kapoor.",
+    "Contractor Leads is a B2B lead finder: agencies and sales teams find contractor leads with owner names and checked emails. Founded by Vaishali Kapoor.",
   path: "/about",
   keywords: [
     "about contractor leads",

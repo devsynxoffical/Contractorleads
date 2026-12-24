@@ -21,7 +21,7 @@ export type BuilderState = { slug: string; name: string; code: string; cities: s
 /** Columns every list includes (product facts, see /features). */
 const COLUMNS = [
   { icon: HiOutlineUser, label: "Owner name" },
-  { icon: HiOutlineEnvelope, label: "Verified email" },
+  { icon: HiOutlineEnvelope, label: "Checked email" },
   { icon: HiOutlinePhone, label: "Business phone" },
   { icon: HiOutlineGlobeAlt, label: "Website and SEO score" },
   { icon: HiOutlineStar, label: "Google rating and reviews" },
@@ -199,7 +199,7 @@ export function ContractorListBuilder({
                   <HiOutlineMapPin className="h-3.5 w-3.5" aria-hidden /> {place}
                 </p>
                 <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-700">
-                  <HiOutlineCheckBadge className="h-4 w-4 text-emerald-600" aria-hidden /> Owner name and verified email
+                  <HiOutlineCheckBadge className="h-4 w-4 text-emerald-600" aria-hidden /> Owner name and checked email
                 </p>
                 {noSite ? (
                   <span className="mt-2 inline-flex rounded-full bg-amber-50 px-2.5 py-0.5 text-[11.5px] font-bold text-amber-700 ring-1 ring-amber-200">

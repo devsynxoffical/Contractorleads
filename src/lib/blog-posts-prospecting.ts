@@ -139,7 +139,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       {
         heading: "Get the owner's contact details",
         level: 2,
-        body: "Google Maps gives you a phone number, not an email or the owner's name. For a few leads, check the business's Facebook Page and the state license lookup. For a list, the [contractor email finder](/contractor-email-finder) adds owner names and verified emails, and [contractor email lists](/contractor-email-list) builds a ready-to-send file for one trade and area. Before you send, [check your sending domain](/tools/email-deliverability-checker) and [test your subject line](/tools/cold-email-subject-line-tester).",
+        body: "Google Maps gives you a phone number, not an email or the owner's name. For a few leads, check the business's Facebook Page and the state license lookup. For a list, the [contractor email finder](/contractor-email-finder) adds owner names and checked emails, and [contractor email lists](/contractor-email-list) builds a ready-to-send file for one trade and area. Before you send, [check your sending domain](/tools/email-deliverability-checker) and [test your subject line](/tools/cold-email-subject-line-tester).",
       },
       {
         heading: "Qualify before you pitch",
@@ -215,7 +215,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       },
       {
         q: "What is the difference between a Google Maps scraper and a lead tool?",
-        a: "A scraper returns raw listings. A lead tool adds the work an agency needs next: deduplication, scoring, owner names, verified emails and outreach. See our comparison of scraper alternatives for details.",
+        a: "A scraper returns raw listings. A lead tool adds the work an agency needs next: deduplication, scoring, owner names, checked emails and outreach. See our comparison of scraper alternatives for details.",
       },
     ],
     sections: [
@@ -307,7 +307,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       },
       {
         q: "How many cold emails does it take to win a client?",
-        a: "It varies widely with list quality and offer. With a tight niche, real personalisation and verified emails, agencies commonly see a few positive replies per hundred emails and close a fraction of those. Track your own numbers from the first 200 sends.",
+        a: "It varies widely with list quality and offer. With a tight niche, real personalisation and checked emails, agencies commonly see a few positive replies per hundred emails and close a fraction of those. Track your own numbers from the first 200 sends.",
       },
       {
         q: "Are contractors a good niche for marketing agencies?",
@@ -666,7 +666,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       },
       {
         q: "How do lead generators find contractors to buy their leads?",
-        a: "The same way agencies find clients: search Google Maps for the trade and city, keep the companies that advertise or clearly want more work, find the owner's name and contact them directly. Contractor Leads does this from live Google data, scores each company and adds the owner's name and a verified email.",
+        a: "The same way agencies find clients: search Google Maps for the trade and city, keep the companies that advertise or clearly want more work, find the owner's name and contact them directly. Contractor Leads does this from live Google data, scores each company and adds the owner's name and a checked email.",
       },
     ],
     sections: [
@@ -713,7 +713,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       {
         heading: "Find contractors who will buy the leads",
         level: 2,
-        body: "Most new lead generators can produce leads; fewer can sell them. Line up buyers before you spend much on traffic. Search Google Maps for the trade in your city, keep companies that run ads or clearly want more work (Local Services Ads, Google Ads, recent reviews, a basic website), then contact the owner directly. [Contractor Leads](/contractor-lead-generation-software) builds that list from live Google data with owner names, [verified emails](/contractor-email-finder) and scores for each company, and the [cold email guide](/blog/cold-email-for-agencies) and [cold-calling script](/blog/cold-calling-contractors-script) cover the first contact. Offer a short trial, such as the first few leads free, so the contractor can judge quality.",
+        body: "Most new lead generators can produce leads; fewer can sell them. Line up buyers before you spend much on traffic. Search Google Maps for the trade in your city, keep companies that run ads or clearly want more work (Local Services Ads, Google Ads, recent reviews, a basic website), then contact the owner directly. [Contractor Leads](/contractor-lead-generation-software) builds that list from live Google data with owner names, [checked emails](/contractor-email-finder) and scores for each company, and the [cold email guide](/blog/cold-email-for-agencies) and [cold-calling script](/blog/cold-calling-contractors-script) cover the first contact. Offer a short trial, such as the first few leads free, so the contractor can judge quality.",
       },
       {
         heading: "Price the leads and agree the terms",
@@ -823,7 +823,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
         table: {
           headers: ["Tool or method", "What you give it", "What it returns", "Works for owners without a domain or LinkedIn?", "Best for"],
           rows: [
-            ["[Contractor Leads](/contractor-email-finder)", "A trade and a city or state", "Every matching business from live Google data, owner name and contacts published by the business, verified emails, AI marketing scores", "Yes, it reads the business's own website and profile; phone only when nothing else is published", "Agencies selling to home-service contractors (18 trades); 10 free leads, plans from $19.99 a month"],
+            ["[Contractor Leads](/contractor-email-finder)", "A trade and a city or state", "Every matching business from live Google data, owner name and contacts published by the business, checked emails, AI marketing scores", "Yes, it reads the business's own website and profile; phone only when nothing else is published", "Agencies selling to home-service contractors (18 trades); 10 free leads, plans from $19.99 a month"],
             ["[Hunter](/alternatives/hunter-alternative)", "A company domain, or a name plus domain", "Professional email addresses with a confidence score; verifier", "No: needs a domain and a professional email pattern", "Companies with their own domain"],
             ["[Apollo](/apollo-alternative)", "Filters on a B2B contact database", "People, titles and emails from its database", "Partly: weak on owner-operators with no online profile", "B2B teams selling to mid-size and larger companies"],
             ["[ZoomInfo](/alternatives/zoominfo-alternative)", "Filters on an enterprise database", "Company and contact records, org charts", "Partly: coverage thins out for very small businesses", "Enterprise sales teams"],
@@ -863,7 +863,7 @@ export const PROSPECTING_POSTS: BlogPost[] = [
       {
         heading: "What a good result looks like",
         body:
-          "For an owner-operated contractor, a usable record has the business name, the owner's name, a verified email or a direct phone number, and one fact you can open with, such as no website, a low review count or no ads running. Contractor Leads adds that fact as a marketing-gap score so the first line of the email can be about the business, not about you. See [how agencies find contractor leads](/blog/how-to-get-contractor-leads) for the full workflow.",
+          "For an owner-operated contractor, a usable record has the business name, the owner's name, a checked email or a direct phone number, and one fact you can open with, such as no website, a low review count or no ads running. Contractor Leads adds that fact as a marketing-gap score so the first line of the email can be about the business, not about you. See [how agencies find contractor leads](/blog/how-to-get-contractor-leads) for the full workflow.",
       },
     ],
     sources: [

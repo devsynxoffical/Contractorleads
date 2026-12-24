@@ -66,7 +66,7 @@ export const GROWTH_POSTS: BlogPost[] = [
       },
       {
         q: "Is contractor lead generation software the same as buying leads?",
-        a: "No. Buying leads means paying for homeowner requests, which is what contractors do. Contractor lead generation software such as Contractor Leads is for agencies and B2B sellers: it finds contractor businesses to pitch, with owner names, verified emails and marketing-gap scores. Plans start at $19.99 a month for 750 leads, and the first 10 leads are free.",
+        a: "No. Buying leads means paying for homeowner requests, which is what contractors do. Contractor lead generation software such as Contractor Leads is for agencies and B2B sellers: it finds contractor businesses to pitch, with owner names, checked emails and marketing-gap scores. Plans start at $19.99 a month for 750 leads, and the first 10 leads are free.",
       },
     ],
     sections: [
