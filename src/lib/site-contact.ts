@@ -14,6 +14,19 @@ export const SITE_CONTACT = {
   whatsapp: "13312843670",
 } as const;
 
+/** The US number as people read it and as schema.org expects it. */
+export const SITE_PHONE_DISPLAY = "+1 (331) 284-3670";
+export const SITE_PHONE_E164 = "+13312843670";
+
+/**
+ * Prefilled WhatsApp greeting. Names the company, the website and, when
+ * known, the page the visitor was on, so the chat opens with context.
+ */
+export function whatsappGreeting(pathname?: string | null): string {
+  const page = pathname && pathname !== "/" ? `contractorleads.us${pathname}` : "contractorleads.us";
+  return `Hello Contractor Leads, I found you on ${page} and I have a question.`;
+}
+
 /** wa.me link for a digits-only international number. */
 export function whatsappLink(digits: string, message?: string): string {
   const base = `https://wa.me/${digits}`;

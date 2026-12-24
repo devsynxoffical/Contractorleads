@@ -59,7 +59,7 @@ export default function FaqPage() {
       <MarketingSubpageHero
         eyebrow="Frequently asked questions"
         title="Straight answers about Contractor Leads"
-        description="Every answer is written to stand on its own, so you can read one question or the whole page. If something is missing, email hello@contractorleads.us."
+        description="Every answer is written to stand on its own, so you can read one question or the whole page. If something is missing, email hello@contractorleads.us or message us on WhatsApp at +1 (331) 284-3670."
       >
         <nav
           aria-label="FAQ sections"

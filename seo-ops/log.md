@@ -6,3 +6,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2026-12-23 (later): Live check of the homepage and Ohio page passed (200, title, canonical, schema, links, layout). Daily run moved to 10:30 Asia/Karachi from 24 Dec.
 - 2026-12-23 pm: Bug fixes on 12 blog posts and 6 marketing pages: retired features (Outreach Studio, drafts, pipeline CRM) removed, 2 unsourced numbers removed, en dashes replaced. Plan cards, demo tabs and one CTA left for the owner.
 - 2026-12-24 am: Site-wide sweep: 'verified emails' to 'checked emails' in marketing copy, pool-services and FAQ retired-feature text removed. Help articles about retired features added to plan item E for the owner.
+- 2026-12-24 am (2): Help center rewritten (owner chose E1): 20 articles and 23 FAQs now describe only live features; 2 wrong plan facts fixed. WhatsApp greeting names the site and page; +1 (331) 284-3670 added to footer, /about, /faq and Organization schema.

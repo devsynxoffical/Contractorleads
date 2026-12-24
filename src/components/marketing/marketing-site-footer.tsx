@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { HiOutlineArrowRight, HiOutlineChevronRight } from "react-icons/hi2";
 import { EMAIL_BRAND } from "@/lib/email-brand";
+import { SITE_CONTACT, SITE_PHONE_DISPLAY, telLink, whatsappGreeting, whatsappLink } from "@/lib/site-contact";
 import { PARENT_COMPANY, SEO } from "@/lib/seo";
 import { subscribeMarketingEmail } from "@/lib/client/marketing-track";
 
@@ -286,6 +287,14 @@ export function MarketingSiteFooter() {
               >
                 {EMAIL_BRAND.contactEmail}
               </a>
+              <span className="mt-2 flex flex-col gap-1 text-[14px]">
+                <a href={whatsappLink(SITE_CONTACT.whatsapp, whatsappGreeting())} target="_blank" rel="noopener" className="font-semibold text-slate-900 hover:text-fuchsia-700">
+                  WhatsApp {SITE_PHONE_DISPLAY}
+                </a>
+                <a href={telLink(SITE_CONTACT.phone)} className="font-semibold text-slate-900 hover:text-fuchsia-700">
+                  Call {SITE_PHONE_DISPLAY}
+                </a>
+              </span>
             </div>
             <p className="leading-relaxed">
               Contractor Leads is prospecting software for marketing agencies, media buyers and sales teams

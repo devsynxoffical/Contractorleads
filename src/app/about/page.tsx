@@ -17,6 +17,7 @@ import { INDUSTRIES, TIER_ONE_COUNTRIES } from "@/lib/constants";
 import { JsonLd, breadcrumbJsonLd, organizationJsonLd, personJsonLd, webPageJsonLd } from "@/components/seo/json-ld";
 import { SEO, buildMetadata } from "@/lib/seo";
 import { EMAIL_BRAND } from "@/lib/email-brand";
+import { SITE_CONTACT, SITE_PHONE_DISPLAY, telLink, whatsappGreeting, whatsappLink } from "@/lib/site-contact";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa6";
 
 export const metadata: Metadata = buildMetadata({
@@ -261,6 +262,14 @@ export default function AboutPage() {
             >
               {EMAIL_BRAND.contactEmail}
             </a>
+              <span className="mt-2 flex flex-col items-center gap-1 text-[14px]">
+                <a href={whatsappLink(SITE_CONTACT.whatsapp, whatsappGreeting())} target="_blank" rel="noopener" className="font-semibold text-slate-900 hover:text-fuchsia-700">
+                  WhatsApp {SITE_PHONE_DISPLAY}
+                </a>
+                <a href={telLink(SITE_CONTACT.phone)} className="font-semibold text-slate-900 hover:text-fuchsia-700">
+                  Call {SITE_PHONE_DISPLAY}
+                </a>
+              </span>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link

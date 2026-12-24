@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   HiOutlineChatBubbleOvalLeftEllipsis,
   HiOutlineEnvelope,
@@ -8,7 +9,7 @@ import {
   HiXMark,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa";
-import { SITE_CONTACT, whatsappLink, telLink } from "@/lib/site-contact";
+import { SITE_CONTACT, whatsappGreeting, whatsappLink, telLink } from "@/lib/site-contact";
 
 type Channel = {
   key: string;
@@ -26,6 +27,7 @@ type Channel = {
  */
 export function FloatingContactButtons() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const channels: Channel[] = [];
   if (SITE_CONTACT.whatsapp) {
@@ -34,7 +36,7 @@ export function FloatingContactButtons() {
       label: "Chat on WhatsApp",
       href: whatsappLink(
         SITE_CONTACT.whatsapp,
-        "Hi, I have a question about Contractor Leads.",
+        whatsappGreeting(pathname),
       ),
       external: true,
       icon: FaWhatsapp,
