@@ -17,3 +17,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2026-12-27 am: Log only. Homepage position 79.2. Waiting on owner decisions.
 - 2026-12-27 pm: Log only. Homepage average position 71.0 (from 83.7 on 25 Dec). Waiting on owner decisions.
 - 2026-12-28 am: Log only. Weekly homepage average position 71.2. Waiting on owner decisions.
+- 2026-12-28 pm: Log only. Homepage live check clean except the known logged-out 401 (6 calls per load). Waiting on owner decisions.
