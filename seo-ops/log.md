@@ -20,3 +20,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2026-12-28 pm: Log only. Homepage live check clean except the known logged-out 401 (6 calls per load). Waiting on owner decisions.
 - 2026-12-29 am: Log only. Homepage 69.5. Plumbing trade page first seen at position 11 (1 impression); watch, editable after 31 Dec.
 - 2026-12-29 pm: Log only. Homepage 68.7 (28 Dec day average 59.3). Waiting on owner decisions.
+- 2026-12-30 am: Log only. 54 vs 85 impressions. Waiting on owner decisions.
