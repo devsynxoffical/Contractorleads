@@ -26,3 +26,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2026-12-31 pm: Log only. 58 vs 80 impressions; homepage 70.5. Two buyer pages seen for the first time (positions 88 and 100).
 - 2027-01-01 am: Log only. 52 vs 79 impressions; homepage 70.8. Waiting on owner decisions.
 - 2027-01-01: Owner approved (via another session, "Yes, change GA4 tracking"): added GA4 whatsapp_click, email_click, phone_click on the public site, page_path on each. App and admin stay unmeasured. No title or description changes.
+- 2027-01-01 pm: Log only. 55 vs 79 impressions. GA4 contact click events live since earlier today.
