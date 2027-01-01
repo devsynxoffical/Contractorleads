@@ -164,6 +164,16 @@ export default function RootLayout({
                 var a = e.target && e.target.closest ? e.target.closest('a[href^="/register"]') : null;
                 if (a) gtag('event', 'cta_click', { cta_text: (a.innerText || a.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 40), page_path: location.pathname });
               }, true);
+              // Contact clicks (WhatsApp, email, phone). Not sent in the app or admin: ga-disable above blocks them.
+              document.addEventListener('click', function(e){
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var href = (a.getAttribute('href') || '').toLowerCase();
+                var name = /^https?:\\/\\/(wa\\.me\\/|api\\.whatsapp\\.com\\/)/.test(href) ? 'whatsapp_click'
+                  : href.indexOf('mailto:') === 0 ? 'email_click'
+                  : href.indexOf('tel:') === 0 ? 'phone_click' : null;
+                if (name) gtag('event', name, { page_path: location.pathname });
+              }, true);
             `,
           }}
         />
