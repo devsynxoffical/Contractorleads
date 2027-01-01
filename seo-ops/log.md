@@ -24,3 +24,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2026-12-30 pm: Log only. 56 vs 85 impressions; homepage 71.5. Waiting on owner decisions.
 - 2026-12-31 am: Log only. 53 vs 80 impressions. Plumbing page still 1 impression; no edit. Waiting on owner decisions.
 - 2026-12-31 pm: Log only. 58 vs 80 impressions; homepage 70.5. Two buyer pages seen for the first time (positions 88 and 100).
+- 2027-01-01 am: Log only. 52 vs 79 impressions; homepage 70.8. Waiting on owner decisions.
