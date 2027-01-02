@@ -28,3 +28,4 @@ One line per daily run. Details are in seo-ops/daily/. Entries before 23 Dec 202
 - 2027-01-01: Owner approved (via another session, "Yes, change GA4 tracking"): added GA4 whatsapp_click, email_click, phone_click on the public site, page_path on each. App and admin stay unmeasured. No title or description changes.
 - 2027-01-01 pm: Log only. 55 vs 79 impressions. GA4 contact click events live since earlier today.
 - 2027-01-02 am: Log only. 51 vs 77 impressions. Waiting on owner.
+- 2027-01-02: Day 0 audit (new prompt). /llms.txt: removed retired features, 'verified' to 'checked'. pages.csv and keyword-map.csv added. Proposals G1 to G3 in plan section 7. Removed retired scripts row from /blog/apollo-vs-google-maps-scraper table.
