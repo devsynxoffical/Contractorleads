@@ -480,7 +480,6 @@ export const PLAYBOOK_POSTS: BlogPost[] = [
             ["Owner or decision-maker name", "If they have a LinkedIn profile", "No", "Read from the business website; blank if unverified"],
             ["Marketing gap scoring", "No", "No", "Website, SEO, PPC and marketing scores 0 to 100"],
             ["Meta ad status", "No", "No", "Checked per lead"],
-            ["Outreach generation", "Generic sequences", "No", "Per-lead email, SMS and call scripts"],
             ["CRM hand-off", "Native integrations", "CSV", "Webhooks to GoHighLevel, HubSpot, Zapier, Make, Slack; CSV and Excel"],
             ["Terms-of-service risk", "Low", "Can breach Google ToS", "Low; runs on Places data within the platform"],
             ["Entry price", "Free tier; paid from about $49 per user per month annual", "$15 to $50 per month for extensions", "10 free leads; $19.99 per month for 750 credits"],

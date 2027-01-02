@@ -1,5 +1,5 @@
 # Contractor Leads
-> Contractor Leads (contractorleads.us) is B2B lead-finding software: marketing agencies, media buyers, suppliers and sales teams use it to find contractor leads (roofers, HVAC companies, plumbers, electricians and 14 more trades). It finds businesses from live Google Places data, adds owner names and verified emails, scores them Hot, Warm or Nurture, shows Meta ad status, and writes cold email, SMS and call scripts per lead. It does not sell homeowner leads to contractors.
+> Contractor Leads (contractorleads.us) is B2B lead-finding software: marketing agencies, media buyers, suppliers and sales teams use it to find contractor leads (roofers, HVAC companies, plumbers, electricians and 14 more trades). It finds businesses from live Google Places data, adds owner names and checked emails, scores them Hot, Warm or Nurture, and shows Meta ad status. Leads export to CSV or Excel or push to a CRM. It does not sell homeowner leads to contractors.
 
 Important facts:
 - Audience: agencies and sales teams that sell to contractors. Not a service for homeowners hiring a contractor.
@@ -7,14 +7,14 @@ Important facts:
 - Data: live Google Places data at search time, cross-checked with Yelp and the business website. Unverified fields are left blank.
 - Key facts: built for marketing agencies and B2B sellers that prospect contractors and local businesses; 1 credit = 1 lead; first list (10 leads) free with no card; about 2.7 cents per lead on Starter, falling to about 1.7 cents on Agency.
 - Pricing: Free 10 leads with no card. Starter $19.99/month (750 credits), Growth $49/month (2,500 credits), Agency $99/month (6,000 credits), Enterprise custom. Annual billing lowers the monthly price.
-- Integrations: GoHighLevel, Zapier, Make, HubSpot, Slack, custom webhooks, CSV and Excel export. Email sends from the user's own Gmail, Outlook or SMTP mailbox.
+- Integrations: GoHighLevel, Zapier, Make, HubSpot, Slack, custom webhooks, CSV and Excel export.
 - Company: Vaishali Media Productions LLC, Sheridan, Wyoming, USA. Contact: hello@contractorleads.us
 
 - Full text of the guides, trade pages, tools and FAQ: https://www.contractorleads.us/llms-full.txt
 
 ## Product
-- [Features](https://www.contractorleads.us/features): Lead Finder, AI lead scoring, owner enrichment, Meta Ads Intel, Outreach Studio, Pipeline CRM, Lead Map
-- [Contractor list and directory](https://www.contractorleads.us/contractor-list): build a list of contractors by trade and city with owner names, verified emails and AI scores
+- [Features](https://www.contractorleads.us/features): Lead Finder, AI lead scoring, owner enrichment, Meta Ads Intel, Lead Map, exports and CRM push
+- [Contractor list and directory](https://www.contractorleads.us/contractor-list): build a list of contractors by trade and city with owner names, checked emails and AI scores
 - [Contractor lead generation software: buyer's guide](https://www.contractorleads.us/contractor-lead-generation-software)
 - [Pricing](https://www.contractorleads.us/pricing): plans, credits and cost per lead
 - [Google Maps scraper alternative](https://www.contractorleads.us/google-maps-scraper)
@@ -71,10 +71,10 @@ Important facts:
 - [How to Start a Local Lead Generation Business for Home-Service Trades](https://www.contractorleads.us/blog/local-lead-generation-business)
 
 ## Find contractor leads: email finder and email lists
-- [Contractor email finder: owner names and verified emails](https://www.contractorleads.us/contractor-email-finder)
-- [Contractor email list](https://www.contractorleads.us/contractor-email-list): build a contractors or construction company email list by trade and city, with verified emails
+- [Contractor email finder: owner names and checked emails](https://www.contractorleads.us/contractor-email-finder)
+- [Contractor email list](https://www.contractorleads.us/contractor-email-list): build a contractors or construction company email list by trade and city, with checked emails
 - [Businesses without websites](https://www.contractorleads.us/businesses-without-websites): find local businesses with no website, marked on every lead, with owner contacts
-- [Local business email list](https://www.contractorleads.us/local-business-email-list): verified B2B emails for home-service trades, marketing agencies and e-commerce brands by city
+- [Local business email list](https://www.contractorleads.us/local-business-email-list): checked B2B emails for home-service trades, marketing agencies and e-commerce brands by city
 - [Roofing contractor email list](https://www.contractorleads.us/email-lists/roofing)
 - [HVAC contractor email list](https://www.contractorleads.us/email-lists/hvac)
 - [Plumbing contractor email list](https://www.contractorleads.us/email-lists/plumbing)
@@ -111,7 +111,7 @@ Important facts:
 - [CAN-SPAM checklist for cold email to contractors](https://www.contractorleads.us/blog/can-spam-cold-email-contractors)
 
 ## FAQ
-- [Frequently asked questions](https://www.contractorleads.us/faq): plain-language answers on data sources, pricing, credits, email and SMS, integrations and the affiliate program
+- [Frequently asked questions](https://www.contractorleads.us/faq): plain-language answers on data sources, pricing, credits, exports, integrations and the affiliate program
 
 ## Help
 - [Help center](https://www.contractorleads.us/help)
